@@ -1,0 +1,56 @@
+# Python caches and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+pytest-cache-files-*/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments and local Python tooling
+.venv/
+venv/
+env/
+.python-version
+
+# Local experiment outputs
+manifests/
+configs/**/_generated/
+.tmp/
+outputs/**
+!outputs/**/
+!outputs/**/config_resolved.yaml
+!outputs/**/run_status.json
+!outputs/**/train_history.csv
+!outputs/**/evaluation/**/metrics.json
+!outputs/**/evaluation/**/per_class_metrics.csv
+!outputs/**/evaluation/**/confusion_matrix.png
+
+# Local datasets
+/EMODB/
+/Emo-DB/
+/EMO-DB/
+/IEMOCAP/
+/IEMOCAP_full_release/
+/data/
+!/data/.gitkeep
+!/data/README.md
+
+# Packaging and build outputs
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Local app and editor settings
+.env
+.env.*
+.streamlit/
+.vscode/
+.idea/
+
+# OS cruft
+Thumbs.db
+.DS_Store

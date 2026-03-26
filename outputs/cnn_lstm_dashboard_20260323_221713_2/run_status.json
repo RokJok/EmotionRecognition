@@ -1,0 +1,18 @@
+{
+  "state": "stopped_early",
+  "current_epoch": 15,
+  "target_epochs": 25,
+  "best_metric_name": "uar",
+  "best_metric_value": 0.6303841991341992,
+  "output_dir": "C:\\Users\\rokjo\\Desktop\\My Stuff\\Uni\\Masters\\outputs\\cnn_lstm_dashboard_20260323_221713_2",
+  "device": "cuda",
+  "pid": 12124,
+  "last_metrics": {
+    "train_loss": 0.8798100270092759,
+    "val_loss": 0.9639160565094097,
+    "val_accuracy": 0.5710955710955711,
+    "val_uar": 0.5947763929618768,
+    "val_macro_f1": 0.5787541569979306,
+    "learning_rate": 0.00025
+  }
+}

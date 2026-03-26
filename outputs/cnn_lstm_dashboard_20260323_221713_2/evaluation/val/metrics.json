@@ -1,0 +1,64 @@
+{
+  "split": "val",
+  "model_name": "cnn_lstm",
+  "loss": 0.9758572497324788,
+  "config_path": "C:\\Users\\rokjo\\Desktop\\My Stuff\\Uni\\Masters\\outputs\\dashboard_configs\\cnn_lstm_dashboard_20260323_221713.yaml",
+  "checkpoint_path": "C:\\Users\\rokjo\\Desktop\\My Stuff\\Uni\\Masters\\outputs\\cnn_lstm_dashboard_20260323_221713_2\\best.pt",
+  "metrics": {
+    "accuracy": 0.5990675990675991,
+    "uar": 0.6303841991341992,
+    "macro_f1": 0.5984786239896037,
+    "per_class": {
+      "angry": {
+        "precision": 0.6739130434782609,
+        "recall": 0.6666666666666666,
+        "f1": 0.6702702702702703,
+        "support": 93
+      },
+      "happy": {
+        "precision": 0.5949367088607594,
+        "recall": 0.39166666666666666,
+        "f1": 0.4723618090452261,
+        "support": 120
+      },
+      "sad": {
+        "precision": 0.5337837837837838,
+        "recall": 0.9404761904761905,
+        "f1": 0.6810344827586207,
+        "support": 84
+      },
+      "neutral": {
+        "precision": 0.6272727272727273,
+        "recall": 0.5227272727272727,
+        "f1": 0.5702479338842975,
+        "support": 132
+      }
+    },
+    "confusion_matrix": [
+      [
+        62,
+        11,
+        10,
+        10
+      ],
+      [
+        20,
+        47,
+        26,
+        27
+      ],
+      [
+        0,
+        1,
+        79,
+        4
+      ],
+      [
+        10,
+        20,
+        33,
+        69
+      ]
+    ]
+  }
+}

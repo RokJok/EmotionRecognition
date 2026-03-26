@@ -1,0 +1,20 @@
+experiments:
+  - name: cnn_lstm_loso_s1
+    base_config: cnn_lstm.yaml
+    overrides:
+      split.test_group: 1
+  - name: cnn_bilstm_attention_loso_s1
+    base_config: cnn_bilstm_attention.yaml
+    overrides:
+      split.test_group: 1
+  - name: cnn_transformer_loso_s1
+    base_config: cnn_transformer.yaml
+    overrides:
+      split.test_group: 1
+
+sweep:
+  name_prefix: cnn_lstm_lr_dropout
+  base_config: cnn_lstm.yaml
+  grid:
+    optimizer.lr: [0.001, 0.0005]
+    model.classifier_dropout: [0.2, 0.4]

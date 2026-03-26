@@ -1,0 +1,18 @@
+{
+  "state": "stopped_early",
+  "current_epoch": 17,
+  "target_epochs": 25,
+  "best_metric_name": "uar",
+  "best_metric_value": 0.6570573243960341,
+  "output_dir": "C:\\Users\\rokjo\\Desktop\\My Stuff\\Uni\\Masters\\outputs\\cnn_transformer_dashboard_20260323_230859_2",
+  "device": "cuda",
+  "pid": 10120,
+  "last_metrics": {
+    "train_loss": 0.7941905516467682,
+    "val_loss": 0.86501967742288,
+    "val_accuracy": 0.6177156177156177,
+    "val_uar": 0.6355851138109202,
+    "val_macro_f1": 0.6192556300852798,
+    "learning_rate": 0.0004
+  }
+}

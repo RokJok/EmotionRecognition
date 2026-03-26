@@ -1,0 +1,64 @@
+{
+  "split": "test",
+  "model_name": "cnn_bilstm_attention",
+  "loss": 1.0061946069625844,
+  "config_path": "C:\\Users\\rokjo\\Desktop\\My Stuff\\Uni\\Masters\\outputs\\dashboard_configs\\cnn_bilstm_attention_dashboard_20260323_205834.yaml",
+  "checkpoint_path": "C:\\Users\\rokjo\\Desktop\\My Stuff\\Uni\\Masters\\outputs\\cnn_bilstm_attention_dashboard_20260323_205834_2\\best.pt",
+  "metrics": {
+    "accuracy": 0.5535858178887993,
+    "uar": 0.5785694806768862,
+    "macro_f1": 0.5569094624438691,
+    "per_class": {
+      "angry": {
+        "precision": 0.58125,
+        "recall": 0.5470588235294118,
+        "f1": 0.5636363636363636,
+        "support": 170
+      },
+      "happy": {
+        "precision": 0.6804511278195489,
+        "recall": 0.4095022624434389,
+        "f1": 0.5112994350282486,
+        "support": 442
+      },
+      "sad": {
+        "precision": 0.5,
+        "recall": 0.7795918367346939,
+        "f1": 0.6092503987240829,
+        "support": 245
+      },
+      "neutral": {
+        "precision": 0.5127020785219399,
+        "recall": 0.578125,
+        "f1": 0.543451652386781,
+        "support": 384
+      }
+    },
+    "confusion_matrix": [
+      [
+        93,
+        27,
+        16,
+        34
+      ],
+      [
+        45,
+        181,
+        60,
+        156
+      ],
+      [
+        7,
+        26,
+        191,
+        21
+      ],
+      [
+        15,
+        32,
+        115,
+        222
+      ]
+    ]
+  }
+}
