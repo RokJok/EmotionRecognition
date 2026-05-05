@@ -1,0 +1,14 @@
+# First-pass model search:
+# 2 datasets x 3 model families x every held-out session/speaker x seed 42.
+matrix:
+  name_prefix: baseline
+  datasets: [iemocap, emodb]
+  seeds: [42]
+  test_groups: all
+  models:
+    cnn_lstm:
+      base_config: iemocap/cnn_lstm.yaml
+    cnn_bilstm_attention:
+      base_config: iemocap/cnn_bilstm_attention.yaml
+    cnn_transformer:
+      base_config: iemocap/cnn_transformer.yaml

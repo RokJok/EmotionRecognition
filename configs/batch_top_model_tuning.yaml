@@ -1,0 +1,30 @@
+# After running configs/batch_baseline_matrix.yaml, open outputs/candidate_leaderboard.csv.
+# Pick the strongest validation-UAR candidate for each dataset, copy its model family here,
+# then set enabled: true and edit the grid.
+# For cnn_transformer, tune model.projection_dim/model.ff_dim instead of model.hidden_size.
+top_model_sweeps:
+  - enabled: false
+    name_prefix: tune_iemocap_winner
+    dataset: iemocap
+    base_config: iemocap/cnn_bilstm_attention.yaml
+    test_groups: all
+    seeds: [42]
+    grid:
+      optimizer.lr: [0.001, 0.0005, 0.0002]
+      model.classifier_dropout: [0.2, 0.3, 0.4]
+      model.hidden_size: [128, 256]
+      features.n_mels: [64, 80]
+      features.spec_augment.enabled: [true, false]
+
+  - enabled: false
+    name_prefix: tune_emodb_winner
+    dataset: emodb
+    base_config: iemocap/cnn_lstm.yaml
+    test_groups: all
+    seeds: [42]
+    grid:
+      optimizer.lr: [0.001, 0.0005, 0.0002]
+      model.classifier_dropout: [0.2, 0.3, 0.4]
+      model.hidden_size: [64, 128, 256]
+      features.n_mels: [64, 80]
+      features.spec_augment.enabled: [true, false]

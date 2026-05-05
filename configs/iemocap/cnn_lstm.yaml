@@ -27,7 +27,7 @@ features:
   normalization: instance
   cache_to_disk: true
   spec_augment:
-    enabled: false
+    enabled: true
     time_mask_param: 20
     freq_mask_param: 6
     num_time_masks: 2
@@ -60,10 +60,10 @@ scheduler:
   min_lr: 1.0e-6
 
 training:
-  epochs: 25
+  epochs: 50
   batch_size: 16
   num_workers: 0
-  early_stopping_patience: 6
+  early_stopping_patience: 10
   early_stopping_metric: uar
   gradient_clip: 1.0
   mixed_precision: true

@@ -161,13 +161,42 @@ Run a predefined batch sweep:
 python run_experiments.py --batch_config configs/iemocap/batch_example.yaml
 ```
 
-This sweep mode tries every combination you define in `sweep.grid`. It does not automatically choose the next hyperparameters based on previous results.
+Run the first-pass baseline matrix across both datasets, all three model families, all held-out groups, and seed `42`:
+
+```powershell
+python run_experiments.py --batch_config configs/batch_baseline_matrix.yaml
+```
+
+Preview the generated commands without training:
+
+```powershell
+python run_experiments.py --batch_config configs/batch_baseline_matrix.yaml --dry_run
+```
+
+After the baseline matrix finishes, inspect `outputs/candidate_leaderboard.csv`. Pick the best validation-UAR candidate for each dataset, then edit `configs/batch_top_model_tuning.yaml`:
+
+- set `enabled: true` for the dataset winner you want to tune
+- change `base_config` to the winning model family
+- edit `grid` to try the hyperparameters you care about
+
+Then launch the tuning sweep:
+
+```powershell
+python run_experiments.py --batch_config configs/batch_top_model_tuning.yaml
+```
+
+Batch sweeps try every combination you define in `sweep.grid` or `top_model_sweeps.*.grid`. They do not automatically choose the next hyperparameters based on previous results.
 
 ### 6. Summarize finished runs
 
 ```powershell
 python summarize_results.py --results_dir outputs
 ```
+
+This writes:
+
+- `outputs/comparison_summary.csv`: every evaluated run and split
+- `outputs/candidate_leaderboard.csv`: candidates averaged across held-out groups, useful for picking top models by validation UAR
 
 ## Outputs
 
@@ -263,6 +292,6 @@ Only `outputs/` and `manifests/` can contain information you may want to keep. C
 
 ## Current Limitations
 
-- Batch runs are grid sweeps, not automatic hyperparameter optimization.
+- Batch runs support matrix/grid sweeps, not automatic Bayesian hyperparameter optimization.
 - Base model configs currently live under `configs/iemocap/` even though they can be reused for other datasets.
 - The manifest helper script is only for IEMOCAP because that dataset needs structure validation.
