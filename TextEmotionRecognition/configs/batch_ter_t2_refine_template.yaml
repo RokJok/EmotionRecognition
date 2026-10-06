@@ -1,0 +1,20 @@
+# Template for T2 refinement. Generate a concrete batch with:
+# python scripts/select_ter_winners.py --stage ter_t1_matched_multiseed --output configs/_generated/batch_ter_t2_selected.yaml
+t2_trial_defaults:
+  - name: baseline_recipe
+    overrides: {}
+  - name: lower_lr
+    overrides:
+      optimizer.lr: 0.0005
+  - name: stronger_dropout
+    overrides:
+      model.classifier_dropout: 0.4
+  - name: mild_label_smoothing
+    overrides:
+      training.label_smoothing: 0.03
+  - name: wider_encoder
+    overrides:
+      model.hidden_size: 192
+
+meld_mild_class_weights: [1.2637, 2.5565, 2.5707, 1.008, 0.6132, 1.6103, 1.2123]
+top_model_sweeps: []

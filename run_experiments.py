@@ -7,6 +7,9 @@ import sys
 from copy import deepcopy
 from pathlib import Path
 
+from src.data.emodb_dataset import _resolve_emodb_root
+from src.data.iemocap_dataset import _resolve_iemocap_root
+from src.data.meld_dataset import _resolve_meld_root, has_meld_media
 from src.utils.config import (
     apply_dataset_profile,
     hydrate_dataset_config,
@@ -15,6 +18,10 @@ from src.utils.config import (
     save_config,
 )
 from src.utils.io import ensure_dir
+
+
+def normalize_dataset_name(value: str | None) -> str:
+    return str(value or "").strip().lower().replace("-", "").replace("_", "")
 
 
 def set_nested_value(config: dict, dotted_key: str, value) -> None:
@@ -52,14 +59,15 @@ def grid_combinations(grid: dict | None) -> list[tuple[dict, str]]:
     if not grid:
         return [({}, "")]
     keys = list(grid.keys())
-    values = [grid[key] for key in keys]
+    values = [grid[key] if isinstance(grid[key], list) else [grid[key]] for key in keys]
     combinations = []
     for combo in itertools.product(*values):
         overrides = dict(zip(keys, combo))
-        suffix_parts = [
-            f"{sanitize_name_part(key.split('.')[-1])}_{sanitize_name_part(value)}"
-            for key, value in overrides.items()
-        ]
+        suffix_parts = []
+        for key, value, options in zip(keys, combo, values):
+            if len(options) == 1:
+                continue
+            suffix_parts.append(f"{sanitize_name_part(key.split('.')[-1])}_{sanitize_name_part(value)}")
         combinations.append((overrides, "_".join(suffix_parts)))
     return combinations
 
@@ -139,6 +147,7 @@ def expand_matrix_config(matrix_config: dict, base_dir: Path, generated_dir: Pat
     group_spec = matrix_config.get("test_groups", "all")
     common_overrides = matrix_config.get("overrides", {})
     dataset_overrides = matrix_config.get("dataset_overrides", {})
+    candidate_include_seed = bool(matrix_config.get("candidate_include_seed", True))
 
     for dataset_name in datasets:
         test_groups = resolve_test_groups(str(dataset_name), group_spec, registry)
@@ -157,14 +166,18 @@ def expand_matrix_config(matrix_config: dict, base_dir: Path, generated_dir: Pat
             }
 
             for seed in seeds:
-                candidate_name = "_".join(
-                    sanitize_name_part(part)
-                    for part in [name_prefix, dataset_name, model_name, "seed", seed]
-                )
+                candidate_parts = [name_prefix, dataset_name, model_name]
+                if candidate_include_seed:
+                    candidate_parts.extend(["seed", seed])
+                candidate_name = "_".join(sanitize_name_part(part) for part in candidate_parts)
                 for test_group in test_groups:
+                    run_parts = [candidate_name]
+                    if not candidate_include_seed:
+                        run_parts.extend(["seed", seed])
+                    run_parts.extend(["test", group_label, test_group])
                     run_name = "_".join(
                         sanitize_name_part(part)
-                        for part in [candidate_name, "test", group_label, test_group]
+                        for part in run_parts
                     )
                     config = prepare_dataset_config(
                         base_config=base_config,
@@ -198,19 +211,31 @@ def expand_top_model_sweeps(sweeps_config, base_dir: Path, generated_dir: Path, 
         split_defaults = registry[dataset_name].get("split", {})
         group_label = sanitize_name_part(split_defaults.get("group_label", split_defaults.get("group_by", "group")))
         base_overrides = sweep_config.get("overrides", {})
+        candidate_include_seed = bool(sweep_config.get("candidate_include_seed", True))
+        if "trials" in sweep_config:
+            trial_combinations = [
+                (dict(trial.get("overrides", {})), sanitize_name_part(trial["name"]))
+                for trial in sweep_config.get("trials", [])
+                if trial.get("enabled", True) is not False
+            ]
+        else:
+            trial_combinations = grid_combinations(sweep_config.get("grid", {}))
 
-        for grid_overrides, suffix in grid_combinations(sweep_config.get("grid", {})):
+        for grid_overrides, suffix in trial_combinations:
             merged_overrides = {**base_overrides, **grid_overrides}
             for seed in seeds:
-                candidate_parts = [name_prefix, dataset_name, model_name, "seed", seed]
+                candidate_parts = [name_prefix, dataset_name, model_name]
+                if candidate_include_seed:
+                    candidate_parts.extend(["seed", seed])
                 if suffix:
                     candidate_parts.append(suffix)
                 candidate_name = "_".join(sanitize_name_part(part) for part in candidate_parts)
                 for test_group in test_groups:
-                    run_name = "_".join(
-                        sanitize_name_part(part)
-                        for part in [candidate_name, "test", group_label, test_group]
-                    )
+                    run_parts = [candidate_name]
+                    if not candidate_include_seed:
+                        run_parts.extend(["seed", seed])
+                    run_parts.extend(["test", group_label, test_group])
+                    run_name = "_".join(sanitize_name_part(part) for part in run_parts)
                     config = prepare_dataset_config(
                         base_config=base_config,
                         dataset_name=dataset_name,
@@ -286,12 +311,135 @@ def expand_batch_config(batch_config: dict, base_dir: Path) -> list[Path]:
     return generated_paths
 
 
+def validate_dataset_available(config: dict) -> tuple[bool, str | None]:
+    dataset_config = config.get("dataset", {})
+    dataset_name = normalize_dataset_name(dataset_config.get("loader") or dataset_config.get("name"))
+    dataset_root = dataset_config.get("root")
+
+    try:
+        if dataset_name == "iemocap":
+            _resolve_iemocap_root(dataset_root)
+            return True, None
+        if dataset_name == "emodb":
+            _resolve_emodb_root(dataset_root)
+            return True, None
+        if dataset_name == "meld":
+            _resolve_meld_root(dataset_root)
+            if not has_meld_media(dataset_config):
+                return False, "MELD CSV files were found, but no matching audio/video clips were found."
+            return True, None
+    except FileNotFoundError as exc:
+        return False, str(exc)
+
+    return True, None
+
+
+def filter_missing_dataset_configs(config_paths: list[Path]) -> list[Path]:
+    availability_cache: dict[tuple[str, str, str], tuple[bool, str | None]] = {}
+    skipped_by_dataset: dict[str, int] = {}
+    available_paths: list[Path] = []
+
+    for config_path in config_paths:
+        config = hydrate_dataset_config(load_config(config_path))
+        dataset_config = config.get("dataset", {})
+        dataset_name = normalize_dataset_name(dataset_config.get("loader") or dataset_config.get("name"))
+        dataset_root = str(dataset_config.get("root", ""))
+        audio_root = str(dataset_config.get("audio_root", ""))
+        cache_key = (dataset_name, dataset_root, audio_root)
+
+        if cache_key not in availability_cache:
+            availability_cache[cache_key] = validate_dataset_available(config)
+
+        is_available, error_message = availability_cache[cache_key]
+        if is_available:
+            available_paths.append(config_path)
+            continue
+
+        skipped_by_dataset[dataset_name or "unknown"] = skipped_by_dataset.get(dataset_name or "unknown", 0) + 1
+        if skipped_by_dataset[dataset_name or "unknown"] == 1:
+            print(f"Skipping dataset '{dataset_name}' because it is not available: {error_message}")
+
+    for dataset_name, count in skipped_by_dataset.items():
+        print(f"Skipped {count} config(s) for missing dataset '{dataset_name}'.")
+
+    return available_paths
+
+
+def completed_output_dirs_for_config(config_path: Path) -> list[Path]:
+    config = load_config(config_path)
+    experiment_config = config.get("experiment", {})
+    model_config = config.get("model", {})
+    run_name = experiment_config.get("run_name") or model_config.get("name")
+    if not run_name:
+        return []
+
+    output_root = Path(experiment_config.get("output_root", "outputs"))
+    if not output_root.exists():
+        return []
+
+    candidates = [
+        path for path in output_root.glob(f"{run_name}*")
+        if path.is_dir() and (path.name == run_name or path.name.startswith(f"{run_name}_"))
+    ]
+    return [
+        path for path in candidates
+        if (path / "evaluation" / "val" / "metrics.json").exists()
+        and (path / "evaluation" / "test" / "metrics.json").exists()
+    ]
+
+
+def filter_completed_configs(config_paths: list[Path]) -> list[Path]:
+    pending_paths: list[Path] = []
+    skipped = 0
+
+    for config_path in config_paths:
+        completed_dirs = completed_output_dirs_for_config(config_path)
+        if completed_dirs:
+            skipped += 1
+            continue
+        pending_paths.append(config_path)
+
+    if skipped:
+        print(f"Skipped {skipped} completed config(s).")
+    return pending_paths
+
+
+def slice_from_start_at(config_paths: list[Path], start_at: int | None) -> list[Path]:
+    if start_at is None:
+        return config_paths
+    if start_at < 1:
+        raise ValueError("--start_at is 1-based and must be at least 1.")
+    if start_at > len(config_paths):
+        raise ValueError(f"--start_at {start_at} is beyond the prepared config count ({len(config_paths)}).")
+
+    skipped = start_at - 1
+    if skipped:
+        print(f"Starting at config #{start_at}; skipped the first {skipped} prepared config(s).")
+    return config_paths[skipped:]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run multiple SER experiments sequentially.")
     parser.add_argument("--config_dir", type=str, default=None, help="Directory of experiment configs.")
     parser.add_argument("--batch_config", type=str, default=None, help="Batch definition YAML.")
     parser.add_argument("--python", type=str, default=sys.executable)
     parser.add_argument("--dry_run", action="store_true", help="Generate configs and print commands without training.")
+    parser.add_argument(
+        "--start_at",
+        type=int,
+        default=None,
+        help="Start from this 1-based config index after batch generation and missing-dataset filtering.",
+    )
+    parser.add_argument(
+        "--skip_completed",
+        action="store_true",
+        help="Skip configs whose output folder already has val and test metrics.",
+    )
+    parser.add_argument(
+        "--skip_missing_datasets",
+        action="store_true",
+        help="Skip configs whose dataset root is not available on this machine.",
+    )
     args = parser.parse_args()
 
     config_paths: list[Path] = []
@@ -314,7 +462,23 @@ def main() -> None:
             "and make sure the selected batch sections are enabled."
         )
 
+    if args.skip_missing_datasets:
+        config_paths = filter_missing_dataset_configs(config_paths)
+        if not config_paths:
+            raise ValueError("All experiment configs were skipped because their datasets are missing.")
+
+    total_prepared = len(config_paths)
+    config_paths = slice_from_start_at(config_paths, args.start_at)
+
+    if args.skip_completed:
+        config_paths = filter_completed_configs(config_paths)
+        if not config_paths:
+            print("No pending configs remain after skipping completed runs.")
+            return
+
     print(f"Prepared {len(config_paths)} experiment config(s).")
+    if len(config_paths) != total_prepared:
+        print(f"Original prepared count before resume filters: {total_prepared}.")
     for config_path in config_paths:
         command = [args.python, "train.py", "--config", str(config_path)]
         print(f"Running: {' '.join(command)}")

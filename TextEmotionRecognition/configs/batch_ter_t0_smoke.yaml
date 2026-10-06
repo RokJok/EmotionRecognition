@@ -1,0 +1,27 @@
+# T0 smoke runs for the thesis-aligned from-scratch TER pipeline.
+matrix:
+  name_prefix: ter_t0_smoke
+  datasets: [iemocap_text, meld]
+  seeds: [13]
+  test_groups:
+    iemocap_text: [5]
+    meld: all
+  candidate_include_seed: true
+  overrides:
+    experiment.stage: ter_t0_smoke
+    experiment.output_root: outputs/ter_t0_smoke
+    logging.tensorboard: false
+    training.epochs: 1
+    training.early_stopping_patience: 1
+    training.batch_size: 16
+    training.mixed_precision: false
+  dataset_overrides:
+    meld:
+      text.max_length: 48
+  models:
+    textcnn:
+      base_config: iemocap/textcnn.yaml
+    emonet_bilstm:
+      base_config: iemocap/emonet_bilstm.yaml
+    bigru_mha:
+      base_config: iemocap/bigru_mha.yaml

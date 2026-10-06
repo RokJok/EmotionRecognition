@@ -5,6 +5,8 @@ matrix:
   datasets: [iemocap, emodb]
   seeds: [42]
   test_groups: all
+  overrides:
+    logging.tensorboard: false
   models:
     cnn_lstm:
       base_config: iemocap/cnn_lstm.yaml

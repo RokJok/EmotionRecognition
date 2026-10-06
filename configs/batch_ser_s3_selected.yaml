@@ -1,0 +1,111 @@
+matrices:
+- name_prefix: ser_s3_final_emodb
+  datasets:
+  - emodb
+  seeds:
+  - 13
+  - 42
+  - 123
+  test_groups: all
+  candidate_include_seed: false
+  overrides:
+    experiment.stage: ser_s3_final
+    logging.tensorboard: false
+    features.cache_features: true
+    features.cache_to_disk: true
+    training.num_workers: 4
+    training.pin_memory: true
+    training.persistent_workers: true
+    optimizer.lr: 0.0008
+    optimizer.weight_decay: 0.0001
+    model.conv_channels:
+    - 32
+    - 64
+    model.num_layers: 3
+    model.classifier_dropout: 0.3
+    features.n_mels: 64
+    features.spec_augment.enabled: true
+    features.spec_augment.time_mask_param: 20
+    features.spec_augment.freq_mask_param: 6
+    features.spec_augment.num_time_masks: 2
+    features.spec_augment.num_freq_masks: 2
+    model.projection_dim: 128
+    model.ff_dim: 256
+    model.transformer_dropout: 0.2
+    model.num_heads: 4
+  models:
+    cnn_transformer:
+      base_config: iemocap/cnn_transformer.yaml
+- name_prefix: ser_s3_final_iemocap
+  datasets:
+  - iemocap
+  seeds:
+  - 13
+  - 42
+  - 123
+  test_groups: all
+  candidate_include_seed: false
+  overrides:
+    experiment.stage: ser_s3_final
+    logging.tensorboard: false
+    features.cache_features: true
+    features.cache_to_disk: true
+    training.num_workers: 4
+    training.pin_memory: true
+    training.persistent_workers: true
+    optimizer.lr: 0.0005
+    optimizer.weight_decay: 0.0001
+    model.conv_channels:
+    - 32
+    - 64
+    model.num_layers: 3
+    model.classifier_dropout: 0.2
+    features.n_mels: 64
+    features.spec_augment.enabled: true
+    features.spec_augment.time_mask_param: 20
+    features.spec_augment.freq_mask_param: 6
+    features.spec_augment.num_time_masks: 2
+    features.spec_augment.num_freq_masks: 2
+    model.projection_dim: 128
+    model.ff_dim: 256
+    model.transformer_dropout: 0.2
+    model.num_heads: 4
+  models:
+    cnn_transformer:
+      base_config: iemocap/cnn_transformer.yaml
+- name_prefix: ser_s3_final_meld
+  datasets:
+  - meld
+  seeds:
+  - 13
+  - 42
+  - 123
+  test_groups: all
+  candidate_include_seed: false
+  overrides:
+    experiment.stage: ser_s3_final
+    logging.tensorboard: false
+    features.cache_features: true
+    features.cache_to_disk: true
+    training.num_workers: 4
+    training.pin_memory: true
+    training.persistent_workers: true
+    optimizer.lr: 0.001
+    optimizer.weight_decay: 0.0001
+    model.conv_channels:
+    - 32
+    - 64
+    model.num_layers: 2
+    model.classifier_dropout: 0.3
+    features.n_mels: 64
+    features.spec_augment.enabled: true
+    features.spec_augment.time_mask_param: 24
+    features.spec_augment.freq_mask_param: 8
+    features.spec_augment.num_time_masks: 2
+    features.spec_augment.num_freq_masks: 2
+    model.hidden_size: 128
+    model.lstm_dropout: 0.2
+    model.attention_size: 128
+  models:
+    cnn_bilstm_attention:
+      base_config: iemocap/cnn_bilstm_attention.yaml

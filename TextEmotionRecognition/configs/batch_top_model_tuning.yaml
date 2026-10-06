@@ -1,0 +1,147 @@
+# Stage 1: model selection sweep.
+#
+# Goal:
+#   Tune every model family on every dataset, then rank candidates by validation
+#   UAR in outputs/candidate_leaderboard.csv.
+#
+# Design notes from the first run:
+#   - IEMOCAP Session 5 is used here to keep model selection affordable.
+#   - MELD and IEMOCAP both showed overfitting, so these grids include stronger
+#     weight decay/dropout/label smoothing knobs.
+#   - Weighted sampler is not combined with balanced class weights here; using
+#     both at once can over-correct minority classes.
+#   - XLNet uses AdamW, which is the safer optimizer choice for transformer
+#     fine-tuning.
+
+top_model_sweeps:
+  - enabled: true
+    name_prefix: tune_select
+    dataset: iemocap_text
+    base_config: iemocap/textcnn.yaml
+    test_groups: [5]
+    seeds: [42]
+    overrides:
+      experiment.output_root: outputs/model_selection
+      logging.tensorboard: false
+      training.epochs: 18
+      training.early_stopping_patience: 5
+      training.batch_size: 32
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+      scheduler.patience: 2
+    grid:
+      optimizer.lr: [0.001, 0.0005]
+      optimizer.weight_decay: [0.0001, 0.0005]
+      model.num_filters: [128, 192]
+      model.classifier_dropout: [0.4, 0.5]
+      training.label_smoothing: [0.0, 0.05]
+
+  - enabled: true
+    name_prefix: tune_select
+    dataset: iemocap_text
+    base_config: iemocap/emonet_bilstm.yaml
+    test_groups: [5]
+    seeds: [42]
+    overrides:
+      experiment.output_root: outputs/model_selection
+      logging.tensorboard: false
+      training.epochs: 20
+      training.early_stopping_patience: 5
+      training.batch_size: 32
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+      scheduler.patience: 2
+    grid:
+      optimizer.lr: [0.001, 0.0005]
+      optimizer.weight_decay: [0.0001, 0.0005]
+      model.hidden_size: [128, 192]
+      model.classifier_dropout: [0.3, 0.4]
+      training.label_smoothing: [0.0, 0.05]
+
+  - enabled: true
+    name_prefix: tune_select
+    dataset: iemocap_text
+    base_config: iemocap/xlnet_bigru_att.yaml
+    test_groups: [5]
+    seeds: [42]
+    overrides:
+      experiment.output_root: outputs/model_selection
+      logging.tensorboard: false
+      optimizer.name: adamw
+      training.epochs: 8
+      training.early_stopping_patience: 3
+      training.batch_size: 8
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+      scheduler.patience: 1
+    grid:
+      optimizer.lr: [0.00003, 0.00002, 0.00001]
+      optimizer.weight_decay: [0.01, 0.001]
+      model.freeze_transformer: [false, true]
+      model.classifier_dropout: [0.2, 0.3]
+
+  - enabled: true
+    name_prefix: tune_select
+    dataset: meld
+    base_config: iemocap/textcnn.yaml
+    test_groups: all
+    seeds: [42]
+    overrides:
+      experiment.output_root: outputs/model_selection
+      logging.tensorboard: false
+      training.epochs: 18
+      training.early_stopping_patience: 5
+      training.batch_size: 64
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+      scheduler.patience: 2
+    grid:
+      optimizer.lr: [0.001, 0.0005]
+      optimizer.weight_decay: [0.0001, 0.0005]
+      model.num_filters: [128, 192]
+      model.classifier_dropout: [0.4, 0.5]
+      training.label_smoothing: [0.0, 0.05]
+
+  - enabled: true
+    name_prefix: tune_select
+    dataset: meld
+    base_config: iemocap/emonet_bilstm.yaml
+    test_groups: all
+    seeds: [42]
+    overrides:
+      experiment.output_root: outputs/model_selection
+      logging.tensorboard: false
+      training.epochs: 20
+      training.early_stopping_patience: 5
+      training.batch_size: 64
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+      scheduler.patience: 2
+    grid:
+      optimizer.lr: [0.001, 0.0005]
+      optimizer.weight_decay: [0.0001, 0.0005]
+      model.hidden_size: [128, 192]
+      model.classifier_dropout: [0.3, 0.4]
+      training.label_smoothing: [0.0, 0.05]
+
+  - enabled: true
+    name_prefix: tune_select
+    dataset: meld
+    base_config: iemocap/xlnet_bigru_att.yaml
+    test_groups: all
+    seeds: [42]
+    overrides:
+      experiment.output_root: outputs/model_selection
+      logging.tensorboard: false
+      optimizer.name: adamw
+      training.epochs: 8
+      training.early_stopping_patience: 3
+      training.batch_size: 8
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+      scheduler.patience: 1
+    grid:
+      optimizer.lr: [0.00003, 0.00002, 0.00001]
+      optimizer.weight_decay: [0.01, 0.001]
+      model.freeze_transformer: [false, true]
+      model.classifier_dropout: [0.2, 0.3] 

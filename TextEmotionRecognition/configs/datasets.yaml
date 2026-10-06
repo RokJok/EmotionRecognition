@@ -1,0 +1,51 @@
+datasets:
+  iemocap_text:
+    display_name: IEMOCAP Text
+    dataset_role: matched_audio_transcript
+    loader: iemocap_text
+    root: ../IEMOCAP_full_release
+    include_improvised: true
+    include_scripted: true
+    drop_empty_text: true
+    classes: [angry, happy, sad, neutral]
+    label_mapping:
+      ang: angry
+      hap: happy
+      exc: happy
+      sad: sad
+      neu: neutral
+    split:
+      mode: group_holdout
+      group_by: session
+      group_label: session
+      selector_label: Test session
+      test_group: 5
+      selectable_groups: [1, 2, 3, 4, 5]
+      validation_strategy: nested_group
+      val_ratio: 0.1
+      stratify: true
+
+  meld:
+    display_name: MELD
+    dataset_role: matched_audio_transcript
+    loader: meld
+    root: ../MELD.Raw
+    classes: [anger, disgust, fear, joy, neutral, sadness, surprise]
+    label_mapping:
+      anger: anger
+      disgust: disgust
+      fear: fear
+      joy: joy
+      neutral: neutral
+      sadness: sadness
+      surprise: surprise
+    split:
+      mode: predefined
+      split_field: split
+      train_value: train
+      val_value: dev
+      test_value: test
+      group_label: split
+      selector_label: Official split
+      selectable_groups: [official]
+      test_group: official

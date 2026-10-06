@@ -1,0 +1,42 @@
+# Template for architecture-specific S2 refinement. Audio-only robustness
+# datasets are emitted as baseline-only by scripts/select_ser_winners.py.
+# Generate a new selected batch with:
+# python scripts/select_ser_winners.py --stage ser_s1_matched_multiseed --output configs/batch_ser_s2_selected_corrected.yaml
+s2_trial_sets:
+  cnn_transformer:
+    - name: baseline_recipe
+      overrides: {}
+    - name: lr_dropout_variant
+      overrides:
+        optimizer.lr: 0.0005
+        model.classifier_dropout: 0.2
+    - name: capacity_variant
+      overrides:
+        model.projection_dim: 192
+        model.ff_dim: 384
+    - name: specaug_strength_variant
+      overrides:
+        features.spec_augment.enabled: true
+        features.spec_augment.time_mask_param: 32
+        features.spec_augment.freq_mask_param: 10
+        features.spec_augment.num_time_masks: 3
+        features.spec_augment.num_freq_masks: 3
+  cnn_bilstm_attention:
+    - name: baseline_recipe
+      overrides: {}
+    - name: lr_dropout_variant
+      overrides:
+        optimizer.lr: 0.0005
+        model.classifier_dropout: 0.2
+    - name: capacity_variant
+      overrides:
+        model.hidden_size: 256
+        model.num_layers: 3
+    - name: specaug_strength_variant
+      overrides:
+        features.spec_augment.enabled: true
+        features.spec_augment.time_mask_param: 32
+        features.spec_augment.freq_mask_param: 10
+        features.spec_augment.num_time_masks: 3
+        features.spec_augment.num_freq_masks: 3
+top_model_sweeps: []

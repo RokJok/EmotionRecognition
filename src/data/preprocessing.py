@@ -2,12 +2,25 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
 import random
 from pathlib import Path
 
+import numpy as np
 import torch
 import torch.nn.functional as F
 import torchaudio
+
+
+VIDEO_AUDIO_SUFFIXES = {".mp4", ".m4v", ".mov", ".avi", ".mkv", ".webm"}
+FEATURE_CACHE_EXCLUDED_CONFIG_KEYS = {
+    "cache_to_disk",
+    "cache_features",
+    "cache_dir",
+    "feature_cache_dir",
+    "spec_augment",
+    "noise_augmentation",
+}
 
 
 class FeatureExtractor:
@@ -58,17 +71,72 @@ class FeatureExtractor:
             self.db_transform = torchaudio.transforms.AmplitudeToDB(stype="power")
 
     def config_hash(self) -> str:
-        payload = json.dumps(self.config, sort_keys=True).encode("utf-8")
+        feature_config = {
+            key: value
+            for key, value in self.config.items()
+            if key not in FEATURE_CACHE_EXCLUDED_CONFIG_KEYS
+        }
+        payload = json.dumps(feature_config, sort_keys=True).encode("utf-8")
         return hashlib.md5(payload).hexdigest()
 
+    def _load_audio_with_ffmpeg(self, path: str | Path) -> tuple[torch.Tensor, int]:
+        try:
+            import imageio_ffmpeg
+        except Exception as exc:
+            raise RuntimeError(
+                "Video-backed audio could not be decoded because imageio-ffmpeg is not installed. "
+                "Install project dependencies or run: pip install imageio-ffmpeg."
+            ) from exc
+
+        ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+        command = [
+            ffmpeg_exe,
+            "-v",
+            "error",
+            "-i",
+            str(path),
+            "-vn",
+            "-ac",
+            "1",
+            "-ar",
+            str(self.sample_rate),
+            "-f",
+            "f32le",
+            "pipe:1",
+        ]
+        completed = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+        if completed.returncode != 0 or not completed.stdout:
+            stderr = completed.stderr.decode("utf-8", errors="replace").strip()
+            raise RuntimeError(f"ffmpeg failed to decode audio from {path}: {stderr}")
+
+        samples = np.frombuffer(completed.stdout, dtype=np.float32).copy()
+        waveform = torch.from_numpy(samples).unsqueeze(0)
+        return waveform, self.sample_rate
+
     def load_audio(self, path: str) -> tuple[torch.Tensor, int]:
+        path_obj = Path(path)
+        ffmpeg_error: Exception | None = None
         try:
             waveform, sample_rate = torchaudio.load(path)
         except Exception:
+            if path_obj.suffix.lower() in VIDEO_AUDIO_SUFFIXES:
+                try:
+                    return self._load_audio_with_ffmpeg(path_obj)
+                except Exception as exc:
+                    ffmpeg_error = exc
+
             import librosa
 
-            samples, sample_rate = librosa.load(path, sr=None, mono=True)
-            waveform = torch.tensor(samples, dtype=torch.float32).unsqueeze(0)
+            try:
+                samples, sample_rate = librosa.load(path, sr=None, mono=True)
+                waveform = torch.tensor(samples, dtype=torch.float32).unsqueeze(0)
+            except Exception as exc:
+                if ffmpeg_error is not None:
+                    raise RuntimeError(
+                        f"Could not decode audio from video file {path}. "
+                        "Install imageio-ffmpeg or provide extracted WAV/FLAC audio clips."
+                    ) from ffmpeg_error
+                raise exc
         return waveform, sample_rate
 
     def _resample_if_needed(self, waveform: torch.Tensor, sample_rate: int) -> torch.Tensor:

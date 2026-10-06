@@ -1,0 +1,69 @@
+# One-fold SER cache identity/timing smoke.
+# Runs with deterministic feature augmentation disabled so cache vs no-cache
+# metrics can be compared directly with the same seed.
+experiments:
+  - name: ser_cache_smoke_off
+    base_config: iemocap/cnn_lstm.yaml
+    candidate_name: ser_cache_smoke_cnn_lstm_off
+    overrides:
+      dataset.name: emodb
+      split.test_group: "03"
+      experiment.stage: ser_cache_smoke
+      experiment.seed: 13
+      logging.tensorboard: false
+      features.cache_features: false
+      features.cache_to_disk: false
+      features.cache_dir: ser_cache_smoke_features
+      features.max_duration_seconds: 1.0
+      features.spec_augment.enabled: false
+      features.noise_augmentation.enabled: false
+      training.epochs: 1
+      training.early_stopping_patience: 1
+      training.batch_size: 8
+      training.num_workers: 4
+      training.pin_memory: true
+      training.persistent_workers: true
+
+  - name: ser_cache_smoke_on_warmup
+    base_config: iemocap/cnn_lstm.yaml
+    candidate_name: ser_cache_smoke_cnn_lstm_on_warmup
+    overrides:
+      dataset.name: emodb
+      split.test_group: "03"
+      experiment.stage: ser_cache_smoke
+      experiment.seed: 13
+      logging.tensorboard: false
+      features.cache_features: true
+      features.cache_to_disk: true
+      features.cache_dir: ser_cache_smoke_features
+      features.max_duration_seconds: 1.0
+      features.spec_augment.enabled: false
+      features.noise_augmentation.enabled: false
+      training.epochs: 1
+      training.early_stopping_patience: 1
+      training.batch_size: 8
+      training.num_workers: 4
+      training.pin_memory: true
+      training.persistent_workers: true
+
+  - name: ser_cache_smoke_on
+    base_config: iemocap/cnn_lstm.yaml
+    candidate_name: ser_cache_smoke_cnn_lstm_on
+    overrides:
+      dataset.name: emodb
+      split.test_group: "03"
+      experiment.stage: ser_cache_smoke
+      experiment.seed: 13
+      logging.tensorboard: false
+      features.cache_features: true
+      features.cache_to_disk: true
+      features.cache_dir: ser_cache_smoke_features
+      features.max_duration_seconds: 1.0
+      features.spec_augment.enabled: false
+      features.noise_augmentation.enabled: false
+      training.epochs: 1
+      training.early_stopping_patience: 1
+      training.batch_size: 8
+      training.num_workers: 4
+      training.pin_memory: true
+      training.persistent_workers: true

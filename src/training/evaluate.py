@@ -5,7 +5,16 @@ from pathlib import Path
 import pandas as pd
 import torch
 import torch.nn.functional as F
-from tqdm import tqdm
+
+try:
+    from tqdm import tqdm
+except Exception:
+    class tqdm:
+        def __init__(self, iterable, *args, **kwargs):
+            self.iterable = iterable
+
+        def __iter__(self):
+            return iter(self.iterable)
 
 from src.training.metrics import compute_classification_metrics
 from src.utils.io import ensure_dir, save_csv_from_dict, save_json

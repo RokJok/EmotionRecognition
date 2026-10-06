@@ -1,0 +1,53 @@
+experiment:
+  name: text_emotion_experiment
+  run_name: xlnet_bigru_att_iemocap_s5
+  output_root: outputs
+  seed: 42
+
+dataset:
+  name: iemocap_text
+
+split:
+  {}
+
+text:
+  backend: transformer
+  pretrained_model_name: xlnet-base-cased
+  max_length: 96
+
+model:
+  name: xlnet_bigru_att
+  pretrained_model_name: xlnet-base-cased
+  freeze_transformer: false
+  gru_hidden_size: 128
+  gru_layers: 1
+  attention_size: 128
+  classifier_dropout: 0.3
+
+optimizer:
+  name: adam
+  lr: 0.00002
+  weight_decay: 0.01
+
+scheduler:
+  name: reduce_on_plateau
+  factor: 0.5
+  patience: 2
+  min_lr: 1.0e-7
+
+training:
+  epochs: 12
+  batch_size: 8
+  num_workers: 0
+  early_stopping_patience: 4
+  early_stopping_metric: uar
+  gradient_clip: 1.0
+  mixed_precision: true
+  use_weighted_sampler: false
+  class_weights: balanced
+  label_smoothing: 0.0
+  resume_from: null
+  log_interval: 10
+
+logging:
+  tensorboard: true

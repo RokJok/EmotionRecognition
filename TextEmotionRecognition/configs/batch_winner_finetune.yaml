@@ -1,0 +1,243 @@
+# Stage 2: narrow fine tuning around the best Stage 1 settings.
+#
+# Source: outputs/candidate_leaderboard.csv from batch_top_model_tuning.yaml.
+# This keeps one sweep for each model family on each dataset, centered on the
+# best validation-UAR setting from Stage 1.
+#
+# MELD note:
+#   The Stage 1 MELD winner already used balanced class weights, but minority
+#   classes still had weak F1. The extra MELD XLNet probes below compare:
+#   - balanced loss, the current winner setup
+#   - sampler-only, to balance mini-batches without weighting the loss
+#   - mild sqrt-inverse-frequency class weights, to avoid very large weights
+#   - unweighted control, to measure how much the balancing changes behavior
+
+top_model_sweeps:
+  # IEMOCAP Text family-best fine tuning.
+  - enabled: true
+    name_prefix: finetune_family_best
+    dataset: iemocap_text
+    base_config: iemocap/xlnet_bigru_att.yaml
+    test_groups: [5]
+    seeds: [42]
+    overrides:
+      experiment.output_root: outputs/winner_finetune
+      logging.tensorboard: false
+      optimizer.name: adamw
+      optimizer.weight_decay: 0.001
+      model.freeze_transformer: false
+      model.gru_hidden_size: 128
+      model.attention_size: 128
+      training.epochs: 12
+      training.early_stopping_patience: 4
+      training.batch_size: 8
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+      training.label_smoothing: 0.0
+      scheduler.patience: 1
+    grid:
+      optimizer.lr: [0.000012, 0.00001, 0.000008]
+      model.classifier_dropout: [0.25, 0.3]
+      text.max_length: [64, 96]
+
+  - enabled: true
+    name_prefix: finetune_family_best
+    dataset: iemocap_text
+    base_config: iemocap/textcnn.yaml
+    test_groups: [5]
+    seeds: [42]
+    overrides:
+      experiment.output_root: outputs/winner_finetune
+      logging.tensorboard: false
+      text.max_length: 64
+      optimizer.weight_decay: 0.0005
+      model.num_filters: 128
+      training.epochs: 24
+      training.early_stopping_patience: 6
+      training.batch_size: 32
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+      scheduler.patience: 2
+    grid:
+      optimizer.lr: [0.0005, 0.0003]
+      model.classifier_dropout: [0.35, 0.4]
+      training.label_smoothing: [0.03, 0.05]
+
+  - enabled: true
+    name_prefix: finetune_family_best
+    dataset: iemocap_text
+    base_config: iemocap/emonet_bilstm.yaml
+    test_groups: [5]
+    seeds: [42]
+    overrides:
+      experiment.output_root: outputs/winner_finetune
+      logging.tensorboard: false
+      text.max_length: 64
+      optimizer.weight_decay: 0.0001
+      model.hidden_size: 192
+      model.embedding_dropout: 0.25
+      model.lstm_dropout: 0.25
+      training.epochs: 28
+      training.early_stopping_patience: 7
+      training.batch_size: 32
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+      scheduler.patience: 2
+    grid:
+      optimizer.lr: [0.0005, 0.0003]
+      model.classifier_dropout: [0.3, 0.35]
+      training.label_smoothing: [0.03, 0.05]
+
+  # MELD family-best fine tuning with weighted loss.
+  - enabled: true
+    name_prefix: finetune_family_best
+    dataset: meld
+    base_config: iemocap/xlnet_bigru_att.yaml
+    test_groups: all
+    seeds: [42]
+    overrides:
+      experiment.output_root: outputs/winner_finetune
+      logging.tensorboard: false
+      optimizer.name: adamw
+      optimizer.weight_decay: 0.001
+      text.max_length: 48
+      model.freeze_transformer: false
+      model.gru_hidden_size: 128
+      model.attention_size: 128
+      training.epochs: 12
+      training.early_stopping_patience: 4
+      training.batch_size: 8
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+      scheduler.patience: 1
+    grid:
+      optimizer.lr: [0.000012, 0.00001, 0.000008]
+      model.classifier_dropout: [0.2, 0.25]
+      training.label_smoothing: [0.0, 0.03]
+
+  - enabled: true
+    name_prefix: finetune_family_best
+    dataset: meld
+    base_config: iemocap/textcnn.yaml
+    test_groups: all
+    seeds: [42]
+    overrides:
+      experiment.output_root: outputs/winner_finetune
+      logging.tensorboard: false
+      text.max_length: 48
+      optimizer.weight_decay: 0.0005
+      model.num_filters: 128
+      training.epochs: 24
+      training.early_stopping_patience: 6
+      training.batch_size: 64
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+      scheduler.patience: 2
+    grid:
+      optimizer.lr: [0.001, 0.0007]
+      model.classifier_dropout: [0.45, 0.5]
+      training.label_smoothing: [0.03, 0.05]
+
+  - enabled: true
+    name_prefix: finetune_family_best
+    dataset: meld
+    base_config: iemocap/emonet_bilstm.yaml
+    test_groups: all
+    seeds: [42]
+    overrides:
+      experiment.output_root: outputs/winner_finetune
+      logging.tensorboard: false
+      text.max_length: 48
+      optimizer.weight_decay: 0.0001
+      model.hidden_size: 192
+      model.embedding_dropout: 0.3
+      model.lstm_dropout: 0.3
+      training.epochs: 28
+      training.early_stopping_patience: 7
+      training.batch_size: 64
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+      scheduler.patience: 2
+    grid:
+      optimizer.lr: [0.0005, 0.0003]
+      model.classifier_dropout: [0.35, 0.4]
+      training.label_smoothing: [0.0, 0.03]
+
+  # MELD balancing probes around the XLNet winner.
+  - enabled: true
+    name_prefix: finetune_meld_sampler_only
+    dataset: meld
+    base_config: iemocap/xlnet_bigru_att.yaml
+    test_groups: all
+    seeds: [42]
+    overrides:
+      experiment.output_root: outputs/winner_finetune
+      logging.tensorboard: false
+      optimizer.name: adamw
+      optimizer.weight_decay: 0.001
+      text.max_length: 48
+      model.freeze_transformer: false
+      model.gru_hidden_size: 128
+      model.attention_size: 128
+      training.epochs: 12
+      training.early_stopping_patience: 4
+      training.batch_size: 8
+      training.class_weights: null
+      training.use_weighted_sampler: true
+      scheduler.patience: 1
+    grid:
+      optimizer.lr: [0.00001, 0.000008]
+      model.classifier_dropout: [0.2, 0.25]
+      training.label_smoothing: [0.0, 0.03]
+
+  - enabled: true
+    name_prefix: finetune_meld_mild_weights
+    dataset: meld
+    base_config: iemocap/xlnet_bigru_att.yaml
+    test_groups: all
+    seeds: [42]
+    overrides:
+      experiment.output_root: outputs/winner_finetune
+      logging.tensorboard: false
+      optimizer.name: adamw
+      optimizer.weight_decay: 0.001
+      text.max_length: 48
+      model.freeze_transformer: false
+      model.gru_hidden_size: 128
+      model.attention_size: 128
+      training.epochs: 12
+      training.early_stopping_patience: 4
+      training.batch_size: 8
+      training.class_weights: [1.2637, 2.5565, 2.5707, 1.008, 0.6132, 1.6103, 1.2123]
+      training.use_weighted_sampler: false
+      scheduler.patience: 1
+    grid:
+      optimizer.lr: [0.00001, 0.000008]
+      model.classifier_dropout: [0.2, 0.25]
+      training.label_smoothing: [0.0, 0.03]
+
+  - enabled: true
+    name_prefix: finetune_meld_unweighted_control
+    dataset: meld
+    base_config: iemocap/xlnet_bigru_att.yaml
+    test_groups: all
+    seeds: [42]
+    overrides:
+      experiment.output_root: outputs/winner_finetune
+      logging.tensorboard: false
+      optimizer.name: adamw
+      optimizer.weight_decay: 0.001
+      text.max_length: 48
+      model.freeze_transformer: false
+      model.gru_hidden_size: 128
+      model.attention_size: 128
+      training.epochs: 12
+      training.early_stopping_patience: 4
+      training.batch_size: 8
+      training.class_weights: null
+      training.use_weighted_sampler: false
+      scheduler.patience: 1
+    grid:
+      optimizer.lr: [0.00001]
+      model.classifier_dropout: [0.2, 0.25]
+      training.label_smoothing: [0.0, 0.03]

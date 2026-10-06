@@ -25,6 +25,7 @@ features:
   truncation: end
   padding_value: 0.0
   normalization: instance
+  cache_features: true
   cache_to_disk: true
   spec_augment:
     enabled: true
@@ -64,7 +65,9 @@ scheduler:
 training:
   epochs: 50
   batch_size: 16
-  num_workers: 0
+  num_workers: 4
+  pin_memory: true
+  persistent_workers: true
   early_stopping_patience: 10
   early_stopping_metric: uar
   gradient_clip: 1.0

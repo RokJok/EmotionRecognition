@@ -54,3 +54,36 @@ def test_trainer_stops_when_stop_request_exists(tmp_path):
     status = json.loads((tmp_path / "run_status.json").read_text(encoding="utf-8"))
     assert status["state"] == "stopped"
     assert status["current_epoch"] == 0
+
+
+def test_locked_run_status_file_does_not_abort_training_state_update(tmp_path, monkeypatch, caplog):
+    config = {
+        "training": {
+            "epochs": 1,
+            "mixed_precision": False,
+            "early_stopping_patience": 1,
+            "early_stopping_metric": "uar",
+        },
+        "optimizer": {"name": "adam", "lr": 1e-3},
+        "dataset": {"classes": ["neutral", "happy"]},
+        "logging": {"tensorboard": False},
+    }
+    logger = logging.getLogger("trainer-status-lock-test")
+    trainer = Trainer(
+        model=DummyModel(input_features=4, num_classes=2),
+        config=config,
+        criterion=nn.CrossEntropyLoss(),
+        device=torch.device("cpu"),
+        output_dir=tmp_path,
+        logger=logger,
+    )
+
+    def locked_status_write(payload, path):
+        raise PermissionError(13, "run_status.json is locked", path)
+
+    monkeypatch.setattr("src.training.trainer.save_json", locked_status_write)
+
+    with caplog.at_level(logging.WARNING, logger=logger.name):
+        trainer._write_status(state="stopped_early", current_epoch=1)
+
+    assert "file remained locked after retries" in caplog.text

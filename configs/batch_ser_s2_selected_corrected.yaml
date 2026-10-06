@@ -1,0 +1,100 @@
+top_model_sweeps:
+- enabled: true
+  name_prefix: ser_s2_moderate_corrected
+  dataset: emodb
+  base_config: iemocap/cnn_transformer.yaml
+  test_groups: all
+  seeds:
+  - 13
+  - 42
+  - 123
+  candidate_include_seed: false
+  overrides:
+    experiment.stage: ser_s2_moderate
+    logging.tensorboard: false
+    features.cache_features: true
+    features.cache_to_disk: true
+    training.num_workers: 4
+    training.pin_memory: true
+    training.persistent_workers: true
+    training.epochs: 50
+    training.early_stopping_patience: 10
+  trials:
+  - name: baseline_recipe
+    overrides: {}
+- enabled: true
+  name_prefix: ser_s2_moderate_corrected
+  dataset: iemocap
+  base_config: iemocap/cnn_transformer.yaml
+  test_groups: all
+  seeds:
+  - 13
+  - 42
+  - 123
+  candidate_include_seed: false
+  overrides:
+    experiment.stage: ser_s2_moderate
+    logging.tensorboard: false
+    features.cache_features: true
+    features.cache_to_disk: true
+    training.num_workers: 4
+    training.pin_memory: true
+    training.persistent_workers: true
+    training.epochs: 50
+    training.early_stopping_patience: 10
+  trials:
+  - name: baseline_recipe
+    overrides: {}
+  - name: lr_dropout_variant
+    overrides:
+      optimizer.lr: 0.0005
+      model.classifier_dropout: 0.2
+  - name: capacity_variant
+    overrides:
+      model.projection_dim: 192
+      model.ff_dim: 384
+  - name: specaug_strength_variant
+    overrides:
+      features.spec_augment.enabled: true
+      features.spec_augment.time_mask_param: 32
+      features.spec_augment.freq_mask_param: 10
+      features.spec_augment.num_time_masks: 3
+      features.spec_augment.num_freq_masks: 3
+- enabled: true
+  name_prefix: ser_s2_moderate_corrected
+  dataset: meld
+  base_config: iemocap/cnn_bilstm_attention.yaml
+  test_groups: all
+  seeds:
+  - 13
+  - 42
+  - 123
+  candidate_include_seed: false
+  overrides:
+    experiment.stage: ser_s2_moderate
+    logging.tensorboard: false
+    features.cache_features: true
+    features.cache_to_disk: true
+    training.num_workers: 4
+    training.pin_memory: true
+    training.persistent_workers: true
+    training.epochs: 50
+    training.early_stopping_patience: 10
+  trials:
+  - name: baseline_recipe
+    overrides: {}
+  - name: lr_dropout_variant
+    overrides:
+      optimizer.lr: 0.0005
+      model.classifier_dropout: 0.2
+  - name: capacity_variant
+    overrides:
+      model.hidden_size: 256
+      model.num_layers: 3
+  - name: specaug_strength_variant
+    overrides:
+      features.spec_augment.enabled: true
+      features.spec_augment.time_mask_param: 32
+      features.spec_augment.freq_mask_param: 10
+      features.spec_augment.num_time_masks: 3
+      features.spec_augment.num_freq_masks: 3

@@ -3,28 +3,42 @@
 # then set enabled: true and edit the grid.
 # For cnn_transformer, tune model.projection_dim/model.ff_dim instead of model.hidden_size.
 top_model_sweeps:
-  - enabled: false
-    name_prefix: tune_iemocap_winner
+  - enabled: true
+    name_prefix: tune_iemocap_bilstm
     dataset: iemocap
     base_config: iemocap/cnn_bilstm_attention.yaml
     test_groups: all
     seeds: [42]
+    overrides:
+      logging.tensorboard: false
+      features.cache_features: true
+      features.cache_to_disk: true
+      training.num_workers: 4
+      training.pin_memory: true
+      training.persistent_workers: true
     grid:
-      optimizer.lr: [0.001, 0.0005, 0.0002]
+      optimizer.lr: [0.001, 0.0005]
       model.classifier_dropout: [0.2, 0.3, 0.4]
-      model.hidden_size: [128, 256]
-      features.n_mels: [64, 80]
-      features.spec_augment.enabled: [true, false]
+      model.hidden_size: [128]
+      features.n_mels: [64]
+      features.spec_augment.enabled: [true]
 
-  - enabled: false
-    name_prefix: tune_emodb_winner
+  - enabled: true
+    name_prefix: tune_emodb_bilstm
     dataset: emodb
-    base_config: iemocap/cnn_lstm.yaml
+    base_config: iemocap/cnn_bilstm_attention.yaml
     test_groups: all
     seeds: [42]
+    overrides:
+      logging.tensorboard: false
+      features.cache_features: true
+      features.cache_to_disk: true
+      training.num_workers: 4
+      training.pin_memory: true
+      training.persistent_workers: true
     grid:
-      optimizer.lr: [0.001, 0.0005, 0.0002]
+      optimizer.lr: [0.001, 0.0005]
       model.classifier_dropout: [0.2, 0.3, 0.4]
-      model.hidden_size: [64, 128, 256]
-      features.n_mels: [64, 80]
-      features.spec_augment.enabled: [true, false]
+      model.hidden_size: [128]
+      features.n_mels: [64]
+      features.spec_augment.enabled: [true]

@@ -1,0 +1,10 @@
+# Template for T3 final confirmation. Generate a concrete batch with:
+# python scripts/select_ter_winners.py --stage ter_t2_refine --output configs/_generated/batch_ter_t3_selected.yaml
+matrix:
+  enabled: false
+  name_prefix: ter_t3_final
+  datasets: []
+  seeds: [13, 42, 123]
+  test_groups: all
+  candidate_include_seed: false
+  models: {}

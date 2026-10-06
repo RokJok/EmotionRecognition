@@ -1,0 +1,89 @@
+# Stage 3: confirmation runs for the selected XLNet candidates.
+#
+# Use this after batch_winner_finetune.yaml. These runs do not search for new
+# hyperparameters. They measure whether the selected settings remain stable
+# across seeds and, for IEMOCAP Text, across held-out sessions.
+#
+# Final selection rule:
+#   Rank candidates by mean validation UAR across seeds. Use test metrics only
+#   after the validation-based choice has been made.
+
+top_model_sweeps:
+  # IEMOCAP Text: confirm the settled Stage 2 XLNet candidate across every
+  # held-out session and three seeds.
+  - enabled: true
+    name_prefix: confirm_iemocap_xlnet
+    dataset: iemocap_text
+    base_config: iemocap/xlnet_bigru_att.yaml
+    test_groups: all
+    seeds: [13, 42, 123]
+    overrides:
+      experiment.output_root: outputs/seed_confirmation
+      logging.tensorboard: false
+      optimizer.name: adamw
+      optimizer.lr: 0.00001
+      optimizer.weight_decay: 0.001
+      text.max_length: 96
+      model.freeze_transformer: false
+      model.gru_hidden_size: 128
+      model.attention_size: 128
+      model.classifier_dropout: 0.3
+      training.epochs: 12
+      training.early_stopping_patience: 4
+      training.batch_size: 8
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+      training.label_smoothing: 0.0
+      scheduler.patience: 1
+
+  # MELD contender A: Stage 2 validation-UAR winner with fully balanced loss.
+  - enabled: true
+    name_prefix: confirm_meld_balanced_loss
+    dataset: meld
+    base_config: iemocap/xlnet_bigru_att.yaml
+    test_groups: all
+    seeds: [13, 42, 123]
+    overrides:
+      experiment.output_root: outputs/seed_confirmation
+      logging.tensorboard: false
+      optimizer.name: adamw
+      optimizer.lr: 0.000012
+      optimizer.weight_decay: 0.001
+      text.max_length: 48
+      model.freeze_transformer: false
+      model.gru_hidden_size: 128
+      model.attention_size: 128
+      model.classifier_dropout: 0.25
+      training.epochs: 12
+      training.early_stopping_patience: 4
+      training.batch_size: 8
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+      training.label_smoothing: 0.03
+      scheduler.patience: 1
+
+  # MELD contender B: promising Stage 2 mild sqrt-inverse-frequency weights.
+  - enabled: true
+    name_prefix: confirm_meld_mild_weights
+    dataset: meld
+    base_config: iemocap/xlnet_bigru_att.yaml
+    test_groups: all
+    seeds: [13, 42, 123]
+    overrides:
+      experiment.output_root: outputs/seed_confirmation
+      logging.tensorboard: false
+      optimizer.name: adamw
+      optimizer.lr: 0.000008
+      optimizer.weight_decay: 0.001
+      text.max_length: 48
+      model.freeze_transformer: false
+      model.gru_hidden_size: 128
+      model.attention_size: 128
+      model.classifier_dropout: 0.2
+      training.epochs: 12
+      training.early_stopping_patience: 4
+      training.batch_size: 8
+      training.class_weights: [1.2637, 2.5565, 2.5707, 1.008, 0.6132, 1.6103, 1.2123]
+      training.use_weighted_sampler: false
+      training.label_smoothing: 0.0
+      scheduler.patience: 1

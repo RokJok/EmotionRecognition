@@ -1,0 +1,170 @@
+top_model_sweeps:
+- enabled: true
+  name_prefix: ter_t2_refine
+  dataset: iemocap_text
+  base_config: iemocap/bigru_mha.yaml
+  test_groups: all
+  seeds:
+  - 13
+  - 42
+  - 123
+  candidate_include_seed: false
+  overrides:
+    experiment.stage: ter_t2_refine
+    experiment.output_root: outputs/ter_t2_refine
+    logging.tensorboard: false
+    training.epochs: 32
+    training.early_stopping_patience: 8
+  trials: &id001
+  - name: baseline_recipe
+    overrides: {}
+  - name: lower_lr
+    overrides:
+      optimizer.lr: 0.0005
+  - name: stronger_dropout
+    overrides:
+      model.classifier_dropout: 0.4
+  - name: mild_label_smoothing
+    overrides:
+      training.label_smoothing: 0.03
+  - name: wider_encoder
+    overrides:
+      model.hidden_size: 192
+- enabled: true
+  name_prefix: ter_t2_refine
+  dataset: meld
+  base_config: iemocap/textcnn.yaml
+  test_groups: all
+  seeds:
+  - 13
+  - 42
+  - 123
+  candidate_include_seed: false
+  overrides:
+    experiment.stage: ter_t2_refine
+    experiment.output_root: outputs/ter_t2_refine
+    logging.tensorboard: false
+    training.epochs: 32
+    training.early_stopping_patience: 8
+    text.max_length: 48
+    training.batch_size: 64
+  trials: *id001
+- enabled: true
+  name_prefix: ter_t2_meld_balanced_loss
+  dataset: meld
+  base_config: iemocap/bigru_mha.yaml
+  test_groups: all
+  seeds:
+  - 13
+  - 42
+  - 123
+  candidate_include_seed: false
+  overrides:
+    experiment.stage: ter_t2_refine
+    experiment.output_root: outputs/ter_t2_refine
+    logging.tensorboard: false
+    text.max_length: 48
+    optimizer.lr: 0.0005
+    optimizer.weight_decay: 0.0001
+    model.hidden_size: 128
+    model.classifier_dropout: 0.35
+    training.epochs: 28
+    training.early_stopping_patience: 7
+    training.batch_size: 64
+    training.label_smoothing: 0.03
+    training.class_weights: balanced
+    training.use_weighted_sampler: false
+  trials:
+  - name: baseline_recipe
+    overrides: {}
+- enabled: true
+  name_prefix: ter_t2_meld_sampler_only
+  dataset: meld
+  base_config: iemocap/bigru_mha.yaml
+  test_groups: all
+  seeds:
+  - 13
+  - 42
+  - 123
+  candidate_include_seed: false
+  overrides:
+    experiment.stage: ter_t2_refine
+    experiment.output_root: outputs/ter_t2_refine
+    logging.tensorboard: false
+    text.max_length: 48
+    optimizer.lr: 0.0005
+    optimizer.weight_decay: 0.0001
+    model.hidden_size: 128
+    model.classifier_dropout: 0.35
+    training.epochs: 28
+    training.early_stopping_patience: 7
+    training.batch_size: 64
+    training.label_smoothing: 0.03
+    training.class_weights: null
+    training.use_weighted_sampler: true
+  trials:
+  - name: baseline_recipe
+    overrides: {}
+- enabled: true
+  name_prefix: ter_t2_meld_mild_weights
+  dataset: meld
+  base_config: iemocap/bigru_mha.yaml
+  test_groups: all
+  seeds:
+  - 13
+  - 42
+  - 123
+  candidate_include_seed: false
+  overrides:
+    experiment.stage: ter_t2_refine
+    experiment.output_root: outputs/ter_t2_refine
+    logging.tensorboard: false
+    text.max_length: 48
+    optimizer.lr: 0.0005
+    optimizer.weight_decay: 0.0001
+    model.hidden_size: 128
+    model.classifier_dropout: 0.35
+    training.epochs: 28
+    training.early_stopping_patience: 7
+    training.batch_size: 64
+    training.label_smoothing: 0.03
+    training.class_weights:
+    - 1.2637
+    - 2.5565
+    - 2.5707
+    - 1.008
+    - 0.6132
+    - 1.6103
+    - 1.2123
+    training.use_weighted_sampler: false
+  trials:
+  - name: baseline_recipe
+    overrides: {}
+- enabled: true
+  name_prefix: ter_t2_meld_unweighted_control
+  dataset: meld
+  base_config: iemocap/bigru_mha.yaml
+  test_groups: all
+  seeds:
+  - 13
+  - 42
+  - 123
+  candidate_include_seed: false
+  overrides:
+    experiment.stage: ter_t2_refine
+    experiment.output_root: outputs/ter_t2_refine
+    logging.tensorboard: false
+    text.max_length: 48
+    optimizer.lr: 0.0005
+    optimizer.weight_decay: 0.0001
+    model.hidden_size: 128
+    model.classifier_dropout: 0.35
+    training.epochs: 28
+    training.early_stopping_patience: 7
+    training.batch_size: 64
+    training.label_smoothing: 0.03
+    training.class_weights: null
+    training.use_weighted_sampler: false
+  trials:
+  - name: baseline_recipe
+    overrides: {}

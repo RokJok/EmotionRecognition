@@ -322,6 +322,7 @@ class IEMOCAPDataset(Dataset):
         item = self.items[index]
         features = None
         cache_path = None
+        feature_augmentation_applied = False
         if self._should_use_cache():
             cache_identifier = item.get("cache_key", item["utterance_id"])
             cache_path = self.feature_extractor.cache_path_for(cache_identifier, self.cache_dir)
@@ -342,9 +343,10 @@ class IEMOCAPDataset(Dataset):
                     sample_rate=sample_rate,
                     training=self.training,
                 )
+                feature_augmentation_applied = self.training
             if cache_path is not None:
                 self._save_cached_features(cache_path, features)
-        if self.training:
+        if self.training and not feature_augmentation_applied:
             features = self.feature_extractor._apply_spec_augment(features.clone())
 
         return {

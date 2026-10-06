@@ -1,0 +1,10 @@
+# Template for S3 final seed confirmation. The selected concrete S3 batch is generated from S2 results:
+# python scripts/select_ser_winners.py --stage ser_s2_moderate --output configs/_generated/batch_ser_s3_selected.yaml
+matrix:
+  enabled: false
+  name_prefix: ser_s3_final
+  datasets: []
+  seeds: [13, 42, 123]
+  test_groups: all
+  candidate_include_seed: false
+  models: {}

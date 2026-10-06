@@ -2,7 +2,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import torchaudio
+try:
+    import torchaudio
+except Exception:
+    torchaudio = None
 
 
 DEFAULT_SPEAKER_METADATA = {
@@ -81,12 +84,13 @@ def _resolve_emodb_root(configured_root: str | Path) -> Path:
 
 
 def _audio_duration_seconds(audio_path: Path) -> float:
-    try:
-        metadata = torchaudio.info(str(audio_path))
-        if metadata.sample_rate > 0:
-            return float(metadata.num_frames) / float(metadata.sample_rate)
-    except Exception:
-        pass
+    if torchaudio is not None:
+        try:
+            metadata = torchaudio.info(str(audio_path))
+            if metadata.sample_rate > 0:
+                return float(metadata.num_frames) / float(metadata.sample_rate)
+        except Exception:
+            pass
 
     try:
         import soundfile as sf
@@ -97,8 +101,10 @@ def _audio_duration_seconds(audio_path: Path) -> float:
     except Exception:
         pass
 
-    waveform, sample_rate = torchaudio.load(str(audio_path))
-    return float(waveform.shape[-1]) / float(sample_rate)
+    if torchaudio is not None:
+        waveform, sample_rate = torchaudio.load(str(audio_path))
+        return float(waveform.shape[-1]) / float(sample_rate)
+    return 0.0
 
 
 def build_emodb_manifest(dataset_config: dict) -> list[dict]:

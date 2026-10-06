@@ -12,7 +12,7 @@ from src.data.iemocap_dataset import AudioEmotionDataset, expand_long_utterance_
 from src.data.manifests import build_dataset_manifest
 from src.data.preprocessing import FeatureExtractor
 from src.data.splits import build_splits
-from src.models import build_model
+from src.models import build_model, validate_model_config
 from src.training.evaluate import evaluate_split, save_evaluation_artifacts
 from src.training.losses import build_criterion, compute_balanced_class_weights
 from src.training.trainer import Trainer
@@ -33,11 +33,45 @@ def resolve_training_output_dir(
     )
 
 
+def feature_cache_enabled(feature_config: dict) -> bool:
+    if "cache_features" in feature_config:
+        return bool(feature_config.get("cache_features", False))
+    return bool(feature_config.get("cache_to_disk", False))
+
+
+def resolve_feature_cache_dir(config: dict, output_dir: Path) -> Path | None:
+    feature_config = config["features"]
+    if not feature_cache_enabled(feature_config):
+        return None
+    configured_cache_dir = feature_config.get("cache_dir", feature_config.get("feature_cache_dir"))
+    if configured_cache_dir:
+        cache_dir = Path(configured_cache_dir)
+        if not cache_dir.is_absolute():
+            cache_dir = Path(config["experiment"].get("output_root", "outputs")) / cache_dir
+    else:
+        cache_dir = Path(config["experiment"].get("output_root", output_dir.parent)) / "_feature_cache"
+    return cache_dir
+
+
+def dataloader_runtime_options(training_config: dict) -> dict:
+    num_workers = int(training_config.get("num_workers", 4))
+    pin_memory = bool(training_config.get("pin_memory", True))
+    persistent_workers = bool(training_config.get("persistent_workers", True)) and num_workers > 0
+    options = {
+        "num_workers": num_workers,
+        "pin_memory": pin_memory,
+        "persistent_workers": persistent_workers,
+    }
+    if num_workers > 0 and "prefetch_factor" in training_config:
+        options["prefetch_factor"] = int(training_config["prefetch_factor"])
+    return options
+
+
 def build_dataloaders(config: dict, manifest: list[dict], output_dir: Path):
     split_info = build_splits(manifest, config["split"], seed=config["experiment"]["seed"])
 
     feature_extractor = FeatureExtractor(config["features"])
-    cache_dir = output_dir / "feature_cache" if config["features"].get("cache_to_disk", False) else None
+    cache_dir = resolve_feature_cache_dir(config, output_dir)
     if cache_dir is not None:
         ensure_dir(cache_dir)
 
@@ -60,6 +94,14 @@ def build_dataloaders(config: dict, manifest: list[dict], output_dir: Path):
         "test": len(raw_test_items),
     }
     split_payload["long_utterance_strategy"] = str(config["features"].get("long_utterance_strategy", "truncate"))
+    split_payload["seed"] = config["experiment"]["seed"]
+    split_payload["split_strategy"] = split_info.split_mode
+    split_payload["model"] = config["model"]
+    split_payload["feature_cache"] = {
+        "enabled": cache_dir is not None,
+        "cache_dir": None if cache_dir is None else str(cache_dir.resolve()),
+        "config_hash": feature_extractor.config_hash(),
+    }
     save_json(split_payload, output_dir / "split_info.json")
 
     train_dataset = AudioEmotionDataset(
@@ -83,7 +125,7 @@ def build_dataloaders(config: dict, manifest: list[dict], output_dir: Path):
     )
 
     batch_size = config["training"]["batch_size"]
-    num_workers = config["training"].get("num_workers", 0)
+    loader_runtime = dataloader_runtime_options(config["training"])
 
     train_labels = [item["label_id"] for item in train_items]
     sampler = None
@@ -95,31 +137,12 @@ def build_dataloaders(config: dict, manifest: list[dict], output_dir: Path):
         sample_weights = [float(class_weights[label]) for label in train_labels]
         sampler = WeightedRandomSampler(sample_weights, num_samples=len(sample_weights), replacement=True)
 
-    train_loader = DataLoader(
-        train_dataset,
-        batch_size=batch_size,
-        shuffle=sampler is None,
-        sampler=sampler,
-        num_workers=num_workers,
-        pin_memory=torch.cuda.is_available(),
-        collate_fn=pad_collate,
-    )
-    val_loader = DataLoader(
-        val_dataset,
-        batch_size=batch_size,
-        shuffle=False,
-        num_workers=num_workers,
-        pin_memory=torch.cuda.is_available(),
-        collate_fn=pad_collate,
-    )
-    test_loader = DataLoader(
-        test_dataset,
-        batch_size=batch_size,
-        shuffle=False,
-        num_workers=num_workers,
-        pin_memory=torch.cuda.is_available(),
-        collate_fn=pad_collate,
-    )
+    loader_kwargs = {"batch_size": batch_size, "collate_fn": pad_collate, **loader_runtime}
+    if not loader_kwargs["persistent_workers"]:
+        loader_kwargs.pop("persistent_workers")
+    train_loader = DataLoader(train_dataset, shuffle=sampler is None, sampler=sampler, **loader_kwargs)
+    val_loader = DataLoader(val_dataset, shuffle=False, **loader_kwargs)
+    test_loader = DataLoader(test_dataset, shuffle=False, **loader_kwargs)
     return train_loader, val_loader, test_loader, feature_extractor.feature_dim, split_info
 
 
@@ -136,6 +159,7 @@ def main() -> None:
     args = parser.parse_args()
 
     config = hydrate_dataset_config(load_config(args.config))
+    validate_model_config(config["model"])
     resume_path = args.resume or config["training"].get("resume_from")
     output_dir = resolve_training_output_dir(
         config,
@@ -144,6 +168,17 @@ def main() -> None:
     )
     ensure_dir(output_dir)
     save_config(config, output_dir / "config_resolved.yaml")
+    save_json(
+        {
+            "seed": config["experiment"]["seed"],
+            "dataset": config["dataset"].get("name"),
+            "split": config.get("split", {}),
+            "model": config.get("model", {}),
+            "stage": config["experiment"].get("stage"),
+            "candidate_name": config["experiment"].get("candidate_name"),
+        },
+        output_dir / "run_metadata.json",
+    )
 
     logger = setup_logging(output_dir / "logs" / "train.log")
     set_seed(config["experiment"]["seed"])
@@ -152,7 +187,7 @@ def main() -> None:
 
     dataset_name = config["dataset"].get("display_name", config["dataset"].get("name", "dataset"))
     logger.info("Building %s manifest from %s", dataset_name, config["dataset"]["root"])
-    manifest = build_dataset_manifest(config["dataset"])
+    manifest = build_dataset_manifest(config["dataset"], logger=logger)
     logger.info("Loaded %d utterances after label filtering.", len(manifest))
 
     train_loader, val_loader, test_loader, input_features, split_info = build_dataloaders(config, manifest, output_dir)

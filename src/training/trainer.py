@@ -2,14 +2,27 @@ from __future__ import annotations
 
 import csv
 import os
+import time
 from pathlib import Path
 
 import torch
 from torch import optim
-from tqdm import tqdm
+
+try:
+    from tqdm import tqdm
+except Exception:
+    class tqdm:
+        def __init__(self, iterable, *args, **kwargs):
+            self.iterable = iterable
+
+        def __iter__(self):
+            return iter(self.iterable)
+
+        def set_postfix(self, *args, **kwargs) -> None:
+            return None
 
 from src.training.evaluate import evaluate_split
-from src.utils.io import save_json
+from src.utils.io import ensure_dir, save_json
 
 try:
     from torch.utils.tensorboard import SummaryWriter
@@ -43,6 +56,7 @@ class Trainer:
         self.history_path = output_dir / "train_history.csv"
         self.metric_name = config["training"].get("early_stopping_metric", "uar")
         self.patience = int(config["training"].get("early_stopping_patience", 5))
+        self.save_last_checkpoint = bool(config["training"].get("save_last_checkpoint", False))
         self.best_metric = float("-inf")
         self.start_epoch = 1
         self.status_path = output_dir / "run_status.json"
@@ -50,7 +64,11 @@ class Trainer:
         self.last_metrics: dict | None = None
         self.writer = None
         if config.get("logging", {}).get("tensorboard", True) and SummaryWriter is not None:
-            self.writer = SummaryWriter(log_dir=str(output_dir / "tensorboard"))
+            tensorboard_dir = ensure_dir(output_dir / "tensorboard")
+            try:
+                self.writer = SummaryWriter(log_dir=str(tensorboard_dir))
+            except Exception as exc:
+                logger.warning("TensorBoard logging disabled because the writer could not start: %s", exc)
         self._init_history_file()
         self._write_status(state="initialized", current_epoch=0)
 
@@ -97,7 +115,16 @@ class Trainer:
         with self.history_path.open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(
                 handle,
-                fieldnames=["epoch", "train_loss", "val_loss", "val_accuracy", "val_uar", "val_macro_f1", "learning_rate"],
+                fieldnames=[
+                    "epoch",
+                    "train_loss",
+                    "val_loss",
+                    "val_accuracy",
+                    "val_uar",
+                    "val_macro_f1",
+                    "learning_rate",
+                    "epoch_seconds",
+                ],
             )
             writer.writeheader()
 
@@ -105,9 +132,27 @@ class Trainer:
         with self.history_path.open("a", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(
                 handle,
-                fieldnames=["epoch", "train_loss", "val_loss", "val_accuracy", "val_uar", "val_macro_f1", "learning_rate"],
+                fieldnames=[
+                    "epoch",
+                    "train_loss",
+                    "val_loss",
+                    "val_accuracy",
+                    "val_uar",
+                    "val_macro_f1",
+                    "learning_rate",
+                    "epoch_seconds",
+                ],
             )
             writer.writerow(row)
+
+    def _add_scalar(self, tag: str, value: float, epoch: int) -> None:
+        if self.writer is None:
+            return
+        try:
+            self.writer.add_scalar(tag, value, epoch)
+        except Exception as exc:
+            self.logger.warning("TensorBoard logging disabled after write failure: %s", exc)
+            self.writer = None
 
     def _save_checkpoint(self, path: Path, epoch: int, metric_value: float) -> None:
         torch.save(
@@ -157,7 +202,13 @@ class Trainer:
         }
         if last_metrics is not None:
             payload["last_metrics"] = last_metrics
-        save_json(payload, self.status_path)
+        try:
+            save_json(payload, self.status_path)
+        except PermissionError as exc:
+            self.logger.warning(
+                "Could not update run status because the file remained locked after retries: %s",
+                exc,
+            )
 
     def train_epoch(self, dataloader, epoch: int) -> float:
         self.model.train()
@@ -206,6 +257,7 @@ class Trainer:
         try:
             for epoch in range(self.start_epoch, epochs + 1):
                 self._raise_if_stop_requested()
+                epoch_start = time.perf_counter()
                 train_loss = self.train_epoch(train_loader, epoch)
                 val_results = evaluate_split(
                     model=self.model,
@@ -223,6 +275,7 @@ class Trainer:
                         self.scheduler.step(val_metric)
                     else:
                         self.scheduler.step()
+                epoch_seconds = time.perf_counter() - epoch_start
 
                 history_row = {
                     "epoch": epoch,
@@ -232,6 +285,7 @@ class Trainer:
                     "val_uar": val_results["metrics"]["uar"],
                     "val_macro_f1": val_results["metrics"]["macro_f1"],
                     "learning_rate": learning_rate,
+                    "epoch_seconds": epoch_seconds,
                 }
                 self._append_history(history_row)
 
@@ -242,16 +296,18 @@ class Trainer:
                     "val_uar": val_results["metrics"]["uar"],
                     "val_macro_f1": val_results["metrics"]["macro_f1"],
                     "learning_rate": learning_rate,
+                    "epoch_seconds": epoch_seconds,
                 }
 
                 if self.writer is not None:
-                    self.writer.add_scalar("loss/train", train_loss, epoch)
-                    self.writer.add_scalar("loss/val", val_results["loss"], epoch)
-                    self.writer.add_scalar("metrics/val_accuracy", val_results["metrics"]["accuracy"], epoch)
-                    self.writer.add_scalar("metrics/val_uar", val_results["metrics"]["uar"], epoch)
-                    self.writer.add_scalar("metrics/val_macro_f1", val_results["metrics"]["macro_f1"], epoch)
+                    self._add_scalar("loss/train", train_loss, epoch)
+                    self._add_scalar("loss/val", val_results["loss"], epoch)
+                    self._add_scalar("metrics/val_accuracy", val_results["metrics"]["accuracy"], epoch)
+                    self._add_scalar("metrics/val_uar", val_results["metrics"]["uar"], epoch)
+                    self._add_scalar("metrics/val_macro_f1", val_results["metrics"]["macro_f1"], epoch)
 
-                self._save_checkpoint(self.output_dir / "last.pt", epoch=epoch, metric_value=val_metric)
+                if self.save_last_checkpoint:
+                    self._save_checkpoint(self.output_dir / "last.pt", epoch=epoch, metric_value=val_metric)
                 if val_metric > self.best_metric:
                     self.best_metric = val_metric
                     epochs_without_improvement = 0
@@ -260,7 +316,7 @@ class Trainer:
                     epochs_without_improvement += 1
 
                 self.logger.info(
-                    "Epoch %d | train_loss=%.4f val_loss=%.4f val_acc=%.4f val_uar=%.4f val_macro_f1=%.4f lr=%.6f",
+                    "Epoch %d | train_loss=%.4f val_loss=%.4f val_acc=%.4f val_uar=%.4f val_macro_f1=%.4f lr=%.6f seconds=%.2f",
                     epoch,
                     train_loss,
                     val_results["loss"],
@@ -268,6 +324,7 @@ class Trainer:
                     val_results["metrics"]["uar"],
                     val_results["metrics"]["macro_f1"],
                     learning_rate,
+                    epoch_seconds,
                 )
                 self._write_status(
                     state="running",

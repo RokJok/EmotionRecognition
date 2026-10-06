@@ -214,7 +214,7 @@ outputs/
     run_status.json
     train_history.csv
     best.pt
-    last.pt
+    last.pt              # only with training.save_last_checkpoint: true
     logs/
       train.log
     evaluation/

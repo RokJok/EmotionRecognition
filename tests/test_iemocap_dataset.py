@@ -19,7 +19,10 @@ class DummyFeatureExtractor:
 
     def extract_from_waveform(self, waveform, sample_rate: int, training: bool = False):
         self.extract_calls += 1
-        return self.features.clone()
+        features = self.features.clone()
+        if training:
+            features = self._apply_spec_augment(features)
+        return features
 
     def _apply_spec_augment(self, features: torch.Tensor) -> torch.Tensor:
         return features + 1
@@ -103,6 +106,44 @@ def test_dataset_skips_future_cache_writes_after_save_failure(tmp_path, monkeypa
     assert extractor.extract_calls == 2
     assert len(save_calls) == 1
     assert not (cache_dir / "utt_002.pt").exists()
+
+
+def test_training_cache_stores_clean_features_and_applies_specaugment_on_load(tmp_path):
+    cache_dir = tmp_path / "feature_cache"
+    cache_dir.mkdir()
+    clean_features = torch.arange(6, dtype=torch.float32).reshape(3, 2)
+    extractor = DummyFeatureExtractor(cache_dir=cache_dir, features=clean_features)
+    dataset = IEMOCAPDataset(
+        items=[{"audio_path": "dummy.wav", "utterance_id": "utt_003", "label_id": 1}],
+        feature_extractor=extractor,
+        cache_dir=cache_dir,
+        training=True,
+    )
+
+    first = dataset[0]
+    cached = torch.load(cache_dir / "utt_003.pt", map_location="cpu")
+    second = dataset[0]
+
+    assert extractor.extract_calls == 1
+    assert torch.equal(cached, clean_features)
+    assert torch.equal(first["inputs"], clean_features + 1)
+    assert torch.equal(second["inputs"], clean_features + 1)
+
+
+def test_uncached_training_path_applies_specaugment_once(tmp_path):
+    clean_features = torch.arange(6, dtype=torch.float32).reshape(3, 2)
+    extractor = DummyFeatureExtractor(cache_dir=tmp_path, features=clean_features)
+    dataset = IEMOCAPDataset(
+        items=[{"audio_path": "dummy.wav", "utterance_id": "utt_004", "label_id": 1}],
+        feature_extractor=extractor,
+        cache_dir=None,
+        training=True,
+    )
+
+    sample = dataset[0]
+
+    assert extractor.extract_calls == 1
+    assert torch.equal(sample["inputs"], clean_features + 1)
 
 
 def test_expand_long_utterance_items_splits_without_losing_tail():

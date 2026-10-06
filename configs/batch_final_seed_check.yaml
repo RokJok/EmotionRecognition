@@ -1,0 +1,26 @@
+# Final robustness check for the selected baseline recipe.
+# This evaluates the same model across all held-out groups with several seeds.
+#
+# Expected count:
+# - IEMOCAP: 5 sessions x 3 seeds = 15 runs
+# - Emo-DB: 10 speakers x 3 seeds = 30 runs
+# - Total: 45 runs
+#
+# candidate_include_seed: false keeps all seeds grouped together in
+# outputs/candidate_leaderboard.csv while preserving seed in each run name.
+matrix:
+  name_prefix: seedcheck
+  datasets: [iemocap, emodb]
+  seeds: [13, 42, 123]
+  test_groups: all
+  candidate_include_seed: false
+  overrides:
+    logging.tensorboard: false
+    features.cache_features: true
+    features.cache_to_disk: true
+    training.num_workers: 4
+    training.pin_memory: true
+    training.persistent_workers: true
+  models:
+    cnn_bilstm_attention:
+      base_config: iemocap/cnn_bilstm_attention.yaml

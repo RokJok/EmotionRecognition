@@ -1,6 +1,7 @@
 datasets:
   iemocap:
     display_name: IEMOCAP
+    dataset_role: matched_audio_transcript
     loader: iemocap
     root: data/IEMOCAP
     include_improvised: true
@@ -19,10 +20,12 @@ datasets:
       selector_label: Test session
       test_group: 5
       selectable_groups: [1, 2, 3, 4, 5]
+      validation_strategy: nested_group
       val_ratio: 0.1
       stratify: true
   emodb:
     display_name: Emo-DB
+    dataset_role: audio_only_robustness
     loader: emodb
     root: EMODB
     classes: [anger, boredom, disgust, fear, happiness, sadness, neutral]
@@ -52,5 +55,37 @@ datasets:
       selector_label: Test speaker
       test_group: "03"
       selectable_groups: ["03", "08", "09", "10", "11", "12", "13", "14", "15", "16"]
+      validation_strategy: nested_group
       val_ratio: 0.1
       stratify: true
+  meld:
+    display_name: MELD
+    dataset_role: matched_audio_transcript
+    loader: meld
+    root: MELD.Raw
+    # TODO: Add LIEPA 2 as future work if the thesis scope expands beyond the matched IEMOCAP/MELD setup.
+    require_audio: true
+    validate_media: true
+    media_validation_timeout_seconds: 8.0
+    media_validation_cache: .ser_media_validation_cache.json
+    media_validation_cache_save_interval: 250
+    manifest_log_interval: 1000
+    classes: [anger, disgust, fear, joy, neutral, sadness, surprise]
+    label_mapping:
+      anger: anger
+      disgust: disgust
+      fear: fear
+      joy: joy
+      neutral: neutral
+      sadness: sadness
+      surprise: surprise
+    split:
+      mode: predefined
+      split_field: split
+      train_value: train
+      val_value: dev
+      test_value: test
+      group_label: split
+      selector_label: Official split
+      selectable_groups: [official]
+      test_group: official

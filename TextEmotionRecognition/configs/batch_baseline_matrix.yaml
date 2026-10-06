@@ -1,0 +1,15 @@
+matrix:
+  enabled: true
+  name_prefix: baseline
+  datasets: [iemocap_text, meld]
+  seeds: [42]
+  test_groups: all
+  overrides:
+    logging.tensorboard: false
+  models:
+    textcnn:
+      base_config: iemocap/textcnn.yaml
+    emonet_bilstm:
+      base_config: iemocap/emonet_bilstm.yaml
+    xlnet_bigru_att:
+      base_config: iemocap/xlnet_bigru_att.yaml

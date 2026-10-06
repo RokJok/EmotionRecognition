@@ -1,0 +1,30 @@
+experiments:
+  - enabled: true
+    name: first_iemocap_text_textcnn_s5
+    candidate_name: first_iemocap_text_textcnn
+    base_config: first_run/iemocap_textcnn_s5.yaml
+
+  - enabled: true
+    name: first_iemocap_text_emonet_bilstm_s5
+    candidate_name: first_iemocap_text_emonet_bilstm
+    base_config: first_run/iemocap_emonet_bilstm_s5.yaml
+
+  - enabled: true
+    name: first_iemocap_text_xlnet_bigru_att_s5
+    candidate_name: first_iemocap_text_xlnet_bigru_att
+    base_config: first_run/iemocap_xlnet_bigru_att_s5.yaml
+
+  - enabled: true
+    name: first_meld_textcnn_official
+    candidate_name: first_meld_textcnn
+    base_config: first_run/meld_textcnn_official.yaml
+
+  - enabled: true
+    name: first_meld_emonet_bilstm_official
+    candidate_name: first_meld_emonet_bilstm
+    base_config: first_run/meld_emonet_bilstm_official.yaml
+
+  - enabled: true
+    name: first_meld_xlnet_bigru_att_official
+    candidate_name: first_meld_xlnet_bigru_att
+    base_config: first_run/meld_xlnet_bigru_att_official.yaml

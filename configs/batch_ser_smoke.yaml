@@ -1,0 +1,24 @@
+# Tiny smoke batch for checking generated configs and one short training pass.
+matrix:
+  name_prefix: ser_smoke
+  datasets: [meld]
+  seeds: [13]
+  test_groups:
+    emodb: ["03"]
+    meld: [official]
+  candidate_include_seed: false
+  overrides:
+    experiment.stage: ser_smoke
+    logging.tensorboard: false
+    features.cache_features: true
+    features.cache_to_disk: true
+    features.max_duration_seconds: 1.0
+    training.epochs: 1
+    training.early_stopping_patience: 1
+    training.batch_size: 8
+    training.num_workers: 4
+    training.pin_memory: true
+    training.persistent_workers: true
+  models:
+    cnn_lstm:
+      base_config: iemocap/cnn_lstm.yaml

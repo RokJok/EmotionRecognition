@@ -1,0 +1,131 @@
+# T1 model-selection search for the thesis-aligned from-scratch TER pipeline.
+# Selection is validation-UAR only, across seeds and held-out groups.
+top_model_sweeps:
+  - enabled: true
+    name_prefix: ter_t1_select
+    dataset: iemocap_text
+    base_config: iemocap/textcnn.yaml
+    test_groups: all
+    seeds: [13, 42, 123]
+    candidate_include_seed: false
+    overrides:
+      experiment.stage: ter_t1_matched_multiseed
+      experiment.output_root: outputs/ter_t1_matched_multiseed
+      logging.tensorboard: false
+      training.epochs: 24
+      training.early_stopping_patience: 6
+      training.batch_size: 32
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+    grid:
+      optimizer.lr: [0.001, 0.0005]
+      model.classifier_dropout: [0.4, 0.5]
+      training.label_smoothing: [0.0, 0.05]
+
+  - enabled: true
+    name_prefix: ter_t1_select
+    dataset: iemocap_text
+    base_config: iemocap/emonet_bilstm.yaml
+    test_groups: all
+    seeds: [13, 42, 123]
+    candidate_include_seed: false
+    overrides:
+      experiment.stage: ter_t1_matched_multiseed
+      experiment.output_root: outputs/ter_t1_matched_multiseed
+      logging.tensorboard: false
+      training.epochs: 28
+      training.early_stopping_patience: 7
+      training.batch_size: 32
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+    grid:
+      optimizer.lr: [0.001, 0.0005]
+      model.hidden_size: [128, 192]
+      model.classifier_dropout: [0.3, 0.4]
+
+  - enabled: true
+    name_prefix: ter_t1_select
+    dataset: iemocap_text
+    base_config: iemocap/bigru_mha.yaml
+    test_groups: all
+    seeds: [13, 42, 123]
+    candidate_include_seed: false
+    overrides:
+      experiment.stage: ter_t1_matched_multiseed
+      experiment.output_root: outputs/ter_t1_matched_multiseed
+      logging.tensorboard: false
+      training.epochs: 28
+      training.early_stopping_patience: 7
+      training.batch_size: 32
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+    grid:
+      optimizer.lr: [0.001, 0.0005]
+      model.hidden_size: [128, 192]
+      model.classifier_dropout: [0.25, 0.35]
+
+  - enabled: true
+    name_prefix: ter_t1_select
+    dataset: meld
+    base_config: iemocap/textcnn.yaml
+    test_groups: all
+    seeds: [13, 42, 123]
+    candidate_include_seed: false
+    overrides:
+      experiment.stage: ter_t1_matched_multiseed
+      experiment.output_root: outputs/ter_t1_matched_multiseed
+      logging.tensorboard: false
+      text.max_length: 48
+      training.epochs: 24
+      training.early_stopping_patience: 6
+      training.batch_size: 64
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+    grid:
+      optimizer.lr: [0.001, 0.0005]
+      model.classifier_dropout: [0.4, 0.5]
+      training.label_smoothing: [0.0, 0.05]
+
+  - enabled: true
+    name_prefix: ter_t1_select
+    dataset: meld
+    base_config: iemocap/emonet_bilstm.yaml
+    test_groups: all
+    seeds: [13, 42, 123]
+    candidate_include_seed: false
+    overrides:
+      experiment.stage: ter_t1_matched_multiseed
+      experiment.output_root: outputs/ter_t1_matched_multiseed
+      logging.tensorboard: false
+      text.max_length: 48
+      training.epochs: 28
+      training.early_stopping_patience: 7
+      training.batch_size: 64
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+    grid:
+      optimizer.lr: [0.001, 0.0005]
+      model.hidden_size: [128, 192]
+      model.classifier_dropout: [0.3, 0.4]
+
+  - enabled: true
+    name_prefix: ter_t1_select
+    dataset: meld
+    base_config: iemocap/bigru_mha.yaml
+    test_groups: all
+    seeds: [13, 42, 123]
+    candidate_include_seed: false
+    overrides:
+      experiment.stage: ter_t1_matched_multiseed
+      experiment.output_root: outputs/ter_t1_matched_multiseed
+      logging.tensorboard: false
+      text.max_length: 48
+      training.epochs: 28
+      training.early_stopping_patience: 7
+      training.batch_size: 64
+      training.class_weights: balanced
+      training.use_weighted_sampler: false
+    grid:
+      optimizer.lr: [0.001, 0.0005]
+      model.hidden_size: [128, 192]
+      model.classifier_dropout: [0.25, 0.35]
