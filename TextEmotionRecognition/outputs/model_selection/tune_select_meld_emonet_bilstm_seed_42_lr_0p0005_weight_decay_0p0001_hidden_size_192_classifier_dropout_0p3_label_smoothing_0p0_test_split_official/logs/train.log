@@ -1,0 +1,18 @@
+2026-05-29 02:32:06,198 | INFO | Building MELD manifest from ../MELD.Raw
+2026-05-29 02:32:07,240 | INFO | Loaded 13708 utterances after label filtering.
+2026-05-29 02:32:07,320 | INFO | Using device: cuda
+2026-05-29 02:32:14,833 | INFO | Epoch 1 | train_loss=1.7816 val_loss=1.8826 val_acc=0.3895 val_uar=0.3066 val_macro_f1=0.2865 lr=0.000500
+2026-05-29 02:32:20,975 | INFO | Epoch 2 | train_loss=1.6142 val_loss=1.9237 val_acc=0.4554 val_uar=0.3579 val_macro_f1=0.3356 lr=0.000500
+2026-05-29 02:32:26,951 | INFO | Epoch 3 | train_loss=1.4906 val_loss=1.9095 val_acc=0.4391 val_uar=0.3580 val_macro_f1=0.3311 lr=0.000500
+2026-05-29 02:32:32,591 | INFO | Epoch 4 | train_loss=1.3605 val_loss=1.9098 val_acc=0.4121 val_uar=0.3689 val_macro_f1=0.3297 lr=0.000500
+2026-05-29 02:32:38,386 | INFO | Epoch 5 | train_loss=1.2412 val_loss=2.0346 val_acc=0.4382 val_uar=0.3590 val_macro_f1=0.3386 lr=0.000500
+2026-05-29 02:32:44,220 | INFO | Epoch 6 | train_loss=1.1337 val_loss=2.0832 val_acc=0.4743 val_uar=0.3713 val_macro_f1=0.3513 lr=0.000500
+2026-05-29 02:32:49,783 | INFO | Epoch 7 | train_loss=1.0220 val_loss=2.2039 val_acc=0.4121 val_uar=0.3591 val_macro_f1=0.3222 lr=0.000500
+2026-05-29 02:32:55,560 | INFO | Epoch 8 | train_loss=0.9216 val_loss=2.2746 val_acc=0.4202 val_uar=0.4001 val_macro_f1=0.3541 lr=0.000500
+2026-05-29 02:33:01,608 | INFO | Epoch 9 | train_loss=0.8626 val_loss=2.4089 val_acc=0.4265 val_uar=0.3687 val_macro_f1=0.3395 lr=0.000500
+2026-05-29 02:33:07,298 | INFO | Epoch 10 | train_loss=0.7925 val_loss=2.6673 val_acc=0.4563 val_uar=0.3783 val_macro_f1=0.3494 lr=0.000500
+2026-05-29 02:33:12,976 | INFO | Epoch 11 | train_loss=0.7242 val_loss=2.7604 val_acc=0.4418 val_uar=0.3528 val_macro_f1=0.3364 lr=0.000500
+2026-05-29 02:33:18,651 | INFO | Epoch 12 | train_loss=0.6135 val_loss=3.1020 val_acc=0.4590 val_uar=0.3482 val_macro_f1=0.3338 lr=0.000250
+2026-05-29 02:33:24,331 | INFO | Epoch 13 | train_loss=0.5566 val_loss=3.2453 val_acc=0.4788 val_uar=0.3676 val_macro_f1=0.3568 lr=0.000250
+2026-05-29 02:33:24,900 | INFO | val metrics | acc=0.4202 uar=0.4001 macro_f1=0.3541
+2026-05-29 02:33:25,801 | INFO | test metrics | acc=0.4307 uar=0.3785 macro_f1=0.3348

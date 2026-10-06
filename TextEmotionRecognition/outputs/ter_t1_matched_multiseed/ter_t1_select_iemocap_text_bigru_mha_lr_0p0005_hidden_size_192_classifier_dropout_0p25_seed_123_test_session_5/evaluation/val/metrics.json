@@ -1,0 +1,64 @@
+{
+  "split": "val",
+  "model_name": "bigru_mha",
+  "loss": 1.361725473177853,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\TextEmotionRecognition\\configs\\_generated\\ter_t1_select_iemocap_text_bigru_mha_lr_0p0005_hidden_size_192_classifier_dropout_0p25_seed_123_test_session_5.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\TextEmotionRecognition\\outputs\\ter_t1_matched_multiseed\\ter_t1_select_iemocap_text_bigru_mha_lr_0p0005_hidden_size_192_classifier_dropout_0p25_seed_123_test_session_5\\best.pt",
+  "metrics": {
+    "accuracy": 0.6138248847926268,
+    "uar": 0.6337178587218463,
+    "macro_f1": 0.621606769950632,
+    "per_class": {
+      "angry": {
+        "precision": 0.6978723404255319,
+        "recall": 0.7161572052401747,
+        "f1": 0.7068965517241379,
+        "support": 229
+      },
+      "happy": {
+        "precision": 0.6666666666666666,
+        "recall": 0.6330935251798561,
+        "f1": 0.6494464944649446,
+        "support": 278
+      },
+      "sad": {
+        "precision": 0.515625,
+        "recall": 0.6804123711340206,
+        "f1": 0.5866666666666667,
+        "support": 194
+      },
+      "neutral": {
+        "precision": 0.5878787878787879,
+        "recall": 0.5052083333333334,
+        "f1": 0.5434173669467787,
+        "support": 384
+      }
+    },
+    "confusion_matrix": [
+      [
+        164,
+        13,
+        18,
+        34
+      ],
+      [
+        12,
+        176,
+        23,
+        67
+      ],
+      [
+        12,
+        15,
+        132,
+        35
+      ],
+      [
+        47,
+        60,
+        83,
+        194
+      ]
+    ]
+  }
+}

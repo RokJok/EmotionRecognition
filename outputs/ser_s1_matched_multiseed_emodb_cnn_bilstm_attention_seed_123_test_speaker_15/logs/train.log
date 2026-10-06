@@ -1,0 +1,17 @@
+2026-06-06 00:11:48,472 | INFO | Building Emo-DB manifest from EMODB
+2026-06-06 00:11:48,760 | INFO | Loaded 535 utterances after label filtering.
+2026-06-06 00:11:48,782 | INFO | Using device: cuda
+2026-06-06 00:12:26,705 | INFO | Epoch 1 | train_loss=1.8256 val_loss=1.9790 val_acc=0.3239 val_uar=0.2984 val_macro_f1=0.2210 lr=0.001000 seconds=36.04
+2026-06-06 00:12:31,833 | INFO | Epoch 2 | train_loss=1.4737 val_loss=1.9987 val_acc=0.2394 val_uar=0.1905 val_macro_f1=0.1514 lr=0.001000 seconds=5.10
+2026-06-06 00:12:36,875 | INFO | Epoch 3 | train_loss=1.3576 val_loss=1.8157 val_acc=0.3662 val_uar=0.3131 val_macro_f1=0.2392 lr=0.001000 seconds=4.98
+2026-06-06 00:12:41,744 | INFO | Epoch 4 | train_loss=1.1836 val_loss=2.7250 val_acc=0.1972 val_uar=0.1429 val_macro_f1=0.0800 lr=0.001000 seconds=4.84
+2026-06-06 00:12:46,931 | INFO | Epoch 5 | train_loss=1.2341 val_loss=2.6434 val_acc=0.2254 val_uar=0.1746 val_macro_f1=0.1274 lr=0.001000 seconds=5.15
+2026-06-06 00:12:52,103 | INFO | Epoch 6 | train_loss=1.1052 val_loss=2.0875 val_acc=0.3239 val_uar=0.2828 val_macro_f1=0.2280 lr=0.001000 seconds=5.14
+2026-06-06 00:12:56,888 | INFO | Epoch 7 | train_loss=1.0556 val_loss=2.2981 val_acc=0.3521 val_uar=0.2778 val_macro_f1=0.2572 lr=0.001000 seconds=4.75
+2026-06-06 00:13:01,948 | INFO | Epoch 8 | train_loss=1.0835 val_loss=2.2726 val_acc=0.2958 val_uar=0.2667 val_macro_f1=0.2203 lr=0.000500 seconds=5.03
+2026-06-06 00:13:06,733 | INFO | Epoch 9 | train_loss=0.9223 val_loss=2.3029 val_acc=0.2817 val_uar=0.2479 val_macro_f1=0.2086 lr=0.000500 seconds=4.75
+2026-06-06 00:13:11,646 | INFO | Epoch 10 | train_loss=0.9241 val_loss=2.1314 val_acc=0.2958 val_uar=0.2921 val_macro_f1=0.2380 lr=0.000500 seconds=4.88
+2026-06-06 00:13:11,649 | INFO | Early stopping triggered after 7 epochs without improvement.
+2026-06-06 00:13:11,652 | INFO | Evaluating best checkpoint: outputs\ser_s1_matched_multiseed_emodb_cnn_bilstm_attention_seed_123_test_speaker_15\best.pt
+2026-06-06 00:13:12,614 | INFO | val metrics | acc=0.3662 uar=0.3131 macro_f1=0.2392
+2026-06-06 00:13:28,658 | INFO | test metrics | acc=0.4821 uar=0.4662 macro_f1=0.3652

@@ -1,0 +1,7 @@
+2026-06-04 20:41:46,845 | INFO | Building Emo-DB manifest from EMODB
+2026-06-04 20:41:50,180 | INFO | Loaded 535 utterances after label filtering.
+2026-06-04 20:41:50,197 | INFO | Using device: cuda
+2026-06-04 20:42:27,413 | INFO | Epoch 1 | train_loss=1.7164 val_loss=1.4967 val_acc=0.3448 val_uar=0.2738 val_macro_f1=0.1768 lr=0.001000 seconds=35.48
+2026-06-04 20:42:27,418 | INFO | Evaluating best checkpoint: outputs\ser_cache_smoke_off\best.pt
+2026-06-04 20:42:28,150 | INFO | val metrics | acc=0.3448 uar=0.2738 macro_f1=0.1768
+2026-06-04 20:42:44,365 | INFO | test metrics | acc=0.3878 uar=0.2653 macro_f1=0.1677

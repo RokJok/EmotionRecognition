@@ -1,0 +1,121 @@
+{
+  "split": "test",
+  "model_name": "cnn_bilstm_attention",
+  "loss": 3.3232911029981422,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\configs\\_generated\\baseline_emodb_cnn_bilstm_attention_seed_42_test_speaker_16.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\baseline_emodb_cnn_bilstm_attention_seed_42_test_speaker_16\\best.pt",
+  "metrics": {
+    "accuracy": 0.36619718309859156,
+    "uar": 0.34141414141414145,
+    "macro_f1": 0.2965288679574393,
+    "per_class": {
+      "anger": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285714,
+        "support": 14
+      },
+      "boredom": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 14
+      },
+      "disgust": {
+        "precision": 0.375,
+        "recall": 0.5454545454545454,
+        "f1": 0.4444444444444444,
+        "support": 11
+      },
+      "fear": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 7
+      },
+      "happiness": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 11
+      },
+      "sadness": {
+        "precision": 1.0,
+        "recall": 0.4444444444444444,
+        "f1": 0.6153846153846154,
+        "support": 9
+      },
+      "neutral": {
+        "precision": 0.5,
+        "recall": 0.4,
+        "f1": 0.4444444444444444,
+        "support": 5
+      }
+    },
+    "confusion_matrix": [
+      [
+        14,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        5,
+        5,
+        2,
+        0,
+        2
+      ],
+      [
+        3,
+        0,
+        6,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        1,
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        2
+      ]
+    ]
+  }
+}

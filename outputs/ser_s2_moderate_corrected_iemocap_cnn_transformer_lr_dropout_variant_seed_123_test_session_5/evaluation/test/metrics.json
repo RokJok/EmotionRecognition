@@ -1,0 +1,64 @@
+{
+  "split": "test",
+  "model_name": "cnn_transformer",
+  "loss": 1.1590895071358545,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\configs\\_generated\\ser_s2_moderate_corrected_iemocap_cnn_transformer_lr_dropout_variant_seed_123_test_session_5.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\ser_s2_moderate_corrected_iemocap_cnn_transformer_lr_dropout_variant_seed_123_test_session_5\\best.pt",
+  "metrics": {
+    "accuracy": 0.5543916196615633,
+    "uar": 0.5718429318842921,
+    "macro_f1": 0.5527547158933074,
+    "per_class": {
+      "angry": {
+        "precision": 0.6779661016949152,
+        "recall": 0.47058823529411764,
+        "f1": 0.5555555555555556,
+        "support": 170
+      },
+      "happy": {
+        "precision": 0.6600985221674877,
+        "recall": 0.3031674208144796,
+        "f1": 0.41550387596899224,
+        "support": 442
+      },
+      "sad": {
+        "precision": 0.564179104477612,
+        "recall": 0.7714285714285715,
+        "f1": 0.6517241379310345,
+        "support": 245
+      },
+      "neutral": {
+        "precision": 0.48717948717948717,
+        "recall": 0.7421875,
+        "f1": 0.5882352941176471,
+        "support": 384
+      }
+    },
+    "confusion_matrix": [
+      [
+        80,
+        25,
+        12,
+        53
+      ],
+      [
+        34,
+        134,
+        62,
+        212
+      ],
+      [
+        2,
+        19,
+        189,
+        35
+      ],
+      [
+        2,
+        25,
+        72,
+        285
+      ]
+    ]
+  }
+}

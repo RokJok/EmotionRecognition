@@ -1,0 +1,85 @@
+experiment:
+  name: text_emotion_experiment
+  run_name: ter_t1_select_iemocap_text_emonet_bilstm_lr_0p0005_hidden_size_192_classifier_dropout_0p3_seed_42_test_session_5
+  output_root: outputs/ter_t1_matched_multiseed
+  seed: 42
+  stage: ter_t1_matched_multiseed
+  candidate_name: ter_t1_select_iemocap_text_emonet_bilstm_lr_0p0005_hidden_size_192_classifier_dropout_0p3
+dataset:
+  name: iemocap_text
+  display_name: IEMOCAP Text
+  dataset_role: matched_audio_transcript
+  loader: iemocap_text
+  root: ../IEMOCAP_full_release
+  include_improvised: true
+  include_scripted: true
+  drop_empty_text: true
+  classes:
+  - angry
+  - happy
+  - sad
+  - neutral
+  label_mapping:
+    ang: angry
+    hap: happy
+    exc: happy
+    sad: sad
+    neu: neutral
+split:
+  mode: group_holdout
+  group_by: session
+  group_label: session
+  selector_label: Test session
+  test_group: 5
+  selectable_groups:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  validation_strategy: nested_group
+  val_ratio: 0.1
+  stratify: true
+text:
+  backend: simple
+  lowercase: true
+  max_length: 96
+  min_freq: 1
+  max_vocab_size: 30000
+  pad_token: <pad>
+  unk_token: <unk>
+model:
+  name: emonet_bilstm
+  embedding_dim: 300
+  hidden_size: 192
+  num_layers: 2
+  lstm_dropout: 0.2
+  bidirectional: true
+  attention: true
+  attention_size: 128
+  embedding_dropout: 0.2
+  classifier_dropout: 0.3
+optimizer:
+  name: adam
+  lr: 0.0005
+  weight_decay: 0.0001
+scheduler:
+  name: reduce_on_plateau
+  factor: 0.5
+  patience: 2
+  min_lr: 1.0e-06
+training:
+  epochs: 28
+  batch_size: 32
+  num_workers: 0
+  early_stopping_patience: 7
+  early_stopping_metric: uar
+  gradient_clip: 1.0
+  mixed_precision: true
+  use_weighted_sampler: false
+  class_weights: balanced
+  label_smoothing: 0.0
+  resume_from: null
+  log_interval: 10
+logging:
+  tensorboard: false

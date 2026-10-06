@@ -1,0 +1,18 @@
+{
+  "state": "stopped_early",
+  "current_epoch": 13,
+  "target_epochs": 28,
+  "best_metric_name": "uar",
+  "best_metric_value": 0.3944119644614128,
+  "output_dir": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\TextEmotionRecognition\\outputs\\ter_t1_matched_multiseed\\ter_t1_select_meld_bigru_mha_lr_0p0005_hidden_size_192_classifier_dropout_0p35_seed_42_test_split_official",
+  "device": "cuda",
+  "pid": 16172,
+  "last_metrics": {
+    "train_loss": 0.8003480569869265,
+    "val_loss": 2.464049324360731,
+    "val_accuracy": 0.4688908926961226,
+    "val_uar": 0.3722937281141171,
+    "val_macro_f1": 0.35946617621104515,
+    "learning_rate": 0.000125
+  }
+}

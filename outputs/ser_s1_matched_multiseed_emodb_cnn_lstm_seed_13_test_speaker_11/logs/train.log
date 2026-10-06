@@ -1,0 +1,16 @@
+2026-06-04 21:32:38,247 | INFO | Building Emo-DB manifest from EMODB
+2026-06-04 21:32:38,519 | INFO | Loaded 535 utterances after label filtering.
+2026-06-04 21:32:38,534 | INFO | Using device: cuda
+2026-06-04 21:33:12,466 | INFO | Epoch 1 | train_loss=1.9423 val_loss=1.8478 val_acc=0.1143 val_uar=0.2143 val_macro_f1=0.0819 lr=0.001000 seconds=32.21
+2026-06-04 21:33:14,939 | INFO | Epoch 2 | train_loss=1.7115 val_loss=1.5921 val_acc=0.6000 val_uar=0.4595 val_macro_f1=0.3821 lr=0.001000 seconds=2.43
+2026-06-04 21:33:17,608 | INFO | Epoch 3 | train_loss=1.5484 val_loss=1.6580 val_acc=0.5143 val_uar=0.3357 val_macro_f1=0.2739 lr=0.001000 seconds=2.65
+2026-06-04 21:33:20,432 | INFO | Epoch 4 | train_loss=1.5536 val_loss=1.8502 val_acc=0.4286 val_uar=0.2500 val_macro_f1=0.1905 lr=0.001000 seconds=2.81
+2026-06-04 21:33:23,142 | INFO | Epoch 5 | train_loss=1.5986 val_loss=1.6990 val_acc=0.4857 val_uar=0.3190 val_macro_f1=0.3065 lr=0.001000 seconds=2.69
+2026-06-04 21:33:25,702 | INFO | Epoch 6 | train_loss=1.5236 val_loss=1.6337 val_acc=0.2857 val_uar=0.3262 val_macro_f1=0.2253 lr=0.001000 seconds=2.54
+2026-06-04 21:33:28,153 | INFO | Epoch 7 | train_loss=1.3944 val_loss=1.4783 val_acc=0.5429 val_uar=0.3857 val_macro_f1=0.3134 lr=0.000500 seconds=2.44
+2026-06-04 21:33:30,434 | INFO | Epoch 8 | train_loss=1.3572 val_loss=1.4334 val_acc=0.5714 val_uar=0.4095 val_macro_f1=0.3719 lr=0.000500 seconds=2.26
+2026-06-04 21:33:33,068 | INFO | Epoch 9 | train_loss=1.3035 val_loss=1.4338 val_acc=0.5714 val_uar=0.4476 val_macro_f1=0.3875 lr=0.000500 seconds=2.62
+2026-06-04 21:33:33,071 | INFO | Early stopping triggered after 7 epochs without improvement.
+2026-06-04 21:33:33,073 | INFO | Evaluating best checkpoint: outputs\ser_s1_matched_multiseed_emodb_cnn_lstm_seed_13_test_speaker_11\best.pt
+2026-06-04 21:33:33,571 | INFO | val metrics | acc=0.6000 uar=0.4595 macro_f1=0.3821
+2026-06-04 21:33:49,208 | INFO | test metrics | acc=0.3818 uar=0.3490 macro_f1=0.2528

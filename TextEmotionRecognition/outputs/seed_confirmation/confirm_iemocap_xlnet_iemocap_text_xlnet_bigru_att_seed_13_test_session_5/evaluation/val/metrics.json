@@ -1,0 +1,64 @@
+{
+  "split": "val",
+  "model_name": "xlnet_bigru_att",
+  "loss": 1.2111755624771148,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\TextEmotionRecognition\\configs\\_generated\\confirm_iemocap_xlnet_iemocap_text_xlnet_bigru_att_seed_13_test_session_5.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\TextEmotionRecognition\\outputs\\seed_confirmation\\confirm_iemocap_xlnet_iemocap_text_xlnet_bigru_att_seed_13_test_session_5\\best.pt",
+  "metrics": {
+    "accuracy": 0.7016317016317016,
+    "uar": 0.6996735791090629,
+    "macro_f1": 0.7019634776987719,
+    "per_class": {
+      "angry": {
+        "precision": 0.7662337662337663,
+        "recall": 0.6344086021505376,
+        "f1": 0.6941176470588235,
+        "support": 93
+      },
+      "happy": {
+        "precision": 0.7833333333333333,
+        "recall": 0.7833333333333333,
+        "f1": 0.7833333333333333,
+        "support": 120
+      },
+      "sad": {
+        "precision": 0.6593406593406593,
+        "recall": 0.7142857142857143,
+        "f1": 0.6857142857142857,
+        "support": 84
+      },
+      "neutral": {
+        "precision": 0.624113475177305,
+        "recall": 0.6666666666666666,
+        "f1": 0.6446886446886447,
+        "support": 132
+      }
+    },
+    "confusion_matrix": [
+      [
+        59,
+        5,
+        4,
+        25
+      ],
+      [
+        4,
+        94,
+        6,
+        16
+      ],
+      [
+        3,
+        9,
+        60,
+        12
+      ],
+      [
+        11,
+        12,
+        21,
+        88
+      ]
+    ]
+  }
+}

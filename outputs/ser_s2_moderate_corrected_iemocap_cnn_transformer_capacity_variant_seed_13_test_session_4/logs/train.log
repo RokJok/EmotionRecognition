@@ -1,0 +1,20 @@
+2026-06-06 15:21:54,381 | INFO | Building IEMOCAP manifest from data/IEMOCAP
+2026-06-06 15:21:57,765 | INFO | Loaded 5531 utterances after label filtering.
+2026-06-06 15:21:57,820 | INFO | Using device: cuda
+2026-06-06 15:22:47,577 | INFO | Epoch 1 | train_loss=1.2823 val_loss=1.2883 val_acc=0.3803 val_uar=0.4100 val_macro_f1=0.3243 lr=0.000800 seconds=47.96
+2026-06-06 15:23:03,332 | INFO | Epoch 2 | train_loss=1.2071 val_loss=1.6296 val_acc=0.3578 val_uar=0.2525 val_macro_f1=0.1374 lr=0.000800 seconds=15.73
+2026-06-06 15:23:18,634 | INFO | Epoch 3 | train_loss=1.2324 val_loss=1.1279 val_acc=0.4263 val_uar=0.4926 val_macro_f1=0.4202 lr=0.000800 seconds=15.24
+2026-06-06 15:23:33,824 | INFO | Epoch 4 | train_loss=1.1953 val_loss=1.7802 val_acc=0.1386 val_uar=0.2520 val_macro_f1=0.0644 lr=0.000800 seconds=15.16
+2026-06-06 15:23:49,049 | INFO | Epoch 5 | train_loss=1.2500 val_loss=1.5202 val_acc=0.1394 val_uar=0.2527 val_macro_f1=0.0658 lr=0.000800 seconds=15.20
+2026-06-06 15:24:04,281 | INFO | Epoch 6 | train_loss=1.1971 val_loss=1.1658 val_acc=0.3731 val_uar=0.4542 val_macro_f1=0.3676 lr=0.000800 seconds=15.20
+2026-06-06 15:24:19,421 | INFO | Epoch 7 | train_loss=1.1795 val_loss=1.6217 val_acc=0.2611 val_uar=0.3591 val_macro_f1=0.2183 lr=0.000800 seconds=15.11
+2026-06-06 15:24:34,631 | INFO | Epoch 8 | train_loss=1.1794 val_loss=1.3960 val_acc=0.2933 val_uar=0.4056 val_macro_f1=0.2486 lr=0.000400 seconds=15.18
+2026-06-06 15:24:50,173 | INFO | Epoch 9 | train_loss=1.1625 val_loss=1.1977 val_acc=0.3844 val_uar=0.4680 val_macro_f1=0.3738 lr=0.000400 seconds=15.51
+2026-06-06 15:25:05,169 | INFO | Epoch 10 | train_loss=1.1660 val_loss=1.3638 val_acc=0.2917 val_uar=0.3526 val_macro_f1=0.2624 lr=0.000400 seconds=14.97
+2026-06-06 15:25:20,354 | INFO | Epoch 11 | train_loss=1.1357 val_loss=1.2303 val_acc=0.3441 val_uar=0.4219 val_macro_f1=0.3215 lr=0.000400 seconds=15.15
+2026-06-06 15:25:35,287 | INFO | Epoch 12 | train_loss=1.1339 val_loss=1.2145 val_acc=0.3715 val_uar=0.4285 val_macro_f1=0.3605 lr=0.000200 seconds=14.90
+2026-06-06 15:25:50,332 | INFO | Epoch 13 | train_loss=1.1143 val_loss=1.1677 val_acc=0.4085 val_uar=0.4529 val_macro_f1=0.4038 lr=0.000200 seconds=15.01
+2026-06-06 15:25:50,335 | INFO | Early stopping triggered after 10 epochs without improvement.
+2026-06-06 15:25:50,337 | INFO | Evaluating best checkpoint: outputs\ser_s2_moderate_corrected_iemocap_cnn_transformer_capacity_variant_seed_13_test_session_4\best.pt
+2026-06-06 15:25:52,836 | INFO | val metrics | acc=0.4263 uar=0.4926 macro_f1=0.4202
+2026-06-06 15:26:09,740 | INFO | test metrics | acc=0.4103 uar=0.4493 macro_f1=0.3972

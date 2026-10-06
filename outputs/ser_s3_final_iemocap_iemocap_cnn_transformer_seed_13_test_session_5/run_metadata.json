@@ -1,0 +1,42 @@
+{
+  "seed": 13,
+  "dataset": "iemocap",
+  "split": {
+    "mode": "group_holdout",
+    "group_by": "session",
+    "group_label": "session",
+    "selector_label": "Test session",
+    "test_group": 5,
+    "selectable_groups": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "validation_strategy": "nested_group",
+    "val_ratio": 0.1,
+    "stratify": true
+  },
+  "model": {
+    "name": "cnn_transformer",
+    "conv_channels": [
+      32,
+      64
+    ],
+    "kernel_size": 3,
+    "pool_kernel": [
+      1,
+      2
+    ],
+    "conv_dropout": 0.1,
+    "projection_dim": 128,
+    "num_heads": 4,
+    "num_layers": 3,
+    "ff_dim": 256,
+    "transformer_dropout": 0.2,
+    "classifier_dropout": 0.2
+  },
+  "stage": "ser_s3_final",
+  "candidate_name": "ser_s3_final_iemocap_iemocap_cnn_transformer"
+}

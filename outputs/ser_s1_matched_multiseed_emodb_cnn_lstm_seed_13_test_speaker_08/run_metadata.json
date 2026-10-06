@@ -1,0 +1,45 @@
+{
+  "seed": 13,
+  "dataset": "emodb",
+  "split": {
+    "mode": "group_holdout",
+    "group_by": "speaker",
+    "group_label": "speaker",
+    "selector_label": "Test speaker",
+    "test_group": "08",
+    "selectable_groups": [
+      "03",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "validation_strategy": "nested_group",
+    "val_ratio": 0.1,
+    "stratify": true
+  },
+  "model": {
+    "name": "cnn_lstm",
+    "conv_channels": [
+      32,
+      64
+    ],
+    "kernel_size": 3,
+    "pool_kernel": [
+      1,
+      2
+    ],
+    "conv_dropout": 0.1,
+    "hidden_size": 128,
+    "num_layers": 2,
+    "lstm_dropout": 0.2,
+    "classifier_dropout": 0.3
+  },
+  "stage": "ser_s1_matched_multiseed",
+  "candidate_name": "ser_s1_matched_multiseed_emodb_cnn_lstm"
+}

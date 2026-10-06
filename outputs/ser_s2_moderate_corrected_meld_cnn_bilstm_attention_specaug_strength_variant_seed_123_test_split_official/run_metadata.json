@@ -1,0 +1,37 @@
+{
+  "seed": 123,
+  "dataset": "meld",
+  "split": {
+    "mode": "predefined",
+    "split_field": "split",
+    "train_value": "train",
+    "val_value": "dev",
+    "test_value": "test",
+    "group_label": "split",
+    "selector_label": "Official split",
+    "selectable_groups": [
+      "official"
+    ],
+    "test_group": "official"
+  },
+  "model": {
+    "name": "cnn_bilstm_attention",
+    "conv_channels": [
+      32,
+      64
+    ],
+    "kernel_size": 3,
+    "pool_kernel": [
+      1,
+      2
+    ],
+    "conv_dropout": 0.1,
+    "hidden_size": 128,
+    "num_layers": 2,
+    "lstm_dropout": 0.2,
+    "attention_size": 128,
+    "classifier_dropout": 0.3
+  },
+  "stage": "ser_s2_moderate",
+  "candidate_name": "ser_s2_moderate_corrected_meld_cnn_bilstm_attention_specaug_strength_variant"
+}

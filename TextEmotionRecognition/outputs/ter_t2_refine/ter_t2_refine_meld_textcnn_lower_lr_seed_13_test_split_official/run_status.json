@@ -1,0 +1,18 @@
+{
+  "state": "stopped_early",
+  "current_epoch": 20,
+  "target_epochs": 32,
+  "best_metric_name": "uar",
+  "best_metric_value": 0.37081109720597727,
+  "output_dir": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\TextEmotionRecognition\\outputs\\ter_t2_refine\\ter_t2_refine_meld_textcnn_lower_lr_seed_13_test_split_official",
+  "device": "cuda",
+  "pid": 33464,
+  "last_metrics": {
+    "train_loss": 0.7083727635173949,
+    "val_loss": 2.1212382184123624,
+    "val_accuracy": 0.5220919747520288,
+    "val_uar": 0.36673942765118855,
+    "val_macro_f1": 0.37053914814571304,
+    "learning_rate": 0.000125
+  }
+}

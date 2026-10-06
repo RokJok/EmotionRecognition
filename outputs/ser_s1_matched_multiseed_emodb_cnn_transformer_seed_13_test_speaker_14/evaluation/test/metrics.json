@@ -1,0 +1,121 @@
+{
+  "split": "test",
+  "model_name": "cnn_transformer",
+  "loss": 0.8129318857133605,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\configs\\_generated\\ser_s1_matched_multiseed_emodb_cnn_transformer_seed_13_test_speaker_14.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\ser_s1_matched_multiseed_emodb_cnn_transformer_seed_13_test_speaker_14\\best.pt",
+  "metrics": {
+    "accuracy": 0.6521739130434783,
+    "uar": 0.6781462585034014,
+    "macro_f1": 0.6339484325198611,
+    "per_class": {
+      "anger": {
+        "precision": 1.0,
+        "recall": 0.3125,
+        "f1": 0.47619047619047616,
+        "support": 16
+      },
+      "boredom": {
+        "precision": 0.4117647058823529,
+        "recall": 0.875,
+        "f1": 0.56,
+        "support": 8
+      },
+      "disgust": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333333333333333,
+        "support": 8
+      },
+      "fear": {
+        "precision": 0.8,
+        "recall": 0.6666666666666666,
+        "f1": 0.7272727272727273,
+        "support": 12
+      },
+      "happiness": {
+        "precision": 0.3888888888888889,
+        "recall": 0.875,
+        "f1": 0.5384615384615384,
+        "support": 8
+      },
+      "sadness": {
+        "precision": 0.9090909090909091,
+        "recall": 1.0,
+        "f1": 0.9523809523809523,
+        "support": 10
+      },
+      "neutral": {
+        "precision": 1.0,
+        "recall": 0.14285714285714285,
+        "f1": 0.25,
+        "support": 7
+      }
+    },
+    "confusion_matrix": [
+      [
+        5,
+        1,
+        0,
+        1,
+        9,
+        0,
+        0
+      ],
+      [
+        0,
+        7,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        7,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        8,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        7,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        10,
+        0
+      ],
+      [
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+2026-06-06 00:15:54,352 | INFO | Building Emo-DB manifest from EMODB
+2026-06-06 00:15:54,640 | INFO | Loaded 535 utterances after label filtering.
+2026-06-06 00:15:54,662 | INFO | Using device: cuda
+2026-06-06 00:16:28,588 | INFO | Epoch 1 | train_loss=2.0313 val_loss=1.5010 val_acc=0.3621 val_uar=0.2857 val_macro_f1=0.2188 lr=0.000800 seconds=32.09
+2026-06-06 00:16:29,500 | INFO | Epoch 2 | train_loss=1.5843 val_loss=1.2598 val_acc=0.5862 val_uar=0.4634 val_macro_f1=0.4241 lr=0.000800 seconds=0.86
+2026-06-06 00:16:30,375 | INFO | Epoch 3 | train_loss=1.4927 val_loss=1.4405 val_acc=0.5345 val_uar=0.4260 val_macro_f1=0.3932 lr=0.000800 seconds=0.85
+2026-06-06 00:16:31,235 | INFO | Epoch 4 | train_loss=1.3520 val_loss=1.0936 val_acc=0.5862 val_uar=0.4708 val_macro_f1=0.4360 lr=0.000800 seconds=0.81
+2026-06-06 00:16:32,093 | INFO | Epoch 5 | train_loss=1.1595 val_loss=1.3373 val_acc=0.5172 val_uar=0.4234 val_macro_f1=0.3823 lr=0.000800 seconds=0.83
+2026-06-06 00:16:32,927 | INFO | Epoch 6 | train_loss=1.0824 val_loss=2.0934 val_acc=0.2241 val_uar=0.1948 val_macro_f1=0.1810 lr=0.000800 seconds=0.81
+2026-06-06 00:16:33,760 | INFO | Epoch 7 | train_loss=1.0342 val_loss=1.6054 val_acc=0.4310 val_uar=0.3390 val_macro_f1=0.3128 lr=0.000800 seconds=0.80
+2026-06-06 00:16:34,597 | INFO | Epoch 8 | train_loss=0.9869 val_loss=1.7659 val_acc=0.4483 val_uar=0.3506 val_macro_f1=0.3404 lr=0.000800 seconds=0.81
+2026-06-06 00:16:35,431 | INFO | Epoch 9 | train_loss=0.7977 val_loss=2.1736 val_acc=0.2586 val_uar=0.2249 val_macro_f1=0.2509 lr=0.000400 seconds=0.81
+2026-06-06 00:16:36,250 | INFO | Epoch 10 | train_loss=0.8139 val_loss=2.1056 val_acc=0.4138 val_uar=0.3247 val_macro_f1=0.3189 lr=0.000400 seconds=0.80
+2026-06-06 00:16:37,063 | INFO | Epoch 11 | train_loss=0.7051 val_loss=1.3091 val_acc=0.3966 val_uar=0.3829 val_macro_f1=0.3540 lr=0.000400 seconds=0.79
+2026-06-06 00:16:37,067 | INFO | Early stopping triggered after 7 epochs without improvement.
+2026-06-06 00:16:37,070 | INFO | Evaluating best checkpoint: outputs\ser_s1_matched_multiseed_emodb_cnn_transformer_seed_13_test_speaker_03\best.pt
+2026-06-06 00:16:37,591 | INFO | val metrics | acc=0.5862 uar=0.4708 macro_f1=0.4360
+2026-06-06 00:16:53,857 | INFO | test metrics | acc=0.4694 uar=0.3929 macro_f1=0.3547

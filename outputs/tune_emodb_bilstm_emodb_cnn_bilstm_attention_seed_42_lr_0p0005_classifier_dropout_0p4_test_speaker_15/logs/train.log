@@ -1,0 +1,29 @@
+2026-05-20 05:37:36,526 | INFO | Building Emo-DB manifest from EMODB
+2026-05-20 05:37:36,679 | INFO | Loaded 535 utterances after label filtering.
+2026-05-20 05:37:36,703 | INFO | Using device: cuda
+2026-05-20 05:37:43,464 | INFO | Epoch 1 | train_loss=1.9130 val_loss=1.7195 val_acc=0.3750 val_uar=0.3695 val_macro_f1=0.3136 lr=0.000500
+2026-05-20 05:37:48,787 | INFO | Epoch 2 | train_loss=1.6402 val_loss=1.4482 val_acc=0.3958 val_uar=0.3571 val_macro_f1=0.2331 lr=0.000500
+2026-05-20 05:37:54,280 | INFO | Epoch 3 | train_loss=1.4164 val_loss=1.3737 val_acc=0.5000 val_uar=0.4592 val_macro_f1=0.3821 lr=0.000500
+2026-05-20 05:37:59,893 | INFO | Epoch 4 | train_loss=1.3625 val_loss=1.2759 val_acc=0.4583 val_uar=0.4218 val_macro_f1=0.3319 lr=0.000500
+2026-05-20 05:38:05,491 | INFO | Epoch 5 | train_loss=1.2699 val_loss=1.2732 val_acc=0.5000 val_uar=0.4558 val_macro_f1=0.3813 lr=0.000500
+2026-05-20 05:38:11,090 | INFO | Epoch 6 | train_loss=1.2572 val_loss=1.5346 val_acc=0.3958 val_uar=0.3418 val_macro_f1=0.2343 lr=0.000500
+2026-05-20 05:38:16,746 | INFO | Epoch 7 | train_loss=1.1970 val_loss=1.1957 val_acc=0.5417 val_uar=0.4847 val_macro_f1=0.4326 lr=0.000500
+2026-05-20 05:38:22,422 | INFO | Epoch 8 | train_loss=1.1396 val_loss=1.1358 val_acc=0.5417 val_uar=0.5000 val_macro_f1=0.4314 lr=0.000500
+2026-05-20 05:38:28,117 | INFO | Epoch 9 | train_loss=1.0975 val_loss=1.1071 val_acc=0.5417 val_uar=0.5529 val_macro_f1=0.4640 lr=0.000500
+2026-05-20 05:38:33,635 | INFO | Epoch 10 | train_loss=1.0785 val_loss=1.1757 val_acc=0.5208 val_uar=0.4762 val_macro_f1=0.3738 lr=0.000500
+2026-05-20 05:38:39,100 | INFO | Epoch 11 | train_loss=1.0670 val_loss=1.1395 val_acc=0.5000 val_uar=0.4558 val_macro_f1=0.3893 lr=0.000500
+2026-05-20 05:38:44,687 | INFO | Epoch 12 | train_loss=1.0511 val_loss=1.0634 val_acc=0.6250 val_uar=0.5999 val_macro_f1=0.6012 lr=0.000500
+2026-05-20 05:38:50,342 | INFO | Epoch 13 | train_loss=1.0343 val_loss=1.3078 val_acc=0.5417 val_uar=0.5000 val_macro_f1=0.4289 lr=0.000500
+2026-05-20 05:38:55,974 | INFO | Epoch 14 | train_loss=0.9343 val_loss=1.1627 val_acc=0.5833 val_uar=0.5516 val_macro_f1=0.5203 lr=0.000500
+2026-05-20 05:39:01,475 | INFO | Epoch 15 | train_loss=0.9405 val_loss=1.1315 val_acc=0.6042 val_uar=0.5754 val_macro_f1=0.5361 lr=0.000500
+2026-05-20 05:39:07,098 | INFO | Epoch 16 | train_loss=0.9251 val_loss=0.9502 val_acc=0.6042 val_uar=0.5754 val_macro_f1=0.5176 lr=0.000500
+2026-05-20 05:39:12,689 | INFO | Epoch 17 | train_loss=0.9664 val_loss=0.9552 val_acc=0.6250 val_uar=0.5874 val_macro_f1=0.5686 lr=0.000250
+2026-05-20 05:39:18,223 | INFO | Epoch 18 | train_loss=0.8613 val_loss=0.9639 val_acc=0.5833 val_uar=0.5431 val_macro_f1=0.5311 lr=0.000250
+2026-05-20 05:39:23,645 | INFO | Epoch 19 | train_loss=0.7867 val_loss=0.9851 val_acc=0.6250 val_uar=0.5925 val_macro_f1=0.5652 lr=0.000250
+2026-05-20 05:39:29,044 | INFO | Epoch 20 | train_loss=0.8231 val_loss=1.0465 val_acc=0.6250 val_uar=0.5771 val_macro_f1=0.5514 lr=0.000250
+2026-05-20 05:39:34,663 | INFO | Epoch 21 | train_loss=0.7366 val_loss=0.9446 val_acc=0.6042 val_uar=0.5720 val_macro_f1=0.5561 lr=0.000125
+2026-05-20 05:39:40,320 | INFO | Epoch 22 | train_loss=0.7284 val_loss=0.9205 val_acc=0.6250 val_uar=0.5993 val_macro_f1=0.5760 lr=0.000125
+2026-05-20 05:39:40,322 | INFO | Early stopping triggered after 10 epochs without improvement.
+2026-05-20 05:39:40,325 | INFO | Evaluating best checkpoint: outputs\tune_emodb_bilstm_emodb_cnn_bilstm_attention_seed_42_lr_0p0005_classifier_dropout_0p4_test_speaker_15\best.pt
+2026-05-20 05:39:40,944 | INFO | val metrics | acc=0.6250 uar=0.5999 macro_f1=0.6012
+2026-05-20 05:39:41,477 | INFO | test metrics | acc=0.6071 uar=0.5787 macro_f1=0.5306

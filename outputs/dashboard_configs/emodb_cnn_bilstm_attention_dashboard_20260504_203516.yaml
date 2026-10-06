@@ -1,0 +1,141 @@
+experiment:
+  name: ser_experiment
+  run_name: emodb_cnn_bilstm_attention_dashboard_20260504_203516
+  output_root: outputs
+  seed: 42
+  device: cuda:0
+dataset:
+  name: emodb
+  display_name: Emo-DB
+  loader: emodb
+  root: EMODB
+  classes:
+  - anger
+  - boredom
+  - disgust
+  - fear
+  - happiness
+  - sadness
+  - neutral
+  label_mapping:
+    W: anger
+    L: boredom
+    E: disgust
+    A: fear
+    F: happiness
+    T: sadness
+    N: neutral
+  speaker_metadata:
+    '03':
+      gender: male
+      age: 31
+    08:
+      gender: female
+      age: 34
+    09:
+      gender: female
+      age: 21
+    '10':
+      gender: male
+      age: 32
+    '11':
+      gender: male
+      age: 26
+    '12':
+      gender: male
+      age: 30
+    '13':
+      gender: female
+      age: 32
+    '14':
+      gender: female
+      age: 35
+    '15':
+      gender: male
+      age: 25
+    '16':
+      gender: female
+      age: 31
+split:
+  mode: group_holdout
+  group_by: speaker
+  group_label: speaker
+  selector_label: Test speaker
+  test_group: '03'
+  selectable_groups:
+  - '03'
+  - 08
+  - 09
+  - '10'
+  - '11'
+  - '12'
+  - '13'
+  - '14'
+  - '15'
+  - '16'
+  val_ratio: 0.1
+  stratify: true
+features:
+  type: log_mel
+  sample_rate: 16000
+  n_fft: 400
+  hop_length: 160
+  win_length: 400
+  n_mels: 64
+  f_min: 0
+  f_max: 8000
+  max_duration_seconds: 8.0
+  long_utterance_strategy: split
+  long_utterance_hop_seconds: 8.0
+  truncation: end
+  padding_value: 0.0
+  normalization: instance
+  cache_to_disk: true
+  spec_augment:
+    enabled: true
+    time_mask_param: 24
+    freq_mask_param: 8
+    num_time_masks: 2
+    num_freq_masks: 2
+  noise_augmentation:
+    enabled: false
+    probability: 0.2
+    snr_db_range:
+    - 15
+    - 30
+model:
+  name: cnn_bilstm_attention
+  conv_channels:
+  - 32
+  - 64
+  kernel_size: 3
+  pool_kernel:
+  - 1
+  - 2
+  conv_dropout: 0.1
+  hidden_size: 128
+  num_layers: 2
+  lstm_dropout: 0.2
+  attention_size: 128
+  classifier_dropout: 0.3
+optimizer:
+  name: adam
+  lr: 0.001
+  weight_decay: 0.0001
+scheduler:
+  name: reduce_on_plateau
+  factor: 0.5
+  patience: 3
+  min_lr: 1.0e-06
+training:
+  epochs: 25
+  batch_size: 16
+  num_workers: 0
+  early_stopping_patience: 6
+  early_stopping_metric: uar
+  gradient_clip: 1.0
+  mixed_precision: true
+  use_weighted_sampler: false
+  class_weights: balanced
+  resume_from: null
+  log_interval: 10

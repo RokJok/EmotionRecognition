@@ -1,0 +1,64 @@
+{
+  "split": "test",
+  "model_name": "cnn_bilstm_attention",
+  "loss": 1.0083807286240716,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\configs\\_generated\\tune_iemocap_bilstm_iemocap_cnn_bilstm_attention_seed_42_lr_0p001_classifier_dropout_0p2_test_session_2.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\tune_iemocap_bilstm_iemocap_cnn_bilstm_attention_seed_42_lr_0p001_classifier_dropout_0p2_test_session_2\\best.pt",
+  "metrics": {
+    "accuracy": 0.5386119257086999,
+    "uar": 0.6043733350732129,
+    "macro_f1": 0.5277267153999243,
+    "per_class": {
+      "angry": {
+        "precision": 0.5133689839572193,
+        "recall": 0.7007299270072993,
+        "f1": 0.5925925925925926,
+        "support": 137
+      },
+      "happy": {
+        "precision": 0.5113636363636364,
+        "recall": 0.6880733944954128,
+        "f1": 0.5867014341590613,
+        "support": 327
+      },
+      "sad": {
+        "precision": 0.53125,
+        "recall": 0.8629441624365483,
+        "f1": 0.6576402321083172,
+        "support": 197
+      },
+      "neutral": {
+        "precision": 0.7894736842105263,
+        "recall": 0.16574585635359115,
+        "f1": 0.273972602739726,
+        "support": 362
+      }
+    },
+    "confusion_matrix": [
+      [
+        96,
+        35,
+        4,
+        2
+      ],
+      [
+        46,
+        225,
+        47,
+        9
+      ],
+      [
+        6,
+        16,
+        170,
+        5
+      ],
+      [
+        39,
+        164,
+        99,
+        60
+      ]
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "state": "stopped_early",
+  "current_epoch": 23,
+  "target_epochs": 50,
+  "best_metric_name": "uar",
+  "best_metric_value": 0.6068727153457083,
+  "output_dir": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\ser_s2_moderate_corrected_iemocap_cnn_transformer_lr_dropout_variant_seed_42_test_session_5",
+  "device": "cuda",
+  "pid": 24696,
+  "last_metrics": {
+    "train_loss": 0.6412440359740913,
+    "val_loss": 1.1531741219866711,
+    "val_accuracy": 0.5382488479262673,
+    "val_uar": 0.5860047330360401,
+    "val_macro_f1": 0.5477639362538,
+    "learning_rate": 6.25e-05,
+    "epoch_seconds": 13.264572300002328
+  }
+}

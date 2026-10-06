@@ -1,0 +1,32 @@
+2026-06-07 13:26:26,751 | INFO | Building IEMOCAP Text manifest from ../IEMOCAP_full_release
+2026-06-07 13:26:31,174 | INFO | Loaded 5531 utterances after label filtering.
+2026-06-07 13:26:31,214 | INFO | Using device: cuda
+2026-06-07 13:26:37,087 | INFO | Epoch 1 | train_loss=1.3281 val_loss=1.2247 val_acc=0.4092 val_uar=0.4400 val_macro_f1=0.4039 lr=0.000500
+2026-06-07 13:26:41,225 | INFO | Epoch 2 | train_loss=1.0736 val_loss=1.0997 val_acc=0.4857 val_uar=0.5243 val_macro_f1=0.4857 lr=0.000500
+2026-06-07 13:26:45,210 | INFO | Epoch 3 | train_loss=0.8658 val_loss=1.0876 val_acc=0.5447 val_uar=0.5717 val_macro_f1=0.5421 lr=0.000500
+2026-06-07 13:26:49,300 | INFO | Epoch 4 | train_loss=0.7453 val_loss=1.0869 val_acc=0.5779 val_uar=0.5949 val_macro_f1=0.5827 lr=0.000500
+2026-06-07 13:26:53,651 | INFO | Epoch 5 | train_loss=0.6522 val_loss=1.0512 val_acc=0.5705 val_uar=0.5945 val_macro_f1=0.5774 lr=0.000500
+2026-06-07 13:26:58,048 | INFO | Epoch 6 | train_loss=0.5809 val_loss=1.1093 val_acc=0.5834 val_uar=0.6079 val_macro_f1=0.5914 lr=0.000500
+2026-06-07 13:27:02,025 | INFO | Epoch 7 | train_loss=0.5297 val_loss=1.1560 val_acc=0.5806 val_uar=0.5956 val_macro_f1=0.5844 lr=0.000500
+2026-06-07 13:27:05,846 | INFO | Epoch 8 | train_loss=0.4622 val_loss=1.1606 val_acc=0.5917 val_uar=0.6086 val_macro_f1=0.5973 lr=0.000500
+2026-06-07 13:27:10,299 | INFO | Epoch 9 | train_loss=0.4292 val_loss=1.2064 val_acc=0.5926 val_uar=0.5952 val_macro_f1=0.5965 lr=0.000500
+2026-06-07 13:27:15,563 | INFO | Epoch 10 | train_loss=0.4008 val_loss=1.2260 val_acc=0.5991 val_uar=0.6198 val_macro_f1=0.6042 lr=0.000500
+2026-06-07 13:27:20,413 | INFO | Epoch 11 | train_loss=0.3575 val_loss=1.3207 val_acc=0.5899 val_uar=0.6136 val_macro_f1=0.5938 lr=0.000500
+2026-06-07 13:27:24,243 | INFO | Epoch 12 | train_loss=0.3438 val_loss=1.4158 val_acc=0.5862 val_uar=0.6163 val_macro_f1=0.5904 lr=0.000500
+2026-06-07 13:27:28,251 | INFO | Epoch 13 | train_loss=0.3096 val_loss=1.4855 val_acc=0.5926 val_uar=0.6120 val_macro_f1=0.5962 lr=0.000500
+2026-06-07 13:27:32,075 | INFO | Epoch 14 | train_loss=0.2615 val_loss=1.5379 val_acc=0.5880 val_uar=0.5932 val_macro_f1=0.5865 lr=0.000250
+2026-06-07 13:27:36,513 | INFO | Epoch 15 | train_loss=0.2281 val_loss=1.5923 val_acc=0.6055 val_uar=0.6172 val_macro_f1=0.6109 lr=0.000250
+2026-06-07 13:27:40,535 | INFO | Epoch 16 | train_loss=0.2201 val_loss=1.6531 val_acc=0.6074 val_uar=0.6212 val_macro_f1=0.6137 lr=0.000250
+2026-06-07 13:27:44,959 | INFO | Epoch 17 | train_loss=0.2090 val_loss=1.6237 val_acc=0.6166 val_uar=0.6292 val_macro_f1=0.6200 lr=0.000250
+2026-06-07 13:27:49,449 | INFO | Epoch 18 | train_loss=0.2159 val_loss=1.6705 val_acc=0.6129 val_uar=0.6251 val_macro_f1=0.6159 lr=0.000250
+2026-06-07 13:27:53,576 | INFO | Epoch 19 | train_loss=0.2173 val_loss=1.7165 val_acc=0.6028 val_uar=0.6162 val_macro_f1=0.6038 lr=0.000250
+2026-06-07 13:27:57,562 | INFO | Epoch 20 | train_loss=0.2055 val_loss=1.6316 val_acc=0.6083 val_uar=0.6332 val_macro_f1=0.6142 lr=0.000250
+2026-06-07 13:28:01,811 | INFO | Epoch 21 | train_loss=0.1906 val_loss=1.7005 val_acc=0.6120 val_uar=0.6227 val_macro_f1=0.6144 lr=0.000250
+2026-06-07 13:28:06,342 | INFO | Epoch 22 | train_loss=0.1832 val_loss=1.7668 val_acc=0.6018 val_uar=0.6226 val_macro_f1=0.6057 lr=0.000250
+2026-06-07 13:28:10,523 | INFO | Epoch 23 | train_loss=0.1790 val_loss=1.8270 val_acc=0.5862 val_uar=0.5982 val_macro_f1=0.5854 lr=0.000250
+2026-06-07 13:28:14,450 | INFO | Epoch 24 | train_loss=0.1651 val_loss=1.8046 val_acc=0.6101 val_uar=0.6306 val_macro_f1=0.6144 lr=0.000125
+2026-06-07 13:28:18,349 | INFO | Epoch 25 | train_loss=0.1504 val_loss=1.9115 val_acc=0.6101 val_uar=0.6175 val_macro_f1=0.6131 lr=0.000125
+2026-06-07 13:28:22,787 | INFO | Epoch 26 | train_loss=0.1480 val_loss=1.8824 val_acc=0.6018 val_uar=0.6160 val_macro_f1=0.6066 lr=0.000125
+2026-06-07 13:28:27,333 | INFO | Epoch 27 | train_loss=0.1403 val_loss=1.9187 val_acc=0.6111 val_uar=0.6262 val_macro_f1=0.6148 lr=0.000063
+2026-06-07 13:28:27,989 | INFO | val metrics | acc=0.6083 uar=0.6332 macro_f1=0.6142
+2026-06-07 13:28:28,650 | INFO | test metrics | acc=0.6003 uar=0.6250 macro_f1=0.5999

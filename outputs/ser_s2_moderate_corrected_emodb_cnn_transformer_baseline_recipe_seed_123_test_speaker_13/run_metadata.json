@@ -1,0 +1,47 @@
+{
+  "seed": 123,
+  "dataset": "emodb",
+  "split": {
+    "mode": "group_holdout",
+    "group_by": "speaker",
+    "group_label": "speaker",
+    "selector_label": "Test speaker",
+    "test_group": "13",
+    "selectable_groups": [
+      "03",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "validation_strategy": "nested_group",
+    "val_ratio": 0.1,
+    "stratify": true
+  },
+  "model": {
+    "name": "cnn_transformer",
+    "conv_channels": [
+      32,
+      64
+    ],
+    "kernel_size": 3,
+    "pool_kernel": [
+      1,
+      2
+    ],
+    "conv_dropout": 0.1,
+    "projection_dim": 128,
+    "num_heads": 4,
+    "num_layers": 3,
+    "ff_dim": 256,
+    "transformer_dropout": 0.2,
+    "classifier_dropout": 0.3
+  },
+  "stage": "ser_s2_moderate",
+  "candidate_name": "ser_s2_moderate_corrected_emodb_cnn_transformer_baseline_recipe"
+}

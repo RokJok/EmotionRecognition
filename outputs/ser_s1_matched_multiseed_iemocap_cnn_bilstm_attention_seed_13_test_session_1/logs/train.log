@@ -1,0 +1,17 @@
+2026-06-04 05:39:18,926 | INFO | Building IEMOCAP manifest from data/IEMOCAP
+2026-06-04 05:39:20,621 | INFO | Loaded 5531 utterances after label filtering.
+2026-06-04 05:39:20,661 | INFO | Using device: cuda
+2026-06-04 05:40:32,722 | INFO | Epoch 1 | train_loss=1.1871 val_loss=1.1013 val_acc=0.4086 val_uar=0.5073 val_macro_f1=0.3856 lr=0.001000
+2026-06-04 05:41:42,696 | INFO | Epoch 2 | train_loss=1.1118 val_loss=1.0588 val_acc=0.4643 val_uar=0.5586 val_macro_f1=0.4673 lr=0.001000
+2026-06-04 05:42:53,271 | INFO | Epoch 3 | train_loss=1.0898 val_loss=1.0235 val_acc=0.5122 val_uar=0.5852 val_macro_f1=0.5255 lr=0.001000
+2026-06-04 05:44:05,177 | INFO | Epoch 4 | train_loss=1.0850 val_loss=1.1817 val_acc=0.3656 val_uar=0.4717 val_macro_f1=0.3772 lr=0.001000
+2026-06-04 05:45:16,454 | INFO | Epoch 5 | train_loss=1.0711 val_loss=1.0748 val_acc=0.4262 val_uar=0.5316 val_macro_f1=0.4300 lr=0.001000
+2026-06-04 05:46:27,025 | INFO | Epoch 6 | train_loss=1.0517 val_loss=1.1374 val_acc=0.4125 val_uar=0.5410 val_macro_f1=0.3912 lr=0.001000
+2026-06-04 05:47:37,661 | INFO | Epoch 7 | train_loss=1.0563 val_loss=1.1595 val_acc=0.4076 val_uar=0.5306 val_macro_f1=0.3780 lr=0.001000
+2026-06-04 05:48:48,492 | INFO | Epoch 8 | train_loss=1.0276 val_loss=1.1151 val_acc=0.4350 val_uar=0.5438 val_macro_f1=0.4239 lr=0.000500
+2026-06-04 05:49:59,928 | INFO | Epoch 9 | train_loss=1.0053 val_loss=1.1194 val_acc=0.4438 val_uar=0.5576 val_macro_f1=0.4314 lr=0.000500
+2026-06-04 05:51:09,811 | INFO | Epoch 10 | train_loss=1.0018 val_loss=0.9998 val_acc=0.5073 val_uar=0.5822 val_macro_f1=0.5181 lr=0.000500
+2026-06-04 05:51:09,814 | INFO | Early stopping triggered after 7 epochs without improvement.
+2026-06-04 05:51:09,816 | INFO | Evaluating best checkpoint: outputs\ser_s1_matched_multiseed_iemocap_cnn_bilstm_attention_seed_13_test_session_1\best.pt
+2026-06-04 05:51:18,593 | INFO | val metrics | acc=0.5122 uar=0.5852 macro_f1=0.5255
+2026-06-04 05:51:27,344 | INFO | test metrics | acc=0.4654 uar=0.5335 macro_f1=0.4645

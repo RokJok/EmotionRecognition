@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+pytest-cache-files-*/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+# Keep run results in git, but never checkpoints
+*.pt
+*.pth
+# ~99 MB, too close to GitHub's 100 MB file limit; the CSV version is kept
+outputs/pairwise_significance.json
+configs/**/_generated/
+manifests/
+/data/
+.env
+.env.*
+.streamlit/

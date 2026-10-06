@@ -1,0 +1,121 @@
+{
+  "split": "test",
+  "model_name": "xlnet_bigru_att",
+  "loss": 1.534637043303257,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\TextEmotionRecognition\\configs\\_generated\\finetune_meld_sampler_only_meld_xlnet_bigru_att_seed_42_lr_1e-05_classifier_dropout_0p2_label_smoothing_0p03_test_split_official.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\TextEmotionRecognition\\outputs\\winner_finetune\\finetune_meld_sampler_only_meld_xlnet_bigru_att_seed_42_lr_1e-05_classifier_dropout_0p2_label_smoothing_0p03_test_split_official\\best.pt",
+  "metrics": {
+    "accuracy": 0.5015325670498084,
+    "uar": 0.4573569606284162,
+    "macro_f1": 0.39912101442685444,
+    "per_class": {
+      "anger": {
+        "precision": 0.37329700272479566,
+        "recall": 0.39710144927536234,
+        "f1": 0.3848314606741573,
+        "support": 345
+      },
+      "disgust": {
+        "precision": 0.175,
+        "recall": 0.4117647058823529,
+        "f1": 0.24561403508771928,
+        "support": 68
+      },
+      "fear": {
+        "precision": 0.12149532710280374,
+        "recall": 0.26,
+        "f1": 0.16560509554140126,
+        "support": 50
+      },
+      "joy": {
+        "precision": 0.4916317991631799,
+        "recall": 0.5845771144278606,
+        "f1": 0.5340909090909091,
+        "support": 402
+      },
+      "neutral": {
+        "precision": 0.8322411533420708,
+        "recall": 0.5055732484076433,
+        "f1": 0.629024269440317,
+        "support": 1256
+      },
+      "sadness": {
+        "precision": 0.27002967359050445,
+        "recall": 0.4375,
+        "f1": 0.3339449541284404,
+        "support": 208
+      },
+      "surprise": {
+        "precision": 0.4271356783919598,
+        "recall": 0.604982206405694,
+        "f1": 0.5007363770250368,
+        "support": 281
+      }
+    },
+    "confusion_matrix": [
+      [
+        137,
+        38,
+        15,
+        41,
+        29,
+        28,
+        57
+      ],
+      [
+        11,
+        28,
+        1,
+        3,
+        13,
+        6,
+        6
+      ],
+      [
+        11,
+        3,
+        13,
+        7,
+        5,
+        8,
+        3
+      ],
+      [
+        47,
+        12,
+        8,
+        235,
+        36,
+        23,
+        41
+      ],
+      [
+        100,
+        47,
+        51,
+        144,
+        635,
+        171,
+        108
+      ],
+      [
+        28,
+        11,
+        10,
+        22,
+        33,
+        91,
+        13
+      ],
+      [
+        33,
+        21,
+        9,
+        26,
+        12,
+        10,
+        170
+      ]
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+2026-06-06 00:28:17,202 | INFO | Building Emo-DB manifest from EMODB
+2026-06-06 00:28:17,492 | INFO | Loaded 535 utterances after label filtering.
+2026-06-06 00:28:17,512 | INFO | Using device: cuda
+2026-06-06 00:28:51,330 | INFO | Epoch 1 | train_loss=2.1487 val_loss=1.8787 val_acc=0.3793 val_uar=0.2857 val_macro_f1=0.1714 lr=0.000800 seconds=31.97
+2026-06-06 00:28:52,262 | INFO | Epoch 2 | train_loss=1.8423 val_loss=1.3959 val_acc=0.3621 val_uar=0.2933 val_macro_f1=0.2220 lr=0.000800 seconds=0.88
+2026-06-06 00:28:53,135 | INFO | Epoch 3 | train_loss=1.5940 val_loss=1.4888 val_acc=0.3448 val_uar=0.2939 val_macro_f1=0.2690 lr=0.000800 seconds=0.83
+2026-06-06 00:28:53,983 | INFO | Epoch 4 | train_loss=1.5682 val_loss=1.4515 val_acc=0.5000 val_uar=0.3932 val_macro_f1=0.3865 lr=0.000800 seconds=0.79
+2026-06-06 00:28:54,849 | INFO | Epoch 5 | train_loss=1.3605 val_loss=1.1757 val_acc=0.5862 val_uar=0.4686 val_macro_f1=0.4049 lr=0.000800 seconds=0.81
+2026-06-06 00:28:55,720 | INFO | Epoch 6 | train_loss=1.2010 val_loss=2.0219 val_acc=0.4138 val_uar=0.3247 val_macro_f1=0.3203 lr=0.000800 seconds=0.85
+2026-06-06 00:28:56,546 | INFO | Epoch 7 | train_loss=1.1201 val_loss=1.3860 val_acc=0.4828 val_uar=0.3913 val_macro_f1=0.3979 lr=0.000800 seconds=0.80
+2026-06-06 00:28:57,421 | INFO | Epoch 8 | train_loss=0.9697 val_loss=1.1297 val_acc=0.5000 val_uar=0.4190 val_macro_f1=0.3539 lr=0.000800 seconds=0.85
+2026-06-06 00:28:58,290 | INFO | Epoch 9 | train_loss=0.9764 val_loss=2.2310 val_acc=0.3966 val_uar=0.3225 val_macro_f1=0.2736 lr=0.000800 seconds=0.84
+2026-06-06 00:28:59,090 | INFO | Epoch 10 | train_loss=0.7659 val_loss=1.8401 val_acc=0.3103 val_uar=0.2556 val_macro_f1=0.2918 lr=0.000400 seconds=0.77
+2026-06-06 00:28:59,916 | INFO | Epoch 11 | train_loss=0.7032 val_loss=1.9722 val_acc=0.4828 val_uar=0.3792 val_macro_f1=0.3889 lr=0.000400 seconds=0.80
+2026-06-06 00:29:00,733 | INFO | Epoch 12 | train_loss=0.6786 val_loss=2.2204 val_acc=0.5000 val_uar=0.4329 val_macro_f1=0.4409 lr=0.000400 seconds=0.79
+2026-06-06 00:29:00,737 | INFO | Early stopping triggered after 7 epochs without improvement.
+2026-06-06 00:29:00,739 | INFO | Evaluating best checkpoint: outputs\ser_s1_matched_multiseed_emodb_cnn_transformer_seed_42_test_speaker_03\best.pt
+2026-06-06 00:29:01,298 | INFO | val metrics | acc=0.5862 uar=0.4686 macro_f1=0.4049
+2026-06-06 00:29:17,200 | INFO | test metrics | acc=0.3673 uar=0.3316 macro_f1=0.2564

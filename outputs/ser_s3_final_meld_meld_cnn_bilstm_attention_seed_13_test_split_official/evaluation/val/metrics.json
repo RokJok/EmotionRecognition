@@ -1,0 +1,121 @@
+{
+  "split": "val",
+  "model_name": "cnn_bilstm_attention",
+  "loss": 2.143689387278905,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\configs\\_generated\\ser_s3_final_meld_meld_cnn_bilstm_attention_seed_13_test_split_official.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\ser_s3_final_meld_meld_cnn_bilstm_attention_seed_13_test_split_official\\best.pt",
+  "metrics": {
+    "accuracy": 0.4238052299368801,
+    "uar": 0.14342961567866935,
+    "macro_f1": 0.0867465511065291,
+    "per_class": {
+      "anger": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 153
+      },
+      "disgust": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 22
+      },
+      "fear": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 40
+      },
+      "joy": {
+        "precision": 0.3333333333333333,
+        "recall": 0.006134969325153374,
+        "f1": 0.012048192771084338,
+        "support": 163
+      },
+      "neutral": {
+        "precision": 0.4240506329113924,
+        "recall": 0.997872340425532,
+        "f1": 0.5951776649746193,
+        "support": 470
+      },
+      "sadness": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 111
+      },
+      "surprise": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 150
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0,
+        153,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        21,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        40,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        162,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        469,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        111,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        150,
+        0,
+        0
+      ]
+    ]
+  }
+}

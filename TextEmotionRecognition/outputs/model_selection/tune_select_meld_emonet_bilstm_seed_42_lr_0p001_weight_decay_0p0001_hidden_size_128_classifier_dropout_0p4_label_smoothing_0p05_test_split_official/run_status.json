@@ -1,0 +1,18 @@
+{
+  "state": "stopped_early",
+  "current_epoch": 8,
+  "target_epochs": 20,
+  "best_metric_name": "uar",
+  "best_metric_value": 0.40053166801295215,
+  "output_dir": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\TextEmotionRecognition\\outputs\\model_selection\\tune_select_meld_emonet_bilstm_seed_42_lr_0p001_weight_decay_0p0001_hidden_size_128_classifier_dropout_0p4_label_smoothing_0p05_test_split_official",
+  "device": "cuda",
+  "pid": 18948,
+  "last_metrics": {
+    "train_loss": 1.0695882830423855,
+    "val_loss": 2.113827358173816,
+    "val_accuracy": 0.4733994589720469,
+    "val_uar": 0.3611662975123435,
+    "val_macro_f1": 0.34719772234037344,
+    "learning_rate": 0.0005
+  }
+}

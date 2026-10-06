@@ -1,0 +1,64 @@
+{
+  "split": "test",
+  "model_name": "emonet_bilstm",
+  "loss": 1.3782569116542072,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\TextEmotionRecognition\\configs\\_generated\\first_iemocap_text_emonet_bilstm_s5.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\TextEmotionRecognition\\outputs\\first_run\\first_iemocap_text_emonet_bilstm_s5\\best.pt",
+  "metrics": {
+    "accuracy": 0.5995165189363416,
+    "uar": 0.6126307494151507,
+    "macro_f1": 0.6008176883561903,
+    "per_class": {
+      "angry": {
+        "precision": 0.5763546798029556,
+        "recall": 0.6882352941176471,
+        "f1": 0.6273458445040214,
+        "support": 170
+      },
+      "happy": {
+        "precision": 0.6761658031088082,
+        "recall": 0.5904977375565611,
+        "f1": 0.6304347826086957,
+        "support": 442
+      },
+      "sad": {
+        "precision": 0.556390977443609,
+        "recall": 0.6040816326530613,
+        "f1": 0.5792563600782779,
+        "support": 245
+      },
+      "neutral": {
+        "precision": 0.5647668393782384,
+        "recall": 0.5677083333333334,
+        "f1": 0.5662337662337662,
+        "support": 384
+      }
+    },
+    "confusion_matrix": [
+      [
+        117,
+        13,
+        11,
+        29
+      ],
+      [
+        30,
+        261,
+        53,
+        98
+      ],
+      [
+        16,
+        40,
+        148,
+        41
+      ],
+      [
+        40,
+        72,
+        54,
+        218
+      ]
+    ]
+  }
+}

@@ -18,14 +18,13 @@ env/
 manifests/
 configs/**/_generated/
 .tmp/
-outputs/**
-!outputs/**/
-!outputs/**/config_resolved.yaml
-!outputs/**/run_status.json
-!outputs/**/train_history.csv
-!outputs/**/evaluation/**/metrics.json
-!outputs/**/evaluation/**/per_class_metrics.csv
-!outputs/**/evaluation/**/confusion_matrix.png
+.pytest_tmp_*/
+# Keep run results in git, but never checkpoints or feature caches
+*.pt
+*.pth
+**/feature_cache/
+**/_feature_cache/
+outputs/**/tensorboard/
 
 # Local datasets
 /EMODB/
@@ -33,6 +32,9 @@ outputs/**
 /EMO-DB/
 /IEMOCAP/
 /IEMOCAP_full_release/
+/MELD/
+/MELD.Raw/
+/MELD.raw/
 /data/
 !/data/.gitkeep
 !/data/README.md

@@ -1,0 +1,18 @@
+{
+  "state": "stopped_early",
+  "current_epoch": 29,
+  "target_epochs": 50,
+  "best_metric_name": "uar",
+  "best_metric_value": 0.64051248290462,
+  "output_dir": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\tune_iemocap_bilstm_iemocap_cnn_bilstm_attention_seed_42_lr_0p0005_classifier_dropout_0p4_test_session_1_2",
+  "device": "cuda",
+  "pid": 7304,
+  "last_metrics": {
+    "train_loss": 0.7646972294859843,
+    "val_loss": 0.9618036117315752,
+    "val_accuracy": 0.604494382022472,
+    "val_uar": 0.6371848064762724,
+    "val_macro_f1": 0.6012560269214078,
+    "learning_rate": 6.25e-05
+  }
+}

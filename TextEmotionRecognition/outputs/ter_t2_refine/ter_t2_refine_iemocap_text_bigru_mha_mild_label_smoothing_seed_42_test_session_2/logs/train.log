@@ -1,0 +1,19 @@
+2026-06-07 22:10:03,227 | INFO | Building IEMOCAP Text manifest from ../IEMOCAP_full_release
+2026-06-07 22:10:07,643 | INFO | Loaded 5531 utterances after label filtering.
+2026-06-07 22:10:07,683 | INFO | Using device: cuda
+2026-06-07 22:10:13,057 | INFO | Epoch 1 | train_loss=1.3304 val_loss=1.3192 val_acc=0.4917 val_uar=0.5028 val_macro_f1=0.4850 lr=0.001000
+2026-06-07 22:10:16,442 | INFO | Epoch 2 | train_loss=1.1173 val_loss=1.2212 val_acc=0.5517 val_uar=0.5523 val_macro_f1=0.5523 lr=0.001000
+2026-06-07 22:10:19,746 | INFO | Epoch 3 | train_loss=0.9921 val_loss=1.2437 val_acc=0.5421 val_uar=0.5428 val_macro_f1=0.5414 lr=0.001000
+2026-06-07 22:10:23,077 | INFO | Epoch 4 | train_loss=0.9022 val_loss=1.1878 val_acc=0.5604 val_uar=0.5578 val_macro_f1=0.5609 lr=0.001000
+2026-06-07 22:10:26,402 | INFO | Epoch 5 | train_loss=0.8124 val_loss=1.1850 val_acc=0.5586 val_uar=0.5631 val_macro_f1=0.5629 lr=0.001000
+2026-06-07 22:10:29,720 | INFO | Epoch 6 | train_loss=0.7482 val_loss=1.3461 val_acc=0.5873 val_uar=0.5870 val_macro_f1=0.5896 lr=0.001000
+2026-06-07 22:10:33,037 | INFO | Epoch 7 | train_loss=0.6601 val_loss=1.2841 val_acc=0.5604 val_uar=0.5688 val_macro_f1=0.5643 lr=0.001000
+2026-06-07 22:10:36,190 | INFO | Epoch 8 | train_loss=0.6035 val_loss=1.3961 val_acc=0.5778 val_uar=0.5738 val_macro_f1=0.5819 lr=0.001000
+2026-06-07 22:10:39,664 | INFO | Epoch 9 | train_loss=0.5578 val_loss=1.4166 val_acc=0.5630 val_uar=0.5724 val_macro_f1=0.5647 lr=0.001000
+2026-06-07 22:10:43,031 | INFO | Epoch 10 | train_loss=0.4394 val_loss=1.3717 val_acc=0.5821 val_uar=0.5845 val_macro_f1=0.5849 lr=0.000500
+2026-06-07 22:10:46,354 | INFO | Epoch 11 | train_loss=0.4048 val_loss=1.4211 val_acc=0.5795 val_uar=0.5854 val_macro_f1=0.5814 lr=0.000500
+2026-06-07 22:10:49,770 | INFO | Epoch 12 | train_loss=0.3876 val_loss=1.5584 val_acc=0.5699 val_uar=0.5784 val_macro_f1=0.5715 lr=0.000500
+2026-06-07 22:10:53,031 | INFO | Epoch 13 | train_loss=0.3396 val_loss=1.5402 val_acc=0.5795 val_uar=0.5870 val_macro_f1=0.5820 lr=0.000250
+2026-06-07 22:10:56,338 | INFO | Epoch 14 | train_loss=0.3261 val_loss=1.4900 val_acc=0.5734 val_uar=0.5775 val_macro_f1=0.5782 lr=0.000250
+2026-06-07 22:10:56,923 | INFO | val metrics | acc=0.5873 uar=0.5870 macro_f1=0.5896
+2026-06-07 22:10:57,411 | INFO | test metrics | acc=0.6256 uar=0.6427 macro_f1=0.6326

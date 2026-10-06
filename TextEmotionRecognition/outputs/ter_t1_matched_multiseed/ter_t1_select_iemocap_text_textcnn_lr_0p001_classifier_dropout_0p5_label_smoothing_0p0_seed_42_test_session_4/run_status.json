@@ -1,0 +1,18 @@
+{
+  "state": "stopped_early",
+  "current_epoch": 11,
+  "target_epochs": 24,
+  "best_metric_name": "uar",
+  "best_metric_value": 0.6092112686420722,
+  "output_dir": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\TextEmotionRecognition\\outputs\\ter_t1_matched_multiseed\\ter_t1_select_iemocap_text_textcnn_lr_0p001_classifier_dropout_0p5_label_smoothing_0p0_seed_42_test_session_4",
+  "device": "cuda",
+  "pid": 32448,
+  "last_metrics": {
+    "train_loss": 0.3587731607909874,
+    "val_loss": 0.9990182549944101,
+    "val_accuracy": 0.5825946817082998,
+    "val_uar": 0.6018308765814018,
+    "val_macro_f1": 0.5823149073255663,
+    "learning_rate": 0.0005
+  }
+}

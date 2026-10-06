@@ -1,0 +1,19 @@
+2026-06-04 14:42:08,276 | INFO | Building IEMOCAP manifest from data/IEMOCAP
+2026-06-04 14:42:11,695 | INFO | Loaded 5531 utterances after label filtering.
+2026-06-04 14:42:11,734 | INFO | Using device: cuda
+2026-06-04 14:42:35,741 | INFO | Epoch 1 | train_loss=1.2584 val_loss=1.0908 val_acc=0.4233 val_uar=0.5007 val_macro_f1=0.4272 lr=0.000800
+2026-06-04 14:42:57,454 | INFO | Epoch 2 | train_loss=1.1398 val_loss=1.0838 val_acc=0.3969 val_uar=0.5183 val_macro_f1=0.3785 lr=0.000800
+2026-06-04 14:43:19,200 | INFO | Epoch 3 | train_loss=1.1283 val_loss=1.0425 val_acc=0.4643 val_uar=0.5205 val_macro_f1=0.4830 lr=0.000800
+2026-06-04 14:43:40,871 | INFO | Epoch 4 | train_loss=1.1096 val_loss=1.0422 val_acc=0.4790 val_uar=0.5146 val_macro_f1=0.4697 lr=0.000800
+2026-06-04 14:44:02,656 | INFO | Epoch 5 | train_loss=1.1044 val_loss=0.9775 val_acc=0.5445 val_uar=0.5856 val_macro_f1=0.5482 lr=0.000800
+2026-06-04 14:44:24,391 | INFO | Epoch 6 | train_loss=1.0807 val_loss=1.0793 val_acc=0.4790 val_uar=0.5077 val_macro_f1=0.4733 lr=0.000800
+2026-06-04 14:44:46,051 | INFO | Epoch 7 | train_loss=1.0784 val_loss=1.0832 val_acc=0.4057 val_uar=0.5153 val_macro_f1=0.4036 lr=0.000800
+2026-06-04 14:45:07,761 | INFO | Epoch 8 | train_loss=1.0805 val_loss=1.0213 val_acc=0.4770 val_uar=0.5553 val_macro_f1=0.4874 lr=0.000800
+2026-06-04 14:45:29,471 | INFO | Epoch 9 | train_loss=1.0645 val_loss=0.9504 val_acc=0.5494 val_uar=0.5600 val_macro_f1=0.5563 lr=0.000800
+2026-06-04 14:45:51,178 | INFO | Epoch 10 | train_loss=1.0335 val_loss=1.0155 val_acc=0.4946 val_uar=0.5620 val_macro_f1=0.5105 lr=0.000400
+2026-06-04 14:46:12,866 | INFO | Epoch 11 | train_loss=1.0243 val_loss=0.9362 val_acc=0.5582 val_uar=0.5837 val_macro_f1=0.5764 lr=0.000400
+2026-06-04 14:46:34,554 | INFO | Epoch 12 | train_loss=1.0081 val_loss=0.9302 val_acc=0.5582 val_uar=0.5710 val_macro_f1=0.5670 lr=0.000400
+2026-06-04 14:46:34,557 | INFO | Early stopping triggered after 7 epochs without improvement.
+2026-06-04 14:46:34,559 | INFO | Evaluating best checkpoint: outputs\ser_s1_matched_multiseed_iemocap_cnn_transformer_seed_123_test_session_1\best.pt
+2026-06-04 14:46:37,934 | INFO | val metrics | acc=0.5445 uar=0.5856 macro_f1=0.5482
+2026-06-04 14:46:41,527 | INFO | test metrics | acc=0.4415 uar=0.4988 macro_f1=0.4369

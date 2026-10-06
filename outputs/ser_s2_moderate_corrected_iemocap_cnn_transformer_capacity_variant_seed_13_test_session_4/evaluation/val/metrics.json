@@ -1,0 +1,64 @@
+{
+  "split": "val",
+  "model_name": "cnn_transformer",
+  "loss": 1.1279495879827632,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\configs\\_generated\\ser_s2_moderate_corrected_iemocap_cnn_transformer_capacity_variant_seed_13_test_session_4.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\ser_s2_moderate_corrected_iemocap_cnn_transformer_capacity_variant_seed_13_test_session_4\\best.pt",
+  "metrics": {
+    "accuracy": 0.4262691377921031,
+    "uar": 0.4926168664581217,
+    "macro_f1": 0.42021070933834337,
+    "per_class": {
+      "angry": {
+        "precision": 0.40082644628099173,
+        "recall": 0.5705882352941176,
+        "f1": 0.470873786407767,
+        "support": 170
+      },
+      "happy": {
+        "precision": 0.48695652173913045,
+        "recall": 0.12669683257918551,
+        "f1": 0.20107719928186715,
+        "support": 442
+      },
+      "sad": {
+        "precision": 0.4533029612756264,
+        "recall": 0.8122448979591836,
+        "f1": 0.5818713450292398,
+        "support": 245
+      },
+      "neutral": {
+        "precision": 0.39775280898876403,
+        "recall": 0.4609375,
+        "f1": 0.4270205066344994,
+        "support": 384
+      }
+    },
+    "confusion_matrix": [
+      [
+        97,
+        20,
+        11,
+        42
+      ],
+      [
+        115,
+        56,
+        83,
+        188
+      ],
+      [
+        4,
+        4,
+        199,
+        38
+      ],
+      [
+        26,
+        35,
+        146,
+        177
+      ]
+    ]
+  }
+}

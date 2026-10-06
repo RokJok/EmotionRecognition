@@ -1,0 +1,13 @@
+2026-05-30 20:53:28,392 | INFO | Building MELD manifest from ../MELD.Raw
+2026-05-30 20:53:29,414 | INFO | Loaded 13708 utterances after label filtering.
+2026-05-30 20:53:35,856 | INFO | Using device: cuda
+2026-05-30 20:56:11,483 | INFO | Epoch 1 | train_loss=1.9069 val_loss=1.8607 val_acc=0.5041 val_uar=0.3596 val_macro_f1=0.3457 lr=0.000010
+2026-05-30 20:58:48,419 | INFO | Epoch 2 | train_loss=1.6979 val_loss=1.8084 val_acc=0.4941 val_uar=0.3923 val_macro_f1=0.3658 lr=0.000010
+2026-05-30 21:01:28,122 | INFO | Epoch 3 | train_loss=1.5517 val_loss=1.8087 val_acc=0.5383 val_uar=0.4344 val_macro_f1=0.4015 lr=0.000010
+2026-05-30 21:04:04,746 | INFO | Epoch 4 | train_loss=1.4113 val_loss=1.8544 val_acc=0.5816 val_uar=0.4500 val_macro_f1=0.4411 lr=0.000010
+2026-05-30 21:06:39,467 | INFO | Epoch 5 | train_loss=1.2429 val_loss=1.8261 val_acc=0.5618 val_uar=0.4473 val_macro_f1=0.4296 lr=0.000010
+2026-05-30 21:09:13,495 | INFO | Epoch 6 | train_loss=1.1043 val_loss=1.9550 val_acc=0.5473 val_uar=0.4444 val_macro_f1=0.4263 lr=0.000010
+2026-05-30 21:11:49,741 | INFO | Epoch 7 | train_loss=0.9213 val_loss=2.0807 val_acc=0.5473 val_uar=0.4480 val_macro_f1=0.4206 lr=0.000005
+2026-05-30 21:14:25,326 | INFO | Epoch 8 | train_loss=0.8424 val_loss=2.2641 val_acc=0.5717 val_uar=0.4318 val_macro_f1=0.4247 lr=0.000005
+2026-05-30 21:14:30,110 | INFO | val metrics | acc=0.5816 uar=0.4500 macro_f1=0.4411
+2026-05-30 21:14:39,083 | INFO | test metrics | acc=0.6088 uar=0.4497 macro_f1=0.4278

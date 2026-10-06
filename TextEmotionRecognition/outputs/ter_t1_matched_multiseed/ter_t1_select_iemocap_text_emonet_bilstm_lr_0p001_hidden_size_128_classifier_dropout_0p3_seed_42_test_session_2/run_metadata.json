@@ -1,0 +1,36 @@
+{
+  "seed": 42,
+  "dataset": "iemocap_text",
+  "split": {
+    "mode": "group_holdout",
+    "group_by": "session",
+    "group_label": "session",
+    "selector_label": "Test session",
+    "test_group": 2,
+    "selectable_groups": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "validation_strategy": "nested_group",
+    "val_ratio": 0.1,
+    "stratify": true
+  },
+  "model": {
+    "name": "emonet_bilstm",
+    "embedding_dim": 300,
+    "hidden_size": 128,
+    "num_layers": 2,
+    "lstm_dropout": 0.2,
+    "bidirectional": true,
+    "attention": true,
+    "attention_size": 128,
+    "embedding_dropout": 0.2,
+    "classifier_dropout": 0.3
+  },
+  "stage": "ter_t1_matched_multiseed",
+  "candidate_name": "ter_t1_select_iemocap_text_emonet_bilstm_lr_0p001_hidden_size_128_classifier_dropout_0p3",
+  "allow_pretrained": false
+}

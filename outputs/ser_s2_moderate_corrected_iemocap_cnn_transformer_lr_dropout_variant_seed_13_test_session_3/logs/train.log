@@ -1,0 +1,41 @@
+2026-06-06 13:15:48,475 | INFO | Building IEMOCAP manifest from data/IEMOCAP
+2026-06-06 13:15:51,899 | INFO | Loaded 5531 utterances after label filtering.
+2026-06-06 13:15:51,949 | INFO | Using device: cuda
+2026-06-06 13:16:40,321 | INFO | Epoch 1 | train_loss=1.1806 val_loss=1.1062 val_acc=0.4646 val_uar=0.4946 val_macro_f1=0.4436 lr=0.000500 seconds=46.64
+2026-06-06 13:16:54,865 | INFO | Epoch 2 | train_loss=1.0767 val_loss=1.0960 val_acc=0.4627 val_uar=0.4859 val_macro_f1=0.4521 lr=0.000500 seconds=14.52
+2026-06-06 13:17:09,241 | INFO | Epoch 3 | train_loss=1.0339 val_loss=1.1011 val_acc=0.4898 val_uar=0.5157 val_macro_f1=0.4680 lr=0.000500 seconds=14.33
+2026-06-06 13:17:23,765 | INFO | Epoch 4 | train_loss=1.0177 val_loss=1.1363 val_acc=0.4656 val_uar=0.4964 val_macro_f1=0.4479 lr=0.000500 seconds=14.49
+2026-06-06 13:17:37,980 | INFO | Epoch 5 | train_loss=0.9910 val_loss=1.0702 val_acc=0.5044 val_uar=0.5241 val_macro_f1=0.4757 lr=0.000500 seconds=14.17
+2026-06-06 13:17:52,154 | INFO | Epoch 6 | train_loss=0.9700 val_loss=1.1142 val_acc=0.5092 val_uar=0.5506 val_macro_f1=0.4970 lr=0.000500 seconds=14.13
+2026-06-06 13:18:06,133 | INFO | Epoch 7 | train_loss=0.9599 val_loss=1.0427 val_acc=0.5538 val_uar=0.5760 val_macro_f1=0.5605 lr=0.000500 seconds=13.94
+2026-06-06 13:18:20,238 | INFO | Epoch 8 | train_loss=0.9183 val_loss=1.0555 val_acc=0.5034 val_uar=0.5277 val_macro_f1=0.4906 lr=0.000500 seconds=14.08
+2026-06-06 13:18:34,299 | INFO | Epoch 9 | train_loss=0.9001 val_loss=1.0731 val_acc=0.5257 val_uar=0.5552 val_macro_f1=0.5152 lr=0.000500 seconds=14.04
+2026-06-06 13:18:48,298 | INFO | Epoch 10 | train_loss=0.8825 val_loss=1.0504 val_acc=0.5441 val_uar=0.5655 val_macro_f1=0.5316 lr=0.000500 seconds=13.98
+2026-06-06 13:19:02,417 | INFO | Epoch 11 | train_loss=0.8725 val_loss=1.1167 val_acc=0.5606 val_uar=0.5905 val_macro_f1=0.5721 lr=0.000500 seconds=14.08
+2026-06-06 13:19:16,583 | INFO | Epoch 12 | train_loss=0.8465 val_loss=1.0957 val_acc=0.5393 val_uar=0.5719 val_macro_f1=0.5290 lr=0.000500 seconds=14.14
+2026-06-06 13:19:30,568 | INFO | Epoch 13 | train_loss=0.8437 val_loss=1.0314 val_acc=0.5451 val_uar=0.5433 val_macro_f1=0.5401 lr=0.000500 seconds=13.96
+2026-06-06 13:19:44,966 | INFO | Epoch 14 | train_loss=0.8282 val_loss=1.0204 val_acc=0.5742 val_uar=0.5864 val_macro_f1=0.5742 lr=0.000500 seconds=14.37
+2026-06-06 13:19:58,940 | INFO | Epoch 15 | train_loss=0.8017 val_loss=1.0639 val_acc=0.5432 val_uar=0.5642 val_macro_f1=0.5158 lr=0.000500 seconds=13.95
+2026-06-06 13:20:13,039 | INFO | Epoch 16 | train_loss=0.7468 val_loss=1.0390 val_acc=0.5694 val_uar=0.5705 val_macro_f1=0.5600 lr=0.000250 seconds=14.07
+2026-06-06 13:20:26,974 | INFO | Epoch 17 | train_loss=0.7231 val_loss=1.1479 val_acc=0.5606 val_uar=0.5833 val_macro_f1=0.5503 lr=0.000250 seconds=13.91
+2026-06-06 13:20:41,060 | INFO | Epoch 18 | train_loss=0.7079 val_loss=1.0859 val_acc=0.5800 val_uar=0.5870 val_macro_f1=0.5741 lr=0.000250 seconds=14.06
+2026-06-06 13:20:55,169 | INFO | Epoch 19 | train_loss=0.7007 val_loss=1.1119 val_acc=0.5849 val_uar=0.5907 val_macro_f1=0.5820 lr=0.000250 seconds=14.06
+2026-06-06 13:21:09,386 | INFO | Epoch 20 | train_loss=0.6808 val_loss=1.1210 val_acc=0.5742 val_uar=0.5717 val_macro_f1=0.5709 lr=0.000250 seconds=14.19
+2026-06-06 13:21:23,671 | INFO | Epoch 21 | train_loss=0.6651 val_loss=1.1778 val_acc=0.5567 val_uar=0.5751 val_macro_f1=0.5531 lr=0.000250 seconds=14.26
+2026-06-06 13:21:37,759 | INFO | Epoch 22 | train_loss=0.6619 val_loss=1.1997 val_acc=0.5771 val_uar=0.5808 val_macro_f1=0.5814 lr=0.000250 seconds=14.06
+2026-06-06 13:21:51,991 | INFO | Epoch 23 | train_loss=0.6543 val_loss=1.2131 val_acc=0.5606 val_uar=0.5814 val_macro_f1=0.5406 lr=0.000250 seconds=14.20
+2026-06-06 13:22:06,317 | INFO | Epoch 24 | train_loss=0.6139 val_loss=1.1685 val_acc=0.5868 val_uar=0.5945 val_macro_f1=0.5771 lr=0.000125 seconds=14.28
+2026-06-06 13:22:20,253 | INFO | Epoch 25 | train_loss=0.5948 val_loss=1.2113 val_acc=0.5849 val_uar=0.5921 val_macro_f1=0.5747 lr=0.000125 seconds=13.91
+2026-06-06 13:22:34,563 | INFO | Epoch 26 | train_loss=0.5982 val_loss=1.3770 val_acc=0.5674 val_uar=0.5515 val_macro_f1=0.5624 lr=0.000125 seconds=14.28
+2026-06-06 13:22:49,104 | INFO | Epoch 27 | train_loss=0.5820 val_loss=1.2286 val_acc=0.5761 val_uar=0.5813 val_macro_f1=0.5705 lr=0.000125 seconds=14.51
+2026-06-06 13:23:03,119 | INFO | Epoch 28 | train_loss=0.5677 val_loss=1.2326 val_acc=0.5742 val_uar=0.5800 val_macro_f1=0.5713 lr=0.000125 seconds=13.99
+2026-06-06 13:23:16,982 | INFO | Epoch 29 | train_loss=0.5309 val_loss=1.2666 val_acc=0.5868 val_uar=0.5918 val_macro_f1=0.5799 lr=0.000063 seconds=13.84
+2026-06-06 13:23:31,120 | INFO | Epoch 30 | train_loss=0.5341 val_loss=1.2633 val_acc=0.5771 val_uar=0.5908 val_macro_f1=0.5676 lr=0.000063 seconds=14.11
+2026-06-06 13:23:45,292 | INFO | Epoch 31 | train_loss=0.5261 val_loss=1.3202 val_acc=0.5761 val_uar=0.5799 val_macro_f1=0.5680 lr=0.000063 seconds=14.15
+2026-06-06 13:23:59,448 | INFO | Epoch 32 | train_loss=0.5314 val_loss=1.2707 val_acc=0.5868 val_uar=0.5820 val_macro_f1=0.5793 lr=0.000063 seconds=14.13
+2026-06-06 13:24:13,581 | INFO | Epoch 33 | train_loss=0.5112 val_loss=1.3138 val_acc=0.5742 val_uar=0.5864 val_macro_f1=0.5675 lr=0.000031 seconds=14.10
+2026-06-06 13:24:27,779 | INFO | Epoch 34 | train_loss=0.5090 val_loss=1.3300 val_acc=0.5684 val_uar=0.5861 val_macro_f1=0.5589 lr=0.000031 seconds=14.17
+2026-06-06 13:24:27,783 | INFO | Early stopping triggered after 10 epochs without improvement.
+2026-06-06 13:24:27,787 | INFO | Evaluating best checkpoint: outputs\ser_s2_moderate_corrected_iemocap_cnn_transformer_lr_dropout_variant_seed_13_test_session_3\best.pt
+2026-06-06 13:24:29,597 | INFO | val metrics | acc=0.5868 uar=0.5945 macro_f1=0.5771
+2026-06-06 13:24:46,488 | INFO | test metrics | acc=0.5447 uar=0.5474 macro_f1=0.5289

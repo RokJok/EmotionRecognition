@@ -1,0 +1,13 @@
+2026-05-29 00:03:47,687 | INFO | Building IEMOCAP Text manifest from ../IEMOCAP_full_release
+2026-05-29 00:03:52,227 | INFO | Loaded 5531 utterances after label filtering.
+2026-05-29 00:03:58,442 | INFO | Using device: cuda
+2026-05-29 00:05:01,703 | INFO | Epoch 1 | train_loss=1.3261 val_loss=1.1717 val_acc=0.5221 val_uar=0.5340 val_macro_f1=0.5273 lr=0.000030
+2026-05-29 00:06:04,820 | INFO | Epoch 2 | train_loss=0.9720 val_loss=0.9867 val_acc=0.6177 val_uar=0.6240 val_macro_f1=0.6206 lr=0.000030
+2026-05-29 00:07:06,263 | INFO | Epoch 3 | train_loss=0.7233 val_loss=0.9362 val_acc=0.6317 val_uar=0.6387 val_macro_f1=0.6370 lr=0.000030
+2026-05-29 00:08:06,646 | INFO | Epoch 4 | train_loss=0.5681 val_loss=1.3686 val_acc=0.5594 val_uar=0.5710 val_macro_f1=0.5609 lr=0.000030
+2026-05-29 00:09:06,987 | INFO | Epoch 5 | train_loss=0.5077 val_loss=1.4399 val_acc=0.6317 val_uar=0.6263 val_macro_f1=0.6366 lr=0.000030
+2026-05-29 00:10:09,116 | INFO | Epoch 6 | train_loss=0.3811 val_loss=1.4263 val_acc=0.6667 val_uar=0.6735 val_macro_f1=0.6700 lr=0.000015
+2026-05-29 00:11:12,010 | INFO | Epoch 7 | train_loss=0.3177 val_loss=1.5223 val_acc=0.6550 val_uar=0.6627 val_macro_f1=0.6592 lr=0.000015
+2026-05-29 00:12:14,550 | INFO | Epoch 8 | train_loss=0.3076 val_loss=1.4233 val_acc=0.6713 val_uar=0.6692 val_macro_f1=0.6731 lr=0.000015
+2026-05-29 00:12:16,962 | INFO | val metrics | acc=0.6667 uar=0.6735 macro_f1=0.6700
+2026-05-29 00:12:21,822 | INFO | test metrics | acc=0.6583 uar=0.6821 macro_f1=0.6610

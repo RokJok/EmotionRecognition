@@ -1,0 +1,84 @@
+experiment:
+  name: text_emotion_experiment
+  run_name: ter_t1_select_meld_bigru_mha_lr_0p001_hidden_size_128_classifier_dropout_0p25_seed_13_test_split_official
+  output_root: outputs/ter_t1_matched_multiseed
+  seed: 13
+  allow_pretrained: false
+  stage: ter_t1_matched_multiseed
+  candidate_name: ter_t1_select_meld_bigru_mha_lr_0p001_hidden_size_128_classifier_dropout_0p25
+dataset:
+  name: meld
+  display_name: MELD
+  dataset_role: matched_audio_transcript
+  loader: meld
+  root: ../MELD.Raw
+  classes:
+  - anger
+  - disgust
+  - fear
+  - joy
+  - neutral
+  - sadness
+  - surprise
+  label_mapping:
+    anger: anger
+    disgust: disgust
+    fear: fear
+    joy: joy
+    neutral: neutral
+    sadness: sadness
+    surprise: surprise
+split:
+  mode: predefined
+  split_field: split
+  train_value: train
+  val_value: dev
+  test_value: test
+  group_label: split
+  selector_label: Official split
+  selectable_groups:
+  - official
+  test_group: official
+text:
+  backend: simple
+  lowercase: true
+  max_length: 48
+  min_freq: 1
+  max_vocab_size: 30000
+  pad_token: <pad>
+  unk_token: <unk>
+model:
+  name: bigru_mha
+  embedding_dim: 300
+  hidden_size: 128
+  num_layers: 1
+  num_heads: 4
+  embedding_dropout: 0.2
+  gru_dropout: 0.0
+  attention_dropout: 0.1
+  classifier_dropout: 0.25
+  pooling: mean_max
+optimizer:
+  name: adam
+  lr: 0.001
+  weight_decay: 0.0001
+scheduler:
+  name: reduce_on_plateau
+  factor: 0.5
+  patience: 2
+  min_lr: 1.0e-06
+training:
+  epochs: 28
+  batch_size: 64
+  num_workers: 0
+  early_stopping_patience: 7
+  early_stopping_metric: uar
+  gradient_clip: 1.0
+  mixed_precision: true
+  use_weighted_sampler: false
+  class_weights: balanced
+  label_smoothing: 0.0
+  resume_from: null
+  log_interval: 10
+logging:
+  tensorboard: false

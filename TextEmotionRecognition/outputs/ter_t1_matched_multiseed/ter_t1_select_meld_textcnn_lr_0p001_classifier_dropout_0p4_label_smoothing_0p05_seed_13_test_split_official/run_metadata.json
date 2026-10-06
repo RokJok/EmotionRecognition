@@ -1,0 +1,32 @@
+{
+  "seed": 13,
+  "dataset": "meld",
+  "split": {
+    "mode": "predefined",
+    "split_field": "split",
+    "train_value": "train",
+    "val_value": "dev",
+    "test_value": "test",
+    "group_label": "split",
+    "selector_label": "Official split",
+    "selectable_groups": [
+      "official"
+    ],
+    "test_group": "official"
+  },
+  "model": {
+    "name": "textcnn",
+    "embedding_dim": 300,
+    "num_filters": 128,
+    "filter_sizes": [
+      3,
+      4,
+      5
+    ],
+    "embedding_dropout": 0.2,
+    "classifier_dropout": 0.4
+  },
+  "stage": "ter_t1_matched_multiseed",
+  "candidate_name": "ter_t1_select_meld_textcnn_lr_0p001_classifier_dropout_0p4_label_smoothing_0p05",
+  "allow_pretrained": false
+}

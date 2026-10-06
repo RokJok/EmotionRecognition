@@ -1,0 +1,17 @@
+2026-05-30 23:16:02,944 | INFO | Building MELD manifest from ../MELD.Raw
+2026-05-30 23:16:03,970 | INFO | Loaded 13708 utterances after label filtering.
+2026-05-30 23:16:10,735 | INFO | Using device: cuda
+2026-05-30 23:18:43,086 | INFO | Epoch 1 | train_loss=1.9273 val_loss=1.8379 val_acc=0.5365 val_uar=0.3693 val_macro_f1=0.3525 lr=0.000008
+2026-05-30 23:21:14,419 | INFO | Epoch 2 | train_loss=1.6953 val_loss=1.7737 val_acc=0.4995 val_uar=0.4181 val_macro_f1=0.3762 lr=0.000008
+2026-05-30 23:23:45,601 | INFO | Epoch 3 | train_loss=1.5671 val_loss=1.8106 val_acc=0.5437 val_uar=0.4244 val_macro_f1=0.3995 lr=0.000008
+2026-05-30 23:26:16,487 | INFO | Epoch 4 | train_loss=1.4192 val_loss=1.7794 val_acc=0.5708 val_uar=0.4391 val_macro_f1=0.4262 lr=0.000008
+2026-05-30 23:28:58,675 | INFO | Epoch 5 | train_loss=1.2899 val_loss=1.7117 val_acc=0.5546 val_uar=0.4526 val_macro_f1=0.4302 lr=0.000008
+2026-05-30 23:31:34,071 | INFO | Epoch 6 | train_loss=1.1540 val_loss=1.8698 val_acc=0.5672 val_uar=0.4495 val_macro_f1=0.4411 lr=0.000008
+2026-05-30 23:34:08,599 | INFO | Epoch 7 | train_loss=1.0372 val_loss=1.9609 val_acc=0.5428 val_uar=0.4313 val_macro_f1=0.4120 lr=0.000008
+2026-05-30 23:36:44,169 | INFO | Epoch 8 | train_loss=0.8950 val_loss=2.0656 val_acc=0.5735 val_uar=0.4519 val_macro_f1=0.4434 lr=0.000004
+2026-05-30 23:39:19,971 | INFO | Epoch 9 | train_loss=0.8357 val_loss=2.1352 val_acc=0.5825 val_uar=0.4588 val_macro_f1=0.4474 lr=0.000004
+2026-05-30 23:41:55,412 | INFO | Epoch 10 | train_loss=0.7754 val_loss=2.1588 val_acc=0.5591 val_uar=0.4524 val_macro_f1=0.4331 lr=0.000004
+2026-05-30 23:44:31,361 | INFO | Epoch 11 | train_loss=0.7400 val_loss=2.1756 val_acc=0.5690 val_uar=0.4417 val_macro_f1=0.4321 lr=0.000004
+2026-05-30 23:47:06,940 | INFO | Epoch 12 | train_loss=0.6856 val_loss=2.2753 val_acc=0.5699 val_uar=0.4448 val_macro_f1=0.4311 lr=0.000002
+2026-05-30 23:47:11,305 | INFO | val metrics | acc=0.5825 uar=0.4588 macro_f1=0.4474
+2026-05-30 23:47:20,431 | INFO | test metrics | acc=0.5992 uar=0.4628 macro_f1=0.4400

@@ -1,0 +1,17 @@
+2026-06-07 12:44:05,178 | INFO | Building IEMOCAP Text manifest from ../IEMOCAP_full_release
+2026-06-07 12:44:09,635 | INFO | Loaded 5531 utterances after label filtering.
+2026-06-07 12:44:09,675 | INFO | Using device: cuda
+2026-06-07 12:44:15,776 | INFO | Epoch 1 | train_loss=1.2467 val_loss=1.1263 val_acc=0.4811 val_uar=0.5312 val_macro_f1=0.4764 lr=0.001000
+2026-06-07 12:44:20,110 | INFO | Epoch 2 | train_loss=0.9761 val_loss=1.0454 val_acc=0.5560 val_uar=0.5800 val_macro_f1=0.5498 lr=0.001000
+2026-06-07 12:44:24,273 | INFO | Epoch 3 | train_loss=0.7920 val_loss=1.0470 val_acc=0.5866 val_uar=0.6019 val_macro_f1=0.5832 lr=0.001000
+2026-06-07 12:44:28,400 | INFO | Epoch 4 | train_loss=0.6298 val_loss=1.0649 val_acc=0.5890 val_uar=0.6078 val_macro_f1=0.5884 lr=0.001000
+2026-06-07 12:44:32,923 | INFO | Epoch 5 | train_loss=0.5501 val_loss=1.0333 val_acc=0.6180 val_uar=0.6250 val_macro_f1=0.6136 lr=0.001000
+2026-06-07 12:44:37,042 | INFO | Epoch 6 | train_loss=0.4825 val_loss=1.1525 val_acc=0.5995 val_uar=0.6060 val_macro_f1=0.5966 lr=0.001000
+2026-06-07 12:44:40,955 | INFO | Epoch 7 | train_loss=0.3996 val_loss=1.1946 val_acc=0.5979 val_uar=0.5932 val_macro_f1=0.5927 lr=0.001000
+2026-06-07 12:44:44,846 | INFO | Epoch 8 | train_loss=0.3459 val_loss=1.3886 val_acc=0.5770 val_uar=0.5845 val_macro_f1=0.5761 lr=0.001000
+2026-06-07 12:44:49,166 | INFO | Epoch 9 | train_loss=0.2750 val_loss=1.4357 val_acc=0.6164 val_uar=0.6148 val_macro_f1=0.6137 lr=0.000500
+2026-06-07 12:44:53,458 | INFO | Epoch 10 | train_loss=0.2293 val_loss=1.5404 val_acc=0.5915 val_uar=0.6000 val_macro_f1=0.5919 lr=0.000500
+2026-06-07 12:44:57,772 | INFO | Epoch 11 | train_loss=0.2062 val_loss=1.6938 val_acc=0.5898 val_uar=0.5924 val_macro_f1=0.5843 lr=0.000500
+2026-06-07 12:45:01,776 | INFO | Epoch 12 | train_loss=0.1687 val_loss=1.7556 val_acc=0.5923 val_uar=0.5922 val_macro_f1=0.5887 lr=0.000250
+2026-06-07 12:45:02,488 | INFO | val metrics | acc=0.6180 uar=0.6250 macro_f1=0.6136
+2026-06-07 12:45:03,083 | INFO | test metrics | acc=0.5858 uar=0.5869 macro_f1=0.5742

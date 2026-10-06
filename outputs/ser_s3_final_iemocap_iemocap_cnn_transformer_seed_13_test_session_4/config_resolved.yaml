@@ -1,0 +1,111 @@
+experiment:
+  name: ser_experiment
+  run_name: ser_s3_final_iemocap_iemocap_cnn_transformer_seed_13_test_session_4
+  output_root: outputs
+  seed: 13
+  stage: ser_s3_final
+  candidate_name: ser_s3_final_iemocap_iemocap_cnn_transformer
+dataset:
+  name: iemocap
+  display_name: IEMOCAP
+  dataset_role: matched_audio_transcript
+  loader: iemocap
+  root: data/IEMOCAP
+  include_improvised: true
+  include_scripted: true
+  classes:
+  - angry
+  - happy
+  - sad
+  - neutral
+  label_mapping:
+    ang: angry
+    hap: happy
+    exc: happy
+    sad: sad
+    neu: neutral
+split:
+  mode: group_holdout
+  group_by: session
+  group_label: session
+  selector_label: Test session
+  test_group: 4
+  selectable_groups:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  validation_strategy: nested_group
+  val_ratio: 0.1
+  stratify: true
+features:
+  type: log_mel
+  sample_rate: 16000
+  n_fft: 400
+  hop_length: 160
+  win_length: 400
+  n_mels: 64
+  f_min: 0
+  f_max: 8000
+  max_duration_seconds: 8.0
+  long_utterance_strategy: split
+  long_utterance_hop_seconds: 8.0
+  truncation: end
+  padding_value: 0.0
+  normalization: instance
+  cache_features: true
+  cache_to_disk: true
+  spec_augment:
+    enabled: true
+    time_mask_param: 20
+    freq_mask_param: 6
+    num_time_masks: 2
+    num_freq_masks: 2
+  noise_augmentation:
+    enabled: false
+    probability: 0.2
+    snr_db_range:
+    - 15
+    - 30
+model:
+  name: cnn_transformer
+  conv_channels:
+  - 32
+  - 64
+  kernel_size: 3
+  pool_kernel:
+  - 1
+  - 2
+  conv_dropout: 0.1
+  projection_dim: 128
+  num_heads: 4
+  num_layers: 3
+  ff_dim: 256
+  transformer_dropout: 0.2
+  classifier_dropout: 0.2
+optimizer:
+  name: adam
+  lr: 0.0005
+  weight_decay: 0.0001
+scheduler:
+  name: reduce_on_plateau
+  factor: 0.5
+  patience: 3
+  min_lr: 1.0e-06
+training:
+  epochs: 50
+  batch_size: 16
+  num_workers: 4
+  pin_memory: true
+  persistent_workers: true
+  early_stopping_patience: 10
+  early_stopping_metric: uar
+  gradient_clip: 1.0
+  mixed_precision: true
+  use_weighted_sampler: false
+  class_weights: balanced
+  resume_from: null
+  log_interval: 10
+logging:
+  tensorboard: false
