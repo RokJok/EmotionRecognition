@@ -211,8 +211,15 @@ def expand_long_utterance_items(items: list[dict], feature_config: dict) -> list
     hop_seconds = min(max(hop_seconds, 1e-6), max_duration_seconds)
 
     expanded_items: list[dict] = []
+    unknown_duration_count = 0
     for item in items:
         duration_seconds = float(item.get("duration", 0.0) or 0.0)
+        if duration_seconds <= 0:
+            # Unknown duration: keep the whole clip (the extractor truncates it to max_duration_seconds).
+            # Emitting segment bounds of (0, 0) here would slice the waveform down to a single sample.
+            unknown_duration_count += 1
+            expanded_items.append(dict(item))
+            continue
         segment_bounds = _segment_boundaries(duration_seconds, max_duration_seconds, hop_seconds)
         segment_count = len(segment_bounds)
 
@@ -229,6 +236,13 @@ def expand_long_utterance_items(items: list[dict], feature_config: dict) -> list
             )
             expanded_items.append(segment_item)
 
+    if unknown_duration_count:
+        warnings.warn(
+            f"{unknown_duration_count} utterances have no known duration; they were kept whole "
+            "instead of being split into segments.",
+            RuntimeWarning,
+            stacklevel=2,
+        )
     return expanded_items
 
 

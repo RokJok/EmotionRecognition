@@ -123,3 +123,41 @@ def test_build_meld_manifest_skips_undecodable_video_media(tmp_path, monkeypatch
     assert any("MELD manifest progress" in message for message in logger.messages)
     assert any("MELD media validation progress" in message for message in logger.messages)
     assert any("Finished MELD manifest" in message for message in logger.messages)
+
+
+def test_audio_duration_seconds_uses_ffmpeg_header_for_video(tmp_path, monkeypatch):
+    clip = tmp_path / "dia0_utt0.mp4"
+    clip.write_bytes(b"not really a video")
+    calls = []
+
+    def fake_probe(path, timeout_seconds=8.0):
+        calls.append(path)
+        return 5.67
+
+    monkeypatch.setattr(meld_dataset, "_probe_duration_with_ffmpeg", fake_probe)
+    cache = {}
+
+    duration, changed = meld_dataset._audio_duration_seconds(clip, cache=cache)
+    assert duration == 5.67
+    assert changed is True
+
+    # Second lookup is served from the cache without probing again.
+    duration, changed = meld_dataset._audio_duration_seconds(clip, cache=cache)
+    assert duration == 5.67
+    assert changed is False
+    assert len(calls) == 1
+
+
+def test_build_meld_manifest_records_nonzero_wav_duration(tmp_path):
+    _write_split(tmp_path, "train", "train_sent_emo.csv", tmp_path / "train" / "train_splits", "neutral", 0, 0)
+    _write_split(tmp_path, "dev", "dev_sent_emo.csv", tmp_path / "dev" / "dev_splits_complete", "joy", 0, 0)
+    _write_split(tmp_path, "test", "test_sent_emo.csv", tmp_path / "output_repeated_splits_test" / "test_splits", "sadness", 0, 0)
+    config = {
+        "root": str(tmp_path),
+        "classes": ["anger", "disgust", "fear", "joy", "neutral", "sadness", "surprise"],
+        "label_mapping": {name: name for name in ["anger", "disgust", "fear", "joy", "neutral", "sadness", "surprise"]},
+    }
+
+    manifest = build_meld_manifest(config)
+
+    assert all(abs(item["duration"] - 0.1) < 1e-6 for item in manifest)

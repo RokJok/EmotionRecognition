@@ -174,3 +174,17 @@ def test_expand_long_utterance_items_splits_without_losing_tail():
     assert expanded[2]["segment_end_seconds"] == 18.2
     assert all(item["segment_count"] == 3 for item in expanded)
     assert len({item["cache_key"] for item in expanded}) == 3
+
+
+def test_expand_long_utterance_items_keeps_unknown_duration_items_whole():
+    # Regression: duration 0 used to yield segment bounds (0, 0), slicing every clip to one sample.
+    items = [{"utterance_id": "clip", "duration": 0.0, "label_id": 0}]
+
+    expanded = expand_long_utterance_items(
+        items,
+        {"long_utterance_strategy": "split", "max_duration_seconds": 8.0, "long_utterance_hop_seconds": 8.0},
+    )
+
+    assert len(expanded) == 1
+    assert "segment_end_seconds" not in expanded[0]
+    assert "cache_key" not in expanded[0]

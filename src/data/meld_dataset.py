@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 import subprocess
 import warnings
@@ -283,7 +284,71 @@ def _column(row, name: str, default=None):
     return row[name] if name in row and not pd.isna(row[name]) else default
 
 
-def _audio_duration_seconds(audio_path: Path) -> float:
+_FFMPEG_DURATION_PATTERN = re.compile(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)")
+
+
+def _probe_duration_with_ffmpeg(path: Path, timeout_seconds: float = 8.0) -> float:
+    """Read the container duration from ffmpeg's header output without decoding the stream."""
+    try:
+        import imageio_ffmpeg
+    except Exception:
+        return 0.0
+
+    command = [imageio_ffmpeg.get_ffmpeg_exe(), "-hide_banner", "-nostdin", "-i", str(path)]
+    try:
+        completed = subprocess.run(
+            command,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=False,
+            timeout=timeout_seconds,
+        )
+    except (subprocess.TimeoutExpired, OSError):
+        return 0.0
+
+    # ffmpeg exits non-zero here because no output file is given; the header is still printed.
+    match = _FFMPEG_DURATION_PATTERN.search(completed.stderr.decode("utf-8", errors="replace"))
+    if match is None:
+        return 0.0
+    hours, minutes, seconds = match.groups()
+    return int(hours) * 3600.0 + int(minutes) * 60.0 + float(seconds)
+
+
+def _cached_media_duration(path: Path, cache: dict | None, timeout_seconds: float) -> tuple[float, bool]:
+    """Return (duration, cache_changed) for video-backed media, reusing the media validation cache."""
+    signature = _media_signature(path)
+    cache_key = str(path.resolve())
+    cached = cache.get(cache_key) if cache is not None else None
+    if (
+        isinstance(cached, dict)
+        and cached.get("size") == signature["size"]
+        and cached.get("mtime_ns") == signature["mtime_ns"]
+        and float(cached.get("duration", 0.0) or 0.0) > 0
+    ):
+        return float(cached["duration"]), False
+
+    duration = _probe_duration_with_ffmpeg(path, timeout_seconds=timeout_seconds)
+    if cache is None or duration <= 0:
+        return duration, False
+    entry = cached if isinstance(cached, dict) and cached.get("size") == signature["size"] and cached.get("mtime_ns") == signature["mtime_ns"] else dict(signature)
+    entry["duration"] = duration
+    cache[cache_key] = entry
+    return duration, True
+
+
+def _audio_duration_seconds(audio_path: Path, cache: dict | None = None, timeout_seconds: float = 8.0) -> tuple[float, bool]:
+    """Return (duration_seconds, cache_changed). Duration is 0.0 only if every backend fails."""
+    audio_path = Path(audio_path)
+    if audio_path.suffix.lower() in VIDEO_AUDIO_SUFFIXES:
+        # torchaudio/soundfile usually cannot read .mp4 containers; ask ffmpeg instead.
+        duration, changed = _cached_media_duration(audio_path, cache, timeout_seconds)
+        if duration > 0:
+            return duration, changed
+
+    return _audio_file_duration_seconds(audio_path), False
+
+
+def _audio_file_duration_seconds(audio_path: Path) -> float:
     if torchaudio is not None:
         try:
             metadata = torchaudio.info(str(audio_path))
@@ -322,7 +387,8 @@ def build_meld_manifest(dataset_config: dict, logger=None) -> list[dict]:
     validate_media = bool(dataset_config.get("validate_media", False))
     media_validation_timeout = float(dataset_config.get("media_validation_timeout_seconds", 8.0))
     media_validation_cache_path = _media_validation_cache_path(dataset_config, dataset_root)
-    media_validation_cache = _load_media_validation_cache(media_validation_cache_path) if validate_media else {}
+    # The cache also stores clip durations, so load it even when media validation is off.
+    media_validation_cache = _load_media_validation_cache(media_validation_cache_path)
     media_validation_cache_changed = False
     if validate_media:
         _log_info(
@@ -348,6 +414,7 @@ def build_meld_manifest(dataset_config: dict, logger=None) -> list[dict]:
     new_media_probes = 0
     skipped_missing_audio = 0
     skipped_invalid_audio = 0
+    unknown_duration = 0
     for split_name, frame in split_frames.items():
         csv_path = csvs[split_name]
         for row_index, row in frame.iterrows():
@@ -391,6 +458,17 @@ def build_meld_manifest(dataset_config: dict, logger=None) -> list[dict]:
                         if require_audio:
                             continue
 
+                duration = 0.0
+                if audio_path is not None:
+                    duration, changed = _audio_duration_seconds(
+                        audio_path,
+                        cache=media_validation_cache,
+                        timeout_seconds=media_validation_timeout,
+                    )
+                    media_validation_cache_changed = media_validation_cache_changed or changed
+                    if duration <= 0:
+                        unknown_duration += 1
+
                 manifest.append(
                     {
                         "audio_path": None if audio_path is None else str(audio_path),
@@ -409,7 +487,7 @@ def build_meld_manifest(dataset_config: dict, logger=None) -> list[dict]:
                         "episode": _column(row, "Episode"),
                         "start_time": _column(row, "StartTime"),
                         "end_time": _column(row, "EndTime"),
-                        "duration": 0.0 if audio_path is None else _audio_duration_seconds(audio_path),
+                        "duration": duration,
                         "source_csv": str(csv_path),
                     }
                 )
@@ -436,6 +514,12 @@ def build_meld_manifest(dataset_config: dict, logger=None) -> list[dict]:
     if media_validation_cache_changed:
         _save_media_validation_cache(media_validation_cache, media_validation_cache_path)
         _log_info(logger, "Saved MELD media validation cache to %s", media_validation_cache_path)
+    if unknown_duration:
+        warnings.warn(
+            f"Could not determine the duration of {unknown_duration} MELD clips; "
+            "they will be used whole (truncated to max_duration_seconds) instead of being split.",
+            stacklevel=2,
+        )
     if skipped_invalid_audio:
         warnings.warn(
             f"Skipped {skipped_invalid_audio} MELD rows with undecodable audio/video media.",
@@ -443,11 +527,12 @@ def build_meld_manifest(dataset_config: dict, logger=None) -> list[dict]:
         )
     _log_info(
         logger,
-        "Finished MELD manifest: usable=%d/%d rows, missing_audio=%d, invalid_media=%d, new_media_probes=%d.",
+        "Finished MELD manifest: usable=%d/%d rows, missing_audio=%d, invalid_media=%d, new_media_probes=%d, unknown_duration=%d.",
         len(manifest),
         total_rows,
         skipped_missing_audio,
         skipped_invalid_audio,
         new_media_probes,
+        unknown_duration,
     )
     return manifest
