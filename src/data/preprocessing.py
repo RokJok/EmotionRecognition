@@ -20,6 +20,7 @@ FEATURE_CACHE_EXCLUDED_CONFIG_KEYS = {
     "feature_cache_dir",
     "spec_augment",
     "noise_augmentation",
+    "preload_in_memory",
 }
 
 

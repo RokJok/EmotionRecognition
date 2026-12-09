@@ -67,7 +67,7 @@ def dataloader_runtime_options(training_config: dict) -> dict:
     return options
 
 
-def build_dataloaders(config: dict, manifest: list[dict], output_dir: Path):
+def build_dataloaders(config: dict, manifest: list[dict], output_dir: Path, logger=None):
     split_info = build_splits(manifest, config["split"], seed=config["experiment"]["seed"])
 
     feature_extractor = FeatureExtractor(config["features"])
@@ -104,11 +104,13 @@ def build_dataloaders(config: dict, manifest: list[dict], output_dir: Path):
     }
     save_json(split_payload, output_dir / "split_info.json")
 
+    preload_in_memory = bool(config["features"].get("preload_in_memory", False))
     train_dataset = AudioEmotionDataset(
         items=train_items,
         feature_extractor=feature_extractor,
         cache_dir=cache_dir,
         training=True,
+        preload_in_memory=preload_in_memory,
     )
     eval_extractor = FeatureExtractor(config["features"])
     val_dataset = AudioEmotionDataset(
@@ -116,16 +118,32 @@ def build_dataloaders(config: dict, manifest: list[dict], output_dir: Path):
         feature_extractor=eval_extractor,
         cache_dir=cache_dir,
         training=False,
+        preload_in_memory=preload_in_memory,
     )
     test_dataset = AudioEmotionDataset(
         items=test_items,
         feature_extractor=eval_extractor,
         cache_dir=cache_dir,
         training=False,
+        preload_in_memory=preload_in_memory,
     )
+    for name, dataset in (("train", train_dataset), ("val", val_dataset), ("test", test_dataset)):
+        if dataset.preload_in_memory:
+            if logger is not None:
+                logger.info("Preloading %s features into memory (%d samples)...", name, len(dataset))
+            dataset.preload(logger=logger)
 
     batch_size = config["training"]["batch_size"]
-    loader_runtime = dataloader_runtime_options(config["training"])
+    training_config = dict(config["training"])
+    if preload_in_memory and int(training_config.get("num_workers", 4)) > 0:
+        # Worker processes would each hold a copy of the in-memory features; read them in-process instead.
+        if logger is not None:
+            logger.info(
+                "features.preload_in_memory is on: using num_workers=0 instead of %s.",
+                training_config.get("num_workers"),
+            )
+        training_config["num_workers"] = 0
+    loader_runtime = dataloader_runtime_options(training_config)
 
     train_labels = [item["label_id"] for item in train_items]
     sampler = None
@@ -190,7 +208,7 @@ def main() -> None:
     manifest = build_dataset_manifest(config["dataset"], logger=logger)
     logger.info("Loaded %d utterances after label filtering.", len(manifest))
 
-    train_loader, val_loader, test_loader, input_features, split_info = build_dataloaders(config, manifest, output_dir)
+    train_loader, val_loader, test_loader, input_features, split_info = build_dataloaders(config, manifest, output_dir, logger=logger)
 
     num_classes = len(config["dataset"]["classes"])
     model_config = copy.deepcopy(config["model"])

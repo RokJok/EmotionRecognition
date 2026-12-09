@@ -255,11 +255,16 @@ class IEMOCAPDataset(Dataset):
         feature_extractor,
         cache_dir: Path | None = None,
         training: bool = False,
+        preload_in_memory: bool = False,
     ):
         self.items = items
         self.feature_extractor = feature_extractor
         self.cache_dir = cache_dir
         self.training = training
+        # Keeps un-augmented features in RAM so each epoch skips per-sample disk loads.
+        # Only meaningful when features are deterministic (the same condition as disk caching).
+        self.preload_in_memory = bool(preload_in_memory) and self._should_use_cache()
+        self._memory_features: dict[int, torch.Tensor] = {}
         self._cache_write_failed = False
         self._cache_warning_emitted = False
         if self.cache_dir is not None:
@@ -332,7 +337,25 @@ class IEMOCAPDataset(Dataset):
             end_index = min(total_samples, start_index + 1)
         return waveform[..., start_index:end_index]
 
-    def __getitem__(self, index: int) -> dict:
+    def preload(self, logger=None, log_interval: int = 2000) -> None:
+        """Load (or compute and cache) every sample's base features into RAM."""
+        if not self.preload_in_memory:
+            return
+        total = len(self.items)
+        for index in range(total):
+            if index not in self._memory_features:
+                self._memory_features[index] = self._base_features(index)[0]
+            if logger is not None and log_interval > 0 and (index + 1) % log_interval == 0:
+                logger.info("Preloaded features into memory: %d/%d", index + 1, total)
+        if logger is not None:
+            megabytes = sum(t.numel() * t.element_size() for t in self._memory_features.values()) / 2**20
+            logger.info("Preloaded %d feature tensors into memory (%.0f MiB).", total, megabytes)
+
+    def _base_features(self, index: int) -> tuple[torch.Tensor, bool]:
+        """Return (features, augmentation_already_applied) for one sample."""
+        if self.preload_in_memory and index in self._memory_features:
+            return self._memory_features[index], False
+
         item = self.items[index]
         features = None
         cache_path = None
@@ -360,6 +383,13 @@ class IEMOCAPDataset(Dataset):
                 feature_augmentation_applied = self.training
             if cache_path is not None:
                 self._save_cached_features(cache_path, features)
+        if self.preload_in_memory and not feature_augmentation_applied:
+            self._memory_features[index] = features
+        return features, feature_augmentation_applied
+
+    def __getitem__(self, index: int) -> dict:
+        item = self.items[index]
+        features, feature_augmentation_applied = self._base_features(index)
         if self.training and not feature_augmentation_applied:
             features = self.feature_extractor._apply_spec_augment(features.clone())
 

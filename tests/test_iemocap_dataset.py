@@ -188,3 +188,47 @@ def test_expand_long_utterance_items_keeps_unknown_duration_items_whole():
     assert len(expanded) == 1
     assert "segment_end_seconds" not in expanded[0]
     assert "cache_key" not in expanded[0]
+
+
+def test_preload_in_memory_serves_clean_features_without_disk_reads(tmp_path, monkeypatch):
+    cache_dir = tmp_path / "feature_cache"
+    cache_dir.mkdir()
+    clean_features = torch.arange(6, dtype=torch.float32).reshape(3, 2)
+    extractor = DummyFeatureExtractor(cache_dir=cache_dir, features=clean_features)
+    dataset = IEMOCAPDataset(
+        items=[{"audio_path": "dummy.wav", "utterance_id": "utt_mem", "label_id": 1}],
+        feature_extractor=extractor,
+        cache_dir=cache_dir,
+        training=True,
+        preload_in_memory=True,
+    )
+
+    dataset.preload()
+    assert extractor.extract_calls == 1
+    assert (cache_dir / "utt_mem.pt").exists()
+
+    def no_disk(*args, **kwargs):
+        raise AssertionError("preloaded dataset should not read from disk")
+
+    monkeypatch.setattr(torch, "load", no_disk)
+    first = dataset[0]
+    second = dataset[0]
+
+    # SpecAugment is applied per access to a copy; the stored features stay clean.
+    assert torch.equal(first["inputs"], clean_features + 1)
+    assert torch.equal(second["inputs"], clean_features + 1)
+    assert torch.equal(dataset._memory_features[0], clean_features)
+    assert extractor.extract_calls == 1
+
+
+def test_preload_in_memory_is_disabled_without_feature_cache(tmp_path):
+    extractor = DummyFeatureExtractor(cache_dir=None, features=torch.ones(2, 2))
+    dataset = IEMOCAPDataset(
+        items=[{"audio_path": "dummy.wav", "utterance_id": "utt_nc", "label_id": 0}],
+        feature_extractor=extractor,
+        cache_dir=None,
+        training=True,
+        preload_in_memory=True,
+    )
+
+    assert dataset.preload_in_memory is False
