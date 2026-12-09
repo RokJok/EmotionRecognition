@@ -1,0 +1,50 @@
+2026-06-04 16:31:53,329 | INFO | Building MELD manifest from MELD.Raw
+2026-06-04 16:31:53,336 | INFO | Resolved MELD root to C:\Users\RokJok\Desktop\MyStuff\Magic\EmotionRecognition\MELD.Raw
+2026-06-04 16:31:53,336 | INFO | Indexing MELD media files under: C:\Users\RokJok\Desktop\MyStuff\Magic\EmotionRecognition\MELD.Raw
+2026-06-04 16:31:53,898 | INFO | Indexed 1000 MELD media files so far...
+2026-06-04 16:31:54,465 | INFO | Indexed 2000 MELD media files so far...
+2026-06-04 16:31:55,039 | INFO | Indexed 3000 MELD media files so far...
+2026-06-04 16:31:55,593 | INFO | Indexed 4000 MELD media files so far...
+2026-06-04 16:31:56,162 | INFO | Indexed 5000 MELD media files so far...
+2026-06-04 16:31:56,746 | INFO | Indexed 6000 MELD media files so far...
+2026-06-04 16:31:57,296 | INFO | Indexed 7000 MELD media files so far...
+2026-06-04 16:31:57,864 | INFO | Indexed 8000 MELD media files so far...
+2026-06-04 16:31:58,413 | INFO | Indexed 9000 MELD media files so far...
+2026-06-04 16:31:58,963 | INFO | Indexed 10000 MELD media files so far...
+2026-06-04 16:31:59,512 | INFO | Indexed 11000 MELD media files so far...
+2026-06-04 16:32:00,116 | INFO | Indexed 12000 MELD media files so far...
+2026-06-04 16:32:00,646 | INFO | Indexed 13000 MELD media files so far...
+2026-06-04 16:32:01,175 | INFO | Indexed 14000 MELD media files so far...
+2026-06-04 16:32:01,706 | INFO | Indexed 15000 MELD media files so far...
+2026-06-04 16:32:02,217 | INFO | Indexed 15908 MELD media files from C:\Users\RokJok\Desktop\MyStuff\Magic\EmotionRecognition\MELD.Raw
+2026-06-04 16:32:02,217 | INFO | Finished MELD media index: 15908 files, 15908 split-aware entries, 13324 stem entries.
+2026-06-04 16:32:02,240 | INFO | MELD media validation enabled: cache=C:\Users\RokJok\Desktop\MyStuff\Magic\EmotionRecognition\MELD.Raw\.ser_media_validation_cache.json entries=13707 timeout=8.0s
+2026-06-04 16:32:02,282 | INFO | Reading MELD split CSVs: train=9989, dev=1109, test=2610 (13708 rows total).
+2026-06-04 16:32:03,373 | INFO | MELD manifest progress: rows 1000/13708, usable=1000, missing_audio=0, invalid_media=0, new_probes=0.
+2026-06-04 16:32:04,512 | INFO | MELD manifest progress: rows 2000/13708, usable=1999, missing_audio=0, invalid_media=1, new_probes=0.
+2026-06-04 16:32:05,588 | INFO | MELD manifest progress: rows 3000/13708, usable=2999, missing_audio=0, invalid_media=1, new_probes=0.
+2026-06-04 16:32:06,671 | INFO | MELD manifest progress: rows 4000/13708, usable=3999, missing_audio=0, invalid_media=1, new_probes=0.
+2026-06-04 16:32:07,759 | INFO | MELD manifest progress: rows 5000/13708, usable=4999, missing_audio=0, invalid_media=1, new_probes=0.
+2026-06-04 16:32:08,856 | INFO | MELD manifest progress: rows 6000/13708, usable=5999, missing_audio=0, invalid_media=1, new_probes=0.
+2026-06-04 16:32:09,956 | INFO | MELD manifest progress: rows 7000/13708, usable=6999, missing_audio=0, invalid_media=1, new_probes=0.
+2026-06-04 16:32:11,082 | INFO | MELD manifest progress: rows 8000/13708, usable=7999, missing_audio=0, invalid_media=1, new_probes=0.
+2026-06-04 16:32:12,231 | INFO | MELD manifest progress: rows 9000/13708, usable=8999, missing_audio=0, invalid_media=1, new_probes=0.
+2026-06-04 16:32:13,327 | INFO | MELD manifest progress: rows 10000/13708, usable=9999, missing_audio=0, invalid_media=1, new_probes=0.
+2026-06-04 16:32:14,346 | INFO | MELD manifest progress: rows 11000/13708, usable=10999, missing_audio=0, invalid_media=1, new_probes=0.
+2026-06-04 16:32:15,409 | INFO | MELD manifest progress: rows 12000/13708, usable=11999, missing_audio=0, invalid_media=1, new_probes=0.
+2026-06-04 16:32:16,447 | INFO | MELD manifest progress: rows 13000/13708, usable=12999, missing_audio=0, invalid_media=1, new_probes=0.
+2026-06-04 16:32:17,179 | INFO | Finished MELD manifest: usable=13707/13708 rows, missing_audio=0, invalid_media=1, new_media_probes=0.
+2026-06-04 16:32:17,187 | INFO | Loaded 13707 utterances after label filtering.
+2026-06-04 16:32:17,256 | INFO | Using device: cuda
+2026-06-04 16:40:38,896 | INFO | Epoch 1 | train_loss=1.9409 val_loss=2.1267 val_acc=0.0361 val_uar=0.1429 val_macro_f1=0.0099 lr=0.001000
+2026-06-04 16:48:46,089 | INFO | Epoch 2 | train_loss=1.9420 val_loss=2.1396 val_acc=0.1344 val_uar=0.1419 val_macro_f1=0.0338 lr=0.001000
+2026-06-04 16:56:53,838 | INFO | Epoch 3 | train_loss=1.9405 val_loss=2.1665 val_acc=0.4238 val_uar=0.1429 val_macro_f1=0.0850 lr=0.001000
+2026-06-04 17:05:02,005 | INFO | Epoch 4 | train_loss=1.9403 val_loss=2.1338 val_acc=0.4238 val_uar=0.1429 val_macro_f1=0.0850 lr=0.001000
+2026-06-04 17:13:10,026 | INFO | Epoch 5 | train_loss=1.9416 val_loss=2.1312 val_acc=0.1380 val_uar=0.1429 val_macro_f1=0.0346 lr=0.001000
+2026-06-04 17:21:20,427 | INFO | Epoch 6 | train_loss=1.9409 val_loss=2.1315 val_acc=0.4238 val_uar=0.1429 val_macro_f1=0.0850 lr=0.000500
+2026-06-04 17:29:31,533 | INFO | Epoch 7 | train_loss=1.9399 val_loss=2.1344 val_acc=0.4238 val_uar=0.1429 val_macro_f1=0.0850 lr=0.000500
+2026-06-04 17:37:42,281 | INFO | Epoch 8 | train_loss=1.9411 val_loss=2.1312 val_acc=0.4238 val_uar=0.1429 val_macro_f1=0.0850 lr=0.000500
+2026-06-04 17:37:42,284 | INFO | Early stopping triggered after 7 epochs without improvement.
+2026-06-04 17:37:42,287 | INFO | Evaluating best checkpoint: outputs\ser_s1_matched_multiseed_meld_cnn_lstm_seed_42_test_split_official\best.pt
+2026-06-04 17:38:29,687 | INFO | val metrics | acc=0.0361 uar=0.1429 macro_f1=0.0099
+2026-06-04 17:40:25,596 | INFO | test metrics | acc=0.0192 uar=0.1429 macro_f1=0.0054

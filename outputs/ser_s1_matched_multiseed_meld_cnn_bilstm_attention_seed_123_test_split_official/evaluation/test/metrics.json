@@ -1,24 +1,24 @@
 {
   "split": "test",
   "model_name": "cnn_bilstm_attention",
-  "loss": 1.8971031573997146,
+  "loss": 1.8404960871199538,
   "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\configs\\_generated\\ser_s1_matched_multiseed_meld_cnn_bilstm_attention_seed_123_test_split_official.yaml",
   "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\ser_s1_matched_multiseed_meld_cnn_bilstm_attention_seed_123_test_split_official\\best.pt",
   "metrics": {
-    "accuracy": 0.10766283524904215,
-    "uar": 0.14285714285714285,
-    "macro_f1": 0.02777091466126402,
+    "accuracy": 0.2532567049808429,
+    "uar": 0.21456301437228653,
+    "macro_f1": 0.1491129864182214,
     "per_class": {
       "anger": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
+        "precision": 0.23299748110831234,
+        "recall": 0.5362318840579711,
+        "f1": 0.32484635645302895,
         "support": 345
       },
       "disgust": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
+        "precision": 0.03206997084548105,
+        "recall": 0.16176470588235295,
+        "f1": 0.0535279805352798,
         "support": 68
       },
       "fear": {
@@ -28,93 +28,93 @@
         "support": 50
       },
       "joy": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
+        "precision": 0.2033898305084746,
+        "recall": 0.05970149253731343,
+        "f1": 0.09230769230769231,
         "support": 402
       },
       "neutral": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
+        "precision": 0.6070796460176991,
+        "recall": 0.2730891719745223,
+        "f1": 0.37671609006040635,
         "support": 1256
       },
       "sadness": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
+        "precision": 0.1240506329113924,
+        "recall": 0.47115384615384615,
+        "f1": 0.1963927855711423,
         "support": 208
       },
       "surprise": {
-        "precision": 0.10766283524904215,
-        "recall": 1.0,
-        "f1": 0.19439640262884814,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
         "support": 281
       }
     },
     "confusion_matrix": [
       [
+        185,
+        43,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        345
+        21,
+        36,
+        60,
+        0
       ],
       [
+        34,
+        11,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        68
+        1,
+        10,
+        12,
+        0
       ],
       [
+        19,
+        9,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        50
+        5,
+        17,
+        0
       ],
       [
+        142,
+        49,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        402
+        24,
+        74,
+        113,
+        0
       ],
       [
+        258,
+        191,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1256
+        51,
+        343,
+        413,
+        0
       ],
       [
+        54,
+        16,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        208
+        3,
+        37,
+        98,
+        0
       ],
       [
+        102,
+        24,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        281
+        18,
+        60,
+        77,
+        0
       ]
     ]
   }

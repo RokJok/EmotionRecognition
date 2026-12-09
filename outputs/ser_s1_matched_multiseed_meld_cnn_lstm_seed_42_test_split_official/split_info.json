@@ -13722,9 +13722,9 @@
     "validation_strategy": "official_predefined"
   },
   "expanded_counts": {
-    "train": 9988,
-    "val": 1109,
-    "test": 2610
+    "train": 10499,
+    "val": 1162,
+    "test": 2796
   },
   "utterance_counts": {
     "train": 9988,
@@ -13750,5 +13750,10 @@
     "num_layers": 2,
     "lstm_dropout": 0.2,
     "classifier_dropout": 0.3
+  },
+  "feature_cache": {
+    "enabled": true,
+    "cache_dir": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\_feature_cache",
+    "config_hash": "23d416f45f81a74e2aef5ebf9b0837f3"
   }
 }

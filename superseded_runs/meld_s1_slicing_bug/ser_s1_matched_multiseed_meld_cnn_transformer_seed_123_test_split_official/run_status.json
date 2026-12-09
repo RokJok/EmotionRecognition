@@ -1,0 +1,19 @@
+{
+  "state": "stopped_early",
+  "current_epoch": 8,
+  "target_epochs": 35,
+  "best_metric_name": "uar",
+  "best_metric_value": 0.14285714285714285,
+  "output_dir": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\ser_s1_matched_multiseed_meld_cnn_transformer_seed_123_test_split_official",
+  "device": "cuda",
+  "pid": 10860,
+  "last_metrics": {
+    "train_loss": 1.9445715602226241,
+    "val_loss": 2.1611255865251837,
+    "val_accuracy": 0.13796212804328223,
+    "val_uar": 0.14285714285714285,
+    "val_macro_f1": 0.03463889517772244,
+    "learning_rate": 0.0004,
+    "epoch_seconds": 11.71816960000433
+  }
+}

@@ -1,24 +1,24 @@
 {
   "split": "val",
   "model_name": "cnn_lstm",
-  "loss": 2.1384416660604657,
+  "loss": 2.087037171486587,
   "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\configs\\_generated\\ser_s1_matched_multiseed_meld_cnn_lstm_seed_123_test_split_official.yaml",
   "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\ser_s1_matched_multiseed_meld_cnn_lstm_seed_123_test_split_official\\best.pt",
   "metrics": {
-    "accuracy": 0.4238052299368801,
-    "uar": 0.14285714285714285,
-    "macro_f1": 0.08504478422147833,
+    "accuracy": 0.21280432822362488,
+    "uar": 0.219175216465541,
+    "macro_f1": 0.13567990247943476,
     "per_class": {
       "anger": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
+        "precision": 0.23880597014925373,
+        "recall": 0.41830065359477125,
+        "f1": 0.30403800475059384,
         "support": 153
       },
       "disgust": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
+        "precision": 0.03910614525139665,
+        "recall": 0.3181818181818182,
+        "f1": 0.06965174129353234,
         "support": 22
       },
       "fear": {
@@ -28,21 +28,21 @@
         "support": 40
       },
       "joy": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
+        "precision": 0.12195121951219512,
+        "recall": 0.03067484662576687,
+        "f1": 0.049019607843137254,
         "support": 163
       },
       "neutral": {
-        "precision": 0.4238052299368801,
-        "recall": 1.0,
-        "f1": 0.5953134895503484,
+        "precision": 0.5185185185185185,
+        "recall": 0.20851063829787234,
+        "f1": 0.29742033383915023,
         "support": 470
       },
       "sadness": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
+        "precision": 0.1445221445221445,
+        "recall": 0.5585585585585585,
+        "f1": 0.22962962962962963,
         "support": 111
       },
       "surprise": {
@@ -54,66 +54,66 @@
     },
     "confusion_matrix": [
       [
+        64,
+        20,
         0,
-        0,
-        0,
-        0,
-        153,
-        0,
+        7,
+        23,
+        39,
         0
       ],
       [
+        6,
+        7,
         0,
-        0,
-        0,
-        0,
-        22,
-        0,
+        1,
+        3,
+        5,
         0
       ],
       [
+        15,
+        6,
         0,
+        2,
+        9,
+        7,
+        1
+      ],
+      [
+        36,
+        29,
         0,
+        5,
+        25,
+        67,
+        1
+      ],
+      [
+        76,
+        82,
         0,
+        17,
+        98,
+        196,
+        1
+      ],
+      [
+        21,
+        17,
         0,
-        40,
-        0,
+        1,
+        10,
+        62,
         0
       ],
       [
+        50,
+        18,
         0,
-        0,
-        0,
-        0,
-        163,
-        0,
-        0
-      ],
-      [
-        0,
-        0,
-        0,
-        0,
-        470,
-        0,
-        0
-      ],
-      [
-        0,
-        0,
-        0,
-        0,
-        111,
-        0,
-        0
-      ],
-      [
-        0,
-        0,
-        0,
-        0,
-        150,
-        0,
+        8,
+        21,
+        53,
         0
       ]
     ]

@@ -73,6 +73,7 @@ features:
     snr_db_range:
     - 15
     - 30
+  preload_in_memory: true
 model:
   name: cnn_bilstm_attention
   conv_channels:
@@ -100,7 +101,7 @@ scheduler:
 training:
   epochs: 35
   batch_size: 16
-  num_workers: 4
+  num_workers: 0
   pin_memory: true
   persistent_workers: true
   early_stopping_patience: 7

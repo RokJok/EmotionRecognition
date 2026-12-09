@@ -59,7 +59,8 @@ features:
   truncation: end
   padding_value: 0.0
   normalization: instance
-  cache_to_disk: false
+  cache_features: true
+  cache_to_disk: true
   spec_augment:
     enabled: true
     time_mask_param: 20
@@ -72,6 +73,7 @@ features:
     snr_db_range:
     - 15
     - 30
+  preload_in_memory: true
 model:
   name: cnn_lstm
   conv_channels:
@@ -99,6 +101,8 @@ training:
   epochs: 35
   batch_size: 16
   num_workers: 0
+  pin_memory: true
+  persistent_workers: true
   early_stopping_patience: 7
   early_stopping_metric: uar
   gradient_clip: 1.0

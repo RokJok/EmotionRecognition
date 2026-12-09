@@ -1,0 +1,26 @@
+# MELD-only rerun of S1 (batch_ser_s1_matched_multiseed.yaml) after the MELD duration/slicing fix.
+# Same models, seeds and settings; features are preloaded into RAM to avoid the DataLoader bottleneck.
+matrix:
+  name_prefix: ser_s1_matched_multiseed
+  datasets: [meld]
+  seeds: [13, 42, 123]
+  test_groups: all
+  candidate_include_seed: false
+  overrides:
+    experiment.stage: ser_s1_matched_multiseed
+    logging.tensorboard: false
+    features.cache_features: true
+    features.cache_to_disk: true
+    features.preload_in_memory: true
+    training.epochs: 35
+    training.early_stopping_patience: 7
+    training.num_workers: 0  # preload_in_memory reads features in-process
+    training.pin_memory: true
+    training.persistent_workers: true
+  models:
+    cnn_lstm:
+      base_config: iemocap/cnn_lstm.yaml
+    cnn_bilstm_attention:
+      base_config: iemocap/cnn_bilstm_attention.yaml
+    cnn_transformer:
+      base_config: iemocap/cnn_transformer.yaml
