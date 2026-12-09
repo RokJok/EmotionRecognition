@@ -1,0 +1,45 @@
+# MELD-only S2 rerun after the MELD duration/slicing fix (the earlier MELD S2/S3 runs, which used
+# CNN-BiLSTM-Attention on broken audio, are in superseded_runs/meld_s2_s3_slicing_bug/).
+# S1 rerun winner by mean val UAR: cnn_transformer 0.244 vs cnn_bilstm_attention 0.242 vs cnn_lstm 0.225.
+# Trials and settings match the IEMOCAP cnn_transformer block in batch_ser_s2_selected_corrected.yaml;
+# only preload_in_memory / num_workers differ, which change speed and memory use, not results.
+top_model_sweeps:
+- enabled: true
+  name_prefix: ser_s2_moderate_corrected
+  dataset: meld
+  base_config: iemocap/cnn_transformer.yaml
+  test_groups: all
+  seeds:
+  - 13
+  - 42
+  - 123
+  candidate_include_seed: false
+  overrides:
+    experiment.stage: ser_s2_moderate
+    logging.tensorboard: false
+    features.cache_features: true
+    features.cache_to_disk: true
+    features.preload_in_memory: true
+    training.num_workers: 0  # preload_in_memory reads features in-process
+    training.pin_memory: true
+    training.persistent_workers: true
+    training.epochs: 50
+    training.early_stopping_patience: 10
+  trials:
+  - name: baseline_recipe
+    overrides: {}
+  - name: lr_dropout_variant
+    overrides:
+      optimizer.lr: 0.0005
+      model.classifier_dropout: 0.2
+  - name: capacity_variant
+    overrides:
+      model.projection_dim: 192
+      model.ff_dim: 384
+  - name: specaug_strength_variant
+    overrides:
+      features.spec_augment.enabled: true
+      features.spec_augment.time_mask_param: 32
+      features.spec_augment.freq_mask_param: 10
+      features.spec_augment.num_time_masks: 3
+      features.spec_augment.num_freq_masks: 3
