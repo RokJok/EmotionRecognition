@@ -56,3 +56,5 @@ pip-wheel-metadata/
 # OS cruft
 Thumbs.db
 .DS_Store
+# Pooled embeddings for fusion: regenerable from best.pt (scripts/reevaluate_run.py)
+**/embeddings.npz

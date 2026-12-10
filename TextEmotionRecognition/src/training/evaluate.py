@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import torch
 import torch.nn.functional as F
@@ -35,10 +36,21 @@ def evaluate_split(model, dataloader, device: torch.device, criterion, class_nam
         padding_mask = batch["padding_mask"].to(device)
         with torch.autocast(device_type=device.type, enabled=amp_enabled):
             outputs = model(inputs=inputs, lengths=lengths, attention_mask=attention_mask, padding_mask=padding_mask)
-            probabilities = torch.softmax(outputs["logits"], dim=-1).cpu()
-        for meta, label, probs in zip(batch["metadata"], labels.cpu().tolist(), probabilities):
-            entry = utterance_probabilities.setdefault(str(meta["utterance_id"]), {"label": label, "metadata": meta, "probabilities": []})
+            probabilities = torch.softmax(outputs["logits"].float(), dim=-1).cpu()
+        logits_cpu = outputs["logits"].float().cpu()
+        embeddings = outputs.get("embedding")
+        embeddings_cpu = embeddings.float().cpu() if embeddings is not None else [None] * len(logits_cpu)
+        for meta, label, probs, item_logits, item_embedding in zip(
+            batch["metadata"], labels.cpu().tolist(), probabilities, logits_cpu, embeddings_cpu
+        ):
+            entry = utterance_probabilities.setdefault(
+                str(meta["utterance_id"]),
+                {"label": label, "metadata": meta, "probabilities": [], "logits": [], "embeddings": []},
+            )
             entry["probabilities"].append(probs)
+            entry["logits"].append(item_logits)
+            if item_embedding is not None:
+                entry["embeddings"].append(item_embedding)
 
     total_loss = 0.0
     all_labels: list[int] = []
@@ -47,8 +59,14 @@ def evaluate_split(model, dataloader, device: torch.device, criterion, class_nam
     class_weights = getattr(criterion, "weight", None)
     if class_weights is not None:
         class_weights = class_weights.detach().cpu()
+    embedding_ids: list[str] = []
+    embedding_rows: list[np.ndarray] = []
     for utterance_id, entry in utterance_probabilities.items():
         probs = torch.stack(entry["probabilities"], dim=0).mean(dim=0).clamp_min(1e-8)
+        averaged_logits = torch.stack(entry["logits"], dim=0).mean(dim=0)
+        if entry["embeddings"]:
+            embedding_ids.append(str(utterance_id))
+            embedding_rows.append(torch.stack(entry["embeddings"], dim=0).mean(dim=0).numpy())
         prediction = int(torch.argmax(probs).item())
         label = int(entry["label"])
         total_loss += float(F.nll_loss(probs.log().unsqueeze(0), torch.tensor([label]), weight=class_weights, reduction="sum").item())
@@ -71,6 +89,7 @@ def evaluate_split(model, dataloader, device: torch.device, criterion, class_nam
                 "pred_label_name": class_names[prediction],
                 "confidence": float(probs[prediction].item()),
                 "text": meta.get("text"),
+                **_score_columns(class_names, probs, averaged_logits),
             }
         )
     return {
@@ -79,7 +98,26 @@ def evaluate_split(model, dataloader, device: torch.device, criterion, class_nam
         "predictions": prediction_rows,
         "y_true": all_labels,
         "y_pred": all_predictions,
+        "embedding_ids": embedding_ids,
+        "embeddings": np.stack(embedding_rows, axis=0) if embedding_rows else None,
     }
+
+
+def _score_columns(class_names: list[str], probabilities: torch.Tensor, logits: torch.Tensor) -> dict:
+    """Full per-class scores for late fusion."""
+    columns = {f"prob_{name}": float(probabilities[index].item()) for index, name in enumerate(class_names)}
+    columns.update({f"logit_{name}": float(logits[index].item()) for index, name in enumerate(class_names)})
+    return columns
+
+
+def save_embeddings(output_dir: Path, results: dict) -> None:
+    if results.get("embeddings") is None:
+        return
+    np.savez_compressed(
+        output_dir / "embeddings.npz",
+        utterance_ids=np.asarray(results["embedding_ids"], dtype=str),
+        embeddings=results["embeddings"].astype(np.float32),
+    )
 
 
 def save_evaluation_artifacts(output_dir: Path, split_name: str, results: dict, config_path: Path, checkpoint_path: Path, model_name: str) -> None:
@@ -111,6 +149,7 @@ def save_evaluation_artifacts(output_dir: Path, split_name: str, results: dict, 
         index=False,
     )
     pd.DataFrame(results["predictions"]).to_csv(output_dir / "predictions.csv", index=False)
+    save_embeddings(output_dir, results)
     plot_confusion_matrix(
         confusion_matrix=results["metrics"]["confusion_matrix"],
         class_names=list(results["metrics"]["per_class"].keys()),

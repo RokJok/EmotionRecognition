@@ -32,7 +32,13 @@ class CNNTransformer(nn.Module):
             nn.Linear(projection_dim, num_classes),
         )
 
-    def forward(self, inputs: torch.Tensor, lengths: torch.Tensor, padding_mask: torch.Tensor | None = None) -> dict:
+    def forward(
+        self,
+        inputs: torch.Tensor,
+        lengths: torch.Tensor,
+        padding_mask: torch.Tensor | None = None,
+        return_sequence: bool = False,
+    ) -> dict:
         features = self.frontend(inputs)
         if padding_mask is None or padding_mask.shape[1] != features.shape[1]:
             padding_mask = torch.arange(features.shape[1], device=lengths.device).unsqueeze(0) >= lengths.unsqueeze(1)
@@ -43,4 +49,8 @@ class CNNTransformer(nn.Module):
         valid_mask = (~padding_mask).unsqueeze(-1)
         pooled = (encoded * valid_mask).sum(dim=1) / valid_mask.sum(dim=1).clamp_min(1)
         logits = self.classifier(pooled)
-        return {"logits": logits}
+        outputs = {"logits": logits, "embedding": pooled}
+        if return_sequence:
+            outputs["sequence"] = encoded
+            outputs["padding_mask"] = padding_mask
+        return outputs

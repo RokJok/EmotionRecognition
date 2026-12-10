@@ -1,0 +1,18 @@
+{
+  "state": "stopped_early",
+  "current_epoch": 22,
+  "target_epochs": 32,
+  "best_metric_name": "uar",
+  "best_metric_value": 0.6320445308714948,
+  "output_dir": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\TextEmotionRecognition\\outputs\\fus_f0\\fus_f0_iemocap_text_iemocap_text_bigru_mha_seed_123_test_session_3",
+  "device": "cuda",
+  "pid": 1660,
+  "last_metrics": {
+    "train_loss": 0.20023957445269808,
+    "val_loss": 1.8090938853779965,
+    "val_accuracy": 0.6081474296799224,
+    "val_uar": 0.6111569761791462,
+    "val_macro_f1": 0.6018230045721236,
+    "learning_rate": 6.25e-05
+  }
+}

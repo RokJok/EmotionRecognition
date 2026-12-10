@@ -1,0 +1,64 @@
+{
+  "split": "test",
+  "model_name": "cnn_transformer",
+  "loss": 1.319629285376532,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\configs\\_generated\\fus_f0_iemocap_audio_iemocap_cnn_transformer_seed_42_test_session_3.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f0\\fus_f0_iemocap_audio_iemocap_cnn_transformer_seed_42_test_session_3\\best.pt",
+  "metrics": {
+    "accuracy": 0.5360556038227628,
+    "uar": 0.536124087660973,
+    "macro_f1": 0.5193074995121116,
+    "per_class": {
+      "angry": {
+        "precision": 0.6555023923444976,
+        "recall": 0.5708333333333333,
+        "f1": 0.6102449888641426,
+        "support": 240
+      },
+      "happy": {
+        "precision": 0.48333333333333334,
+        "recall": 0.3041958041958042,
+        "f1": 0.37339055793991416,
+        "support": 286
+      },
+      "sad": {
+        "precision": 0.525390625,
+        "recall": 0.8819672131147541,
+        "f1": 0.6585067319461444,
+        "support": 305
+      },
+      "neutral": {
+        "precision": 0.496,
+        "recall": 0.3875,
+        "f1": 0.43508771929824563,
+        "support": 320
+      }
+    },
+    "confusion_matrix": [
+      [
+        137,
+        43,
+        31,
+        29
+      ],
+      [
+        35,
+        87,
+        99,
+        65
+      ],
+      [
+        3,
+        1,
+        269,
+        32
+      ],
+      [
+        34,
+        49,
+        113,
+        124
+      ]
+    ]
+  }
+}

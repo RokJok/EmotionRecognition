@@ -1,0 +1,19 @@
+{
+  "state": "stopped_early",
+  "current_epoch": 33,
+  "target_epochs": 50,
+  "best_metric_name": "uar",
+  "best_metric_value": 0.5748297424911155,
+  "output_dir": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f0\\fus_f0_iemocap_audio_iemocap_cnn_transformer_seed_123_test_session_2",
+  "device": "cuda",
+  "pid": 26456,
+  "last_metrics": {
+    "train_loss": 0.536860954245636,
+    "val_loss": 1.3954050241646678,
+    "val_accuracy": 0.5438748913987836,
+    "val_uar": 0.5432912928942643,
+    "val_macro_f1": 0.5398884103532121,
+    "learning_rate": 3.125e-05,
+    "epoch_seconds": 12.752874300000258
+  }
+}

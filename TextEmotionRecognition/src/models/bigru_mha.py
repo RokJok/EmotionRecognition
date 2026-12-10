@@ -65,7 +65,14 @@ class BiGRUMultiHeadAttention(nn.Module):
             return max_values
         return torch.cat([mean_pooled, max_values], dim=-1)
 
-    def forward(self, inputs: torch.Tensor, lengths: torch.Tensor, attention_mask=None, padding_mask=None) -> dict:
+    def forward(
+        self,
+        inputs: torch.Tensor,
+        lengths: torch.Tensor,
+        attention_mask=None,
+        padding_mask=None,
+        return_sequence: bool = False,
+    ) -> dict:
         embedded = self.embedding_dropout(self.embedding(inputs))
         packed = nn.utils.rnn.pack_padded_sequence(
             embedded,
@@ -84,4 +91,8 @@ class BiGRUMultiHeadAttention(nn.Module):
         )
         attended = self.attention_norm(sequence + attended)
         pooled = self._masked_pool(attended, padding_mask=padding_mask)
-        return {"logits": self.classifier(pooled)}
+        outputs = {"logits": self.classifier(pooled), "embedding": pooled}
+        if return_sequence:
+            outputs["sequence"] = attended
+            outputs["padding_mask"] = padding_mask
+        return outputs
