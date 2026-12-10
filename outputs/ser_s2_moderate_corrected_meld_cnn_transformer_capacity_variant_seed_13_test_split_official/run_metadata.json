@@ -1,0 +1,38 @@
+{
+  "seed": 13,
+  "dataset": "meld",
+  "split": {
+    "mode": "predefined",
+    "split_field": "split",
+    "train_value": "train",
+    "val_value": "dev",
+    "test_value": "test",
+    "group_label": "split",
+    "selector_label": "Official split",
+    "selectable_groups": [
+      "official"
+    ],
+    "test_group": "official"
+  },
+  "model": {
+    "name": "cnn_transformer",
+    "conv_channels": [
+      32,
+      64
+    ],
+    "kernel_size": 3,
+    "pool_kernel": [
+      1,
+      2
+    ],
+    "conv_dropout": 0.1,
+    "projection_dim": 192,
+    "num_heads": 4,
+    "num_layers": 3,
+    "ff_dim": 384,
+    "transformer_dropout": 0.2,
+    "classifier_dropout": 0.3
+  },
+  "stage": "ser_s2_moderate",
+  "candidate_name": "ser_s2_moderate_corrected_meld_cnn_transformer_capacity_variant"
+}

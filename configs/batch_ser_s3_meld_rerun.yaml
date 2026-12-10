@@ -1,0 +1,44 @@
+# MELD-only S3 (final multi-seed) rerun after the MELD duration/slicing fix.
+# Generated from the MELD S2 rerun with scripts/select_ser_winners.py --stage ser_s2_moderate
+# (winner by mean val UAR: cnn_transformer specaug_strength_variant 0.249; the four S2 trials were
+# within 0.003 of each other). Only preload_in_memory / num_workers differ from the generated block,
+# which change speed and memory use, not results.
+matrices:
+- name_prefix: ser_s3_final_meld
+  datasets:
+  - meld
+  seeds:
+  - 13
+  - 42
+  - 123
+  test_groups: all
+  candidate_include_seed: false
+  overrides:
+    experiment.stage: ser_s3_final
+    logging.tensorboard: false
+    features.cache_features: true
+    features.cache_to_disk: true
+    features.preload_in_memory: true
+    training.num_workers: 0  # preload_in_memory reads features in-process
+    training.pin_memory: true
+    training.persistent_workers: true
+    optimizer.lr: 0.0008
+    optimizer.weight_decay: 0.0001
+    model.conv_channels:
+    - 32
+    - 64
+    model.num_layers: 3
+    model.classifier_dropout: 0.3
+    features.n_mels: 64
+    features.spec_augment.enabled: true
+    features.spec_augment.time_mask_param: 32
+    features.spec_augment.freq_mask_param: 10
+    features.spec_augment.num_time_masks: 3
+    features.spec_augment.num_freq_masks: 3
+    model.projection_dim: 128
+    model.ff_dim: 256
+    model.transformer_dropout: 0.2
+    model.num_heads: 4
+  models:
+    cnn_transformer:
+      base_config: iemocap/cnn_transformer.yaml
