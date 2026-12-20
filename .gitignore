@@ -58,3 +58,6 @@ Thumbs.db
 .DS_Store
 # Pooled embeddings for fusion: regenerable from best.pt (scripts/reevaluate_run.py)
 **/embeddings.npz
+
+# Cached encoder outputs for fusion: regenerable from best.pt (scripts/extract_fusion_audio.py and its text twin)
+**/_fusion_cache/
