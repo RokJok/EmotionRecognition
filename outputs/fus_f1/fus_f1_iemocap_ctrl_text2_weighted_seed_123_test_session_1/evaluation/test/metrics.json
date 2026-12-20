@@ -1,0 +1,64 @@
+{
+  "split": "test",
+  "model_name": "ctrl_text2_weighted",
+  "loss": 0.9799650861567721,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f1\\fus_f1_iemocap_ctrl_text2_weighted_seed_123_test_session_1\\config_resolved.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f1\\fus_f1_iemocap_ctrl_text2_weighted_seed_123_test_session_1",
+  "metrics": {
+    "accuracy": 0.5990783410138248,
+    "uar": 0.6096348007973219,
+    "macro_f1": 0.6017832271458042,
+    "per_class": {
+      "angry": {
+        "precision": 0.7209302325581395,
+        "recall": 0.6768558951965066,
+        "f1": 0.6981981981981982,
+        "support": 229
+      },
+      "happy": {
+        "precision": 0.5730994152046783,
+        "recall": 0.7050359712230215,
+        "f1": 0.632258064516129,
+        "support": 278
+      },
+      "sad": {
+        "precision": 0.5,
+        "recall": 0.5618556701030928,
+        "f1": 0.529126213592233,
+        "support": 194
+      },
+      "neutral": {
+        "precision": 0.6129032258064516,
+        "recall": 0.4947916666666667,
+        "f1": 0.547550432276657,
+        "support": 384
+      }
+    },
+    "confusion_matrix": [
+      [
+        155,
+        20,
+        15,
+        39
+      ],
+      [
+        12,
+        196,
+        19,
+        51
+      ],
+      [
+        10,
+        45,
+        109,
+        30
+      ],
+      [
+        38,
+        81,
+        75,
+        190
+      ]
+    ]
+  }
+}

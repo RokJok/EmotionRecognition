@@ -1,0 +1,15 @@
+{
+  "method": "ctrl_text2_equal",
+  "first": {
+    "modality": "text",
+    "seed": 42,
+    "run_dir": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\TextEmotionRecognition\\outputs\\fus_f0\\fus_f0_meld_meld_bigru_mha_seed_42_test_split_official"
+  },
+  "second": {
+    "modality": "text",
+    "seed": 123,
+    "run_dir": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\TextEmotionRecognition\\outputs\\fus_f0\\fus_f0_meld_meld_bigru_mha_seed_123_test_split_official"
+  },
+  "w_second": 0.5,
+  "calibrated": false
+}

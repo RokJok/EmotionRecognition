@@ -1,0 +1,15 @@
+{
+  "method": "late_equal",
+  "first": {
+    "modality": "audio",
+    "seed": 123,
+    "run_dir": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f0\\fus_f0_iemocap_audio_iemocap_cnn_transformer_seed_123_test_session_4"
+  },
+  "second": {
+    "modality": "text",
+    "seed": 123,
+    "run_dir": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\TextEmotionRecognition\\outputs\\fus_f0\\fus_f0_iemocap_text_iemocap_text_bigru_mha_seed_123_test_session_4"
+  },
+  "w_second": 0.5,
+  "calibrated": false
+}

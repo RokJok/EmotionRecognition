@@ -1,0 +1,64 @@
+{
+  "split": "test",
+  "model_name": "late_stacking",
+  "loss": 0.8467499627811076,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f1\\fus_f1_iemocap_late_stacking_seed_13_test_session_1\\config_resolved.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f1\\fus_f1_iemocap_late_stacking_seed_13_test_session_1",
+  "metrics": {
+    "accuracy": 0.656221198156682,
+    "uar": 0.6935131259975362,
+    "macro_f1": 0.6717872726173394,
+    "per_class": {
+      "angry": {
+        "precision": 0.8947368421052632,
+        "recall": 0.74235807860262,
+        "f1": 0.8114558472553699,
+        "support": 229
+      },
+      "happy": {
+        "precision": 0.7522123893805309,
+        "recall": 0.6115107913669064,
+        "f1": 0.6746031746031746,
+        "support": 278
+      },
+      "sad": {
+        "precision": 0.4889502762430939,
+        "recall": 0.9123711340206185,
+        "f1": 0.6366906474820144,
+        "support": 194
+      },
+      "neutral": {
+        "precision": 0.6351791530944625,
+        "recall": 0.5078125,
+        "f1": 0.5643994211287988,
+        "support": 384
+      }
+    },
+    "confusion_matrix": [
+      [
+        170,
+        17,
+        14,
+        28
+      ],
+      [
+        8,
+        170,
+        29,
+        71
+      ],
+      [
+        2,
+        2,
+        177,
+        13
+      ],
+      [
+        10,
+        37,
+        142,
+        195
+      ]
+    ]
+  }
+}

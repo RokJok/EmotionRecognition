@@ -1,0 +1,29 @@
+{
+  "method": "late_stacking",
+  "first": {
+    "modality": "audio",
+    "seed": 123,
+    "run_dir": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f0\\fus_f0_iemocap_audio_iemocap_cnn_transformer_seed_123_test_session_2"
+  },
+  "second": {
+    "modality": "text",
+    "seed": 123,
+    "run_dir": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\TextEmotionRecognition\\outputs\\fus_f0\\fus_f0_iemocap_text_iemocap_text_bigru_mha_seed_123_test_session_2"
+  },
+  "C": 0.1,
+  "calibrated": true,
+  "temperature_first": 1.9412154985594874,
+  "temperature_second": 3.7001786812579045,
+  "val_nll_first_raw": 1.1944528911767887,
+  "val_nll_first_calibrated": 1.043139855351348,
+  "val_nll_second_raw": 1.8101257237842174,
+  "val_nll_second_calibrated": 1.0263464801283537,
+  "cv_uar_by_C": {
+    "0.01": 0.684901171677427,
+    "0.1": 0.6891857157998869,
+    "1.0": 0.6867306741096664,
+    "10.0": 0.6867690962408141,
+    "100.0": 0.6867690962408141
+  },
+  "cv_folds": 5
+}

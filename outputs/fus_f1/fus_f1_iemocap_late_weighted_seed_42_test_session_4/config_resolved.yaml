@@ -1,0 +1,33 @@
+experiment:
+  run_name: fus_f1_iemocap_late_weighted_seed_42_test_session_4
+  candidate_name: fus_f1_iemocap_late_weighted
+  stage: fus_f1_late
+  seed: 42
+dataset:
+  name: iemocap
+  display_name: IEMOCAP
+  dataset_role: matched_audio_transcript
+  classes:
+  - angry
+  - happy
+  - sad
+  - neutral
+split:
+  mode: group_holdout
+  group_by: session
+  group_label: session
+  selector_label: Test session
+  test_group: 4
+  selectable_groups:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  validation_strategy: nested_group
+  val_ratio: 0.1
+  stratify: true
+model:
+  name: late_weighted
+  first_run: C:\Users\RokJok\Desktop\MyStuff\Magic\EmotionRecognition\outputs\fus_f0\fus_f0_iemocap_audio_iemocap_cnn_transformer_seed_42_test_session_4
+  second_run: C:\Users\RokJok\Desktop\MyStuff\Magic\EmotionRecognition\TextEmotionRecognition\outputs\fus_f0\fus_f0_iemocap_text_iemocap_text_bigru_mha_seed_42_test_session_4

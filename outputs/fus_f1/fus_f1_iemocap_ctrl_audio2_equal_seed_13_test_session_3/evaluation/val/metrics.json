@@ -1,0 +1,64 @@
+{
+  "split": "val",
+  "model_name": "ctrl_audio2_equal",
+  "loss": 1.1253861714827296,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f1\\fus_f1_iemocap_ctrl_audio2_equal_seed_13_test_session_3\\config_resolved.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f1\\fus_f1_iemocap_ctrl_audio2_equal_seed_13_test_session_3",
+  "metrics": {
+    "accuracy": 0.5945683802133851,
+    "uar": 0.6095728100324762,
+    "macro_f1": 0.5898053985508369,
+    "per_class": {
+      "angry": {
+        "precision": 0.6243781094527363,
+        "recall": 0.7675840978593272,
+        "f1": 0.6886145404663924,
+        "support": 327
+      },
+      "happy": {
+        "precision": 0.5526315789473685,
+        "recall": 0.48514851485148514,
+        "f1": 0.5166959578207382,
+        "support": 303
+      },
+      "sad": {
+        "precision": 0.601063829787234,
+        "recall": 0.7902097902097902,
+        "f1": 0.6827794561933535,
+        "support": 143
+      },
+      "neutral": {
+        "precision": 0.5828571428571429,
+        "recall": 0.3953488372093023,
+        "f1": 0.47113163972286376,
+        "support": 258
+      }
+    },
+    "confusion_matrix": [
+      [
+        251,
+        47,
+        11,
+        18
+      ],
+      [
+        100,
+        147,
+        23,
+        33
+      ],
+      [
+        7,
+        1,
+        113,
+        22
+      ],
+      [
+        44,
+        71,
+        41,
+        102
+      ]
+    ]
+  }
+}

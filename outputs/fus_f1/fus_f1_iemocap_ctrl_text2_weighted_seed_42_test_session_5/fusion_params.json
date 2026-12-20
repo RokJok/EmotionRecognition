@@ -1,0 +1,128 @@
+{
+  "method": "ctrl_text2_weighted",
+  "first": {
+    "modality": "text",
+    "seed": 42,
+    "run_dir": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\TextEmotionRecognition\\outputs\\fus_f0\\fus_f0_iemocap_text_iemocap_text_bigru_mha_seed_42_test_session_5"
+  },
+  "second": {
+    "modality": "text",
+    "seed": 123,
+    "run_dir": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\TextEmotionRecognition\\outputs\\fus_f0\\fus_f0_iemocap_text_iemocap_text_bigru_mha_seed_123_test_session_5"
+  },
+  "w_second": 0.7,
+  "calibrated": true,
+  "temperature_first": 3.103499467636367,
+  "temperature_second": 2.50757608885237,
+  "val_nll_first_raw": 1.5750082268193797,
+  "val_nll_first_calibrated": 1.0106730309135032,
+  "val_nll_second_raw": 1.3738585520491406,
+  "val_nll_second_calibrated": 1.05161976459156,
+  "weight_grid": [
+    {
+      "w": 0.0,
+      "val_uar": 0.6121492360511042,
+      "val_nll": 1.0106730309135032
+    },
+    {
+      "w": 0.05,
+      "val_uar": 0.6118875736027124,
+      "val_nll": 1.0064423654756396
+    },
+    {
+      "w": 0.1,
+      "val_uar": 0.615415455937708,
+      "val_nll": 1.0032890699888577
+    },
+    {
+      "w": 0.15,
+      "val_uar": 0.6158561173278098,
+      "val_nll": 1.0009943848062735
+    },
+    {
+      "w": 0.2,
+      "val_uar": 0.6209587569978007,
+      "val_nll": 0.999434479520629
+    },
+    {
+      "w": 0.25,
+      "val_uar": 0.6217753740666586,
+      "val_nll": 0.9985295154212135
+    },
+    {
+      "w": 0.3,
+      "val_uar": 0.6214238534806918,
+      "val_nll": 0.9982249625950232
+    },
+    {
+      "w": 0.35,
+      "val_uar": 0.6209652342952541,
+      "val_nll": 0.9984828258062546
+    },
+    {
+      "w": 0.4,
+      "val_uar": 0.6229382601322265,
+      "val_nll": 0.9992769375214767
+    },
+    {
+      "w": 0.45,
+      "val_uar": 0.6268131287973717,
+      "val_nll": 1.0005902457312021
+    },
+    {
+      "w": 0.5,
+      "val_uar": 0.6256387622339215,
+      "val_nll": 1.0024132175381404
+    },
+    {
+      "w": 0.55,
+      "val_uar": 0.6276252116104127,
+      "val_nll": 1.0047429445417981
+    },
+    {
+      "w": 0.6,
+      "val_uar": 0.6289138714042272,
+      "val_nll": 1.0075827488395326
+    },
+    {
+      "w": 0.65,
+      "val_uar": 0.6328735258456225,
+      "val_nll": 1.0109422031088646
+    },
+    {
+      "w": 0.7,
+      "val_uar": 0.6357079736258263,
+      "val_nll": 1.0148375553761317
+    },
+    {
+      "w": 0.75,
+      "val_uar": 0.6333096529799076,
+      "val_nll": 1.01929261979914
+    },
+    {
+      "w": 0.8,
+      "val_uar": 0.6316002326329635,
+      "val_nll": 1.024340284466015
+    },
+    {
+      "w": 0.85,
+      "val_uar": 0.6294635744354367,
+      "val_nll": 1.030024931736721
+    },
+    {
+      "w": 0.9,
+      "val_uar": 0.6246714673994159,
+      "val_nll": 1.0364063383268136
+    },
+    {
+      "w": 0.95,
+      "val_uar": 0.6284610121828033,
+      "val_nll": 1.043566196443449
+    },
+    {
+      "w": 1.0,
+      "val_uar": 0.6287047168358592,
+      "val_nll": 1.05161976459156
+    }
+  ]
+}

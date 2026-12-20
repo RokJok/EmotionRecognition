@@ -1,0 +1,32 @@
+experiment:
+  run_name: fus_f1_meld_ctrl_text2_equal_seed_42_test_split_official
+  candidate_name: fus_f1_meld_ctrl_text2_equal
+  stage: fus_f1_late
+  seed: 42
+dataset:
+  name: meld
+  display_name: MELD
+  dataset_role: matched_audio_transcript
+  classes:
+  - anger
+  - disgust
+  - fear
+  - joy
+  - neutral
+  - sadness
+  - surprise
+split:
+  mode: predefined
+  split_field: split
+  train_value: train
+  val_value: dev
+  test_value: test
+  group_label: split
+  selector_label: Official split
+  selectable_groups:
+  - official
+  test_group: official
+model:
+  name: ctrl_text2_equal
+  first_run: C:\Users\RokJok\Desktop\MyStuff\Magic\EmotionRecognition\TextEmotionRecognition\outputs\fus_f0\fus_f0_meld_meld_bigru_mha_seed_42_test_split_official
+  second_run: C:\Users\RokJok\Desktop\MyStuff\Magic\EmotionRecognition\TextEmotionRecognition\outputs\fus_f0\fus_f0_meld_meld_bigru_mha_seed_123_test_split_official

@@ -1,0 +1,64 @@
+{
+  "split": "test",
+  "model_name": "late_weighted",
+  "loss": 0.907104246187124,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f1\\fus_f1_iemocap_late_weighted_seed_13_test_session_1\\config_resolved.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f1\\fus_f1_iemocap_late_weighted_seed_13_test_session_1",
+  "metrics": {
+    "accuracy": 0.6506912442396313,
+    "uar": 0.6874598246885317,
+    "macro_f1": 0.6611482310569206,
+    "per_class": {
+      "angry": {
+        "precision": 0.8217821782178217,
+        "recall": 0.7248908296943232,
+        "f1": 0.7703016241299304,
+        "support": 229
+      },
+      "happy": {
+        "precision": 0.6702127659574468,
+        "recall": 0.6798561151079137,
+        "f1": 0.675,
+        "support": 278
+      },
+      "sad": {
+        "precision": 0.5059880239520959,
+        "recall": 0.8711340206185567,
+        "f1": 0.6401515151515151,
+        "support": 194
+      },
+      "neutral": {
+        "precision": 0.6816479400749064,
+        "recall": 0.4739583333333333,
+        "f1": 0.5591397849462365,
+        "support": 384
+      }
+    },
+    "confusion_matrix": [
+      [
+        166,
+        18,
+        12,
+        33
+      ],
+      [
+        16,
+        189,
+        29,
+        44
+      ],
+      [
+        3,
+        14,
+        169,
+        8
+      ],
+      [
+        17,
+        61,
+        124,
+        182
+      ]
+    ]
+  }
+}
