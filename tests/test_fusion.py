@@ -155,3 +155,35 @@ def test_expected_max_starts_at_the_mean_and_matches_brute_force():
     curve = expected_max(values)
     assert curve[0] == pytest.approx(values.mean())
     assert curve[1] == pytest.approx(np.mean([max(pair) for pair in itertools.product(values, repeat=2)]))
+
+
+def test_runner_covers_every_fold_and_resumes(tmp_path, monkeypatch):
+    import json
+    import sys
+
+    import yaml
+
+    from scripts import run_fusion_f2a
+
+    configs = [{"id": f"concat_{i}", **COMMON, **CONFIGS["concat"]} for i in range(2)]
+    batch = {"folds": {"toy": {"groups": ["1", "2"], "seeds": [13, 42]}}, "methods": {"concat": configs}}
+    (tmp_path / "batch.yaml").write_text(yaml.safe_dump(batch), encoding="utf-8")
+    calls = []
+
+    class Fold:
+        def __init__(self, *args, splits, **kwargs):
+            assert "test" not in splits
+            self.splits = {}
+
+    monkeypatch.setattr(run_fusion_f2a, "PairedFold", Fold)
+    monkeypatch.setattr(
+        run_fusion_f2a, "train_head",
+        lambda method, config, fold, seed: (calls.append(config), (None, {"val_uar": 0.5, "best_epoch": 1, "epochs": 1, "parameters": 1, "seconds": 0.0}))[1],
+    )
+    monkeypatch.setattr(sys, "argv", ["run", "--config", str(tmp_path / "batch.yaml"), "--output_dir", str(tmp_path / "out")])
+    run_fusion_f2a.main()
+    rows = [json.loads(line) for line in (tmp_path / "out" / "runs_0of1.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert len({(row["group"], row["seed"], row["config_id"]) for row in rows}) == len(rows) == 8
+    assert all("id" not in row["config"] for row in rows)
+    run_fusion_f2a.main()  # everything is done, so nothing is trained again
+    assert len(calls) == 8

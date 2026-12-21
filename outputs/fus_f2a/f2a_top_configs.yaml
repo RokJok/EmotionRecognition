@@ -1,0 +1,250 @@
+iemocap:
+  concat:
+  - id: concat_03
+    val_uar: 0.690853
+    lr: 0.0002
+    weight_decay: 0.001
+    dropout: 0.3
+    modality_dropout: 0.1
+    hidden_dim: 256
+    num_layers: 2
+    batch_size: 32
+  - id: concat_04
+    val_uar: 0.690271
+    lr: 0.0002
+    weight_decay: 0.001
+    dropout: 0.3
+    modality_dropout: 0.1
+    hidden_dim: 128
+    num_layers: 1
+    batch_size: 32
+  - id: concat_10
+    val_uar: 0.690251
+    lr: 0.0005
+    weight_decay: 0.001
+    dropout: 0.3
+    modality_dropout: 0.1
+    hidden_dim: 128
+    num_layers: 2
+    batch_size: 32
+  gate:
+  - id: gate_13
+    val_uar: 0.681126
+    lr: 0.0005
+    weight_decay: 0.001
+    dropout: 0.3
+    modality_dropout: 0.0
+    hidden_dim: 256
+    gate: vector
+    batch_size: 32
+  - id: gate_05
+    val_uar: 0.680767
+    lr: 0.0002
+    weight_decay: 0.0001
+    dropout: 0.2
+    modality_dropout: 0.0
+    hidden_dim: 256
+    gate: vector
+    batch_size: 32
+  - id: gate_00
+    val_uar: 0.680389
+    lr: 0.0005
+    weight_decay: 0.001
+    dropout: 0.2
+    modality_dropout: 0.0
+    hidden_dim: 256
+    gate: vector
+    batch_size: 32
+  lmf:
+  - id: lmf_08
+    val_uar: 0.697509
+    lr: 0.0002
+    weight_decay: 0.0001
+    dropout: 0.5
+    modality_dropout: 0.2
+    rank: 4
+    output_dim: 64
+    batch_size: 32
+  - id: lmf_15
+    val_uar: 0.697242
+    lr: 0.0002
+    weight_decay: 0.0001
+    dropout: 0.3
+    modality_dropout: 0.1
+    rank: 2
+    output_dim: 64
+    batch_size: 32
+  - id: lmf_05
+    val_uar: 0.696501
+    lr: 0.0002
+    weight_decay: 0.001
+    dropout: 0.5
+    modality_dropout: 0.1
+    rank: 4
+    output_dim: 128
+    batch_size: 32
+  xatt:
+  - id: xatt_15
+    val_uar: 0.696756
+    lr: 0.0002
+    weight_decay: 0.0001
+    dropout: 0.5
+    modality_dropout: 0.1
+    d_model: 64
+    num_heads: 2
+    num_layers: 2
+    audio_downsampling: 4
+    direction: both
+    pooling: mean_max
+    batch_size: 32
+  - id: xatt_08
+    val_uar: 0.695094
+    lr: 0.0002
+    weight_decay: 0.0001
+    dropout: 0.3
+    modality_dropout: 0.2
+    d_model: 128
+    num_heads: 4
+    num_layers: 2
+    audio_downsampling: 8
+    direction: text_to_audio
+    pooling: mean_max
+    batch_size: 32
+  - id: xatt_00
+    val_uar: 0.693068
+    lr: 0.0002
+    weight_decay: 0.001
+    dropout: 0.3
+    modality_dropout: 0.2
+    d_model: 64
+    num_heads: 4
+    num_layers: 2
+    audio_downsampling: 4
+    direction: text_to_audio
+    pooling: mean
+    batch_size: 32
+meld:
+  concat:
+  - id: concat_05
+    val_uar: 0.395934
+    lr: 0.0002
+    weight_decay: 0.0001
+    dropout: 0.5
+    modality_dropout: 0.0
+    hidden_dim: 128
+    num_layers: 2
+    batch_size: 32
+  - id: concat_08
+    val_uar: 0.394232
+    lr: 0.0005
+    weight_decay: 0.0001
+    dropout: 0.3
+    modality_dropout: 0.1
+    hidden_dim: 256
+    num_layers: 2
+    batch_size: 32
+  - id: concat_04
+    val_uar: 0.392786
+    lr: 0.0002
+    weight_decay: 0.001
+    dropout: 0.3
+    modality_dropout: 0.1
+    hidden_dim: 128
+    num_layers: 1
+    batch_size: 32
+  gate:
+  - id: gate_05
+    val_uar: 0.386414
+    lr: 0.0002
+    weight_decay: 0.0001
+    dropout: 0.2
+    modality_dropout: 0.0
+    hidden_dim: 256
+    gate: vector
+    batch_size: 32
+  - id: gate_01
+    val_uar: 0.384564
+    lr: 0.001
+    weight_decay: 0.0001
+    dropout: 0.2
+    modality_dropout: 0.2
+    hidden_dim: 128
+    gate: vector
+    batch_size: 32
+  - id: gate_14
+    val_uar: 0.384105
+    lr: 0.0005
+    weight_decay: 0.001
+    dropout: 0.2
+    modality_dropout: 0.1
+    hidden_dim: 64
+    gate: vector
+    batch_size: 32
+  lmf:
+  - id: lmf_12
+    val_uar: 0.400851
+    lr: 0.0002
+    weight_decay: 0.0001
+    dropout: 0.5
+    modality_dropout: 0.0
+    rank: 8
+    output_dim: 64
+    batch_size: 32
+  - id: lmf_04
+    val_uar: 0.399389
+    lr: 0.001
+    weight_decay: 0.001
+    dropout: 0.5
+    modality_dropout: 0.0
+    rank: 4
+    output_dim: 128
+    batch_size: 32
+  - id: lmf_08
+    val_uar: 0.398986
+    lr: 0.0002
+    weight_decay: 0.0001
+    dropout: 0.5
+    modality_dropout: 0.2
+    rank: 4
+    output_dim: 64
+    batch_size: 32
+  xatt:
+  - id: xatt_05
+    val_uar: 0.394453
+    lr: 0.0005
+    weight_decay: 0.0001
+    dropout: 0.5
+    modality_dropout: 0.2
+    d_model: 128
+    num_heads: 2
+    num_layers: 2
+    audio_downsampling: 4
+    direction: text_to_audio
+    pooling: mean
+    batch_size: 32
+  - id: xatt_00
+    val_uar: 0.393135
+    lr: 0.0002
+    weight_decay: 0.001
+    dropout: 0.3
+    modality_dropout: 0.2
+    d_model: 64
+    num_heads: 4
+    num_layers: 2
+    audio_downsampling: 4
+    direction: text_to_audio
+    pooling: mean
+    batch_size: 32
+  - id: xatt_01
+    val_uar: 0.38959
+    lr: 0.0002
+    weight_decay: 0.0001
+    dropout: 0.5
+    modality_dropout: 0.0
+    d_model: 64
+    num_heads: 2
+    num_layers: 2
+    audio_downsampling: 8
+    direction: text_to_audio
+    pooling: mean
+    batch_size: 32

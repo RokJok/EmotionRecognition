@@ -52,21 +52,23 @@ def main() -> None:
     ]
     shard, shards = (int(part) for part in args.shard.split("/"))
     folds = folds[shard::shards]
-    jobs = [(method, dict(config)) for method, configs in batch["methods"].items() for config in configs[: args.max_configs]]
+    jobs = [
+        (method, config["id"], {name: value for name, value in config.items() if name != "id"})
+        for method, configs in batch["methods"].items() for config in configs[: args.max_configs]
+    ]
     args.output_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     done = finished_runs(args.output_dir)
 
     with (args.output_dir / f"runs_{shard}of{shards}.jsonl").open("a", encoding="utf-8") as output:
         for dataset, group, seed in folds:
-            pending = [(method, config) for method, config in jobs if (dataset, group, seed, config["id"]) not in done]
+            pending = [job for job in jobs if (dataset, group, seed, job[1]) not in done]
             if not pending:
                 continue
             started = time.perf_counter()
             fold = PairedFold(args.cache_root, dataset, group, seed, device, splits=("train", "val"))
             dropped = {name: [len(split.dropped_audio_only), len(split.dropped_text_only)] for name, split in fold.splits.items()}
-            for method, config in pending:
-                config_id = config.pop("id")
+            for method, config_id, config in pending:
                 _, result = train_head(method, config, fold, seed)
                 row = {"dataset": dataset, "group": group, "seed": seed, "method": method, "config_id": config_id, "config": config, "dropped": dropped, **result}
                 output.write(json.dumps(row) + "\n")
