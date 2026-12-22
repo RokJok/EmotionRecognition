@@ -1,0 +1,9 @@
+dataset,method,frozen_config,frozen_val_uar,finetuned_config,finetuned_val_uar,difference,runs,selected
+iemocap,concat,concat_03,0.695916,concat_10_aux0.0,0.708106,0.0121902,5,finetuned
+iemocap,gate,gate_13,0.68615,gate_00_aux0.0,0.701857,0.0157071,5,finetuned
+iemocap,lmf,lmf_08,0.69818,lmf_15_aux0.0,0.705821,0.00764098,5,finetuned
+iemocap,xatt,xatt_15,0.704469,xatt_15_aux0.3,0.707203,0.00273393,5,finetuned
+meld,concat,concat_05,0.395934,concat_04_aux0.5,0.397465,0.00153113,3,finetuned
+meld,gate,gate_05,0.386414,gate_14_aux0.0,0.394259,0.00784558,3,finetuned
+meld,lmf,lmf_12,0.400851,lmf_08_aux0.5,0.399745,-0.00110658,3,frozen
+meld,xatt,xatt_05,0.394453,xatt_01_aux0.5,0.39188,-0.00257333,3,frozen

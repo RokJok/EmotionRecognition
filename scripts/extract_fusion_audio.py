@@ -1,4 +1,4 @@
-"""Cache the frozen F0 audio encoder outputs (pooled vectors and sequences) for fusion stage F2a."""
+"""Cache the frozen F0 audio encoder outputs for fusion stage F2a, or with --inputs the log-Mel inputs for F2b."""
 from __future__ import annotations
 
 import argparse
@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from fusion.cache import AUDIO_DOWNSAMPLING, SPLITS, extract_split, fold_dir, save_atomic  # noqa: E402
+from fusion.cache import AUDIO_DOWNSAMPLING, SPLITS, collect_inputs, extract_split, fold_dir, save_atomic  # noqa: E402
 from src.data.collate import pad_collate  # noqa: E402
 from src.data.iemocap_dataset import AudioEmotionDataset, expand_long_utterance_items  # noqa: E402
 from src.data.manifests import build_dataset_manifest  # noqa: E402
@@ -27,6 +27,7 @@ from train import resolve_feature_cache_dir  # noqa: E402
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache_root", type=Path, default=ROOT / "outputs" / "_fusion_cache")
+    parser.add_argument("--inputs", action="store_true", help="Write <dataset>/audio_inputs.pt instead of the encoder outputs.")
     args = parser.parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -54,6 +55,11 @@ def main() -> None:
         features.preload()
         print(f"{dataset_name}: {len(manifest)} utterances, {len(items)} chunks, "
               f"{sum(len(rows) > 1 for rows in rows_of)} utterances longer than one chunk", flush=True)
+        if args.inputs:
+            target = args.cache_root / dataset_name / "audio_inputs.pt"
+            save_atomic(collect_inputs(features, torch.float32), target)
+            print(f"wrote {target}", flush=True)
+            continue
 
         for checkpoint_path, config in runs:
             if FeatureExtractor(config["features"]).config_hash() != feature_hash:

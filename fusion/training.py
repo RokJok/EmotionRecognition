@@ -1,4 +1,4 @@
-"""Train one fusion head on cached features of the frozen encoders (stage F2a). Never touches the test split."""
+"""Training loop shared by the frozen (F2a) and fine-tuned (F2b) fusion runs. Never touches the test split."""
 from __future__ import annotations
 
 import copy
@@ -55,12 +55,19 @@ def train_head(method: str, config: dict, fold, seed: int) -> tuple[nn.Module, d
     """Return the head with the best validation UAR and a summary of the run."""
     started = time.perf_counter()
     set_seed(seed)
-    train, val, num_classes = fold.splits["train"], fold.splits["val"], len(fold.classes)
-    downsampling = int(config["audio_downsampling"]) if method == "xatt" else None
-    model = build_fusion_head(method, fold, config).to(train.labels.device)
+    model = build_fusion_head(method, fold, config).to(fold.splits["train"].labels.device)
     optimizer = torch.optim.Adam(model.parameters(), lr=float(config["lr"]), weight_decay=float(config["weight_decay"]))
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode="max", **SCHEDULER)
+    result = fit(model, optimizer, scheduler, method, config, fold, lambda outputs, labels, criterion: criterion(outputs["logits"], labels))
+    return model, {**result, "seconds": round(time.perf_counter() - started, 2)}
+
+
+def fit(model: nn.Module, optimizer, scheduler, method: str, config: dict, fold, loss_function, use_amp: bool = False, eval_batch_size: int = 256) -> dict:
+    """Train with early stopping on validation UAR and leave the best weights in `model`."""
+    train, val, num_classes = fold.splits["train"], fold.splits["val"], len(fold.classes)
+    downsampling = int(config["audio_downsampling"]) if method == "xatt" else None
     criterion = nn.CrossEntropyLoss(weight=balanced_class_weights(train.labels, num_classes))
+    scaler = torch.amp.GradScaler("cuda", enabled=use_amp)  # passes everything through when disabled
 
     best, best_state, stale, history = {"uar": -1.0}, None, 0, []
     for epoch in range(1, EPOCHS + 1):
@@ -69,16 +76,18 @@ def train_head(method: str, config: dict, fold, seed: int) -> tuple[nn.Module, d
         chunks = train.random_chunks()
         for index in chunks.split(int(config["batch_size"])):
             labels = train.labels[train.chunk_utterance[index]]
-            loss = criterion(model(**train.inputs(index, downsampling))["logits"], labels)
+            loss = loss_function(model(**train.inputs(index, downsampling)), labels, criterion)
             optimizer.zero_grad(set_to_none=True)
-            loss.backward()
+            scaler.scale(loss).backward()
+            scaler.unscale_(optimizer)
             nn.utils.clip_grad_norm_(model.parameters(), GRADIENT_CLIP)
-            optimizer.step()
+            scaler.step(optimizer)
+            scaler.update()
             total += loss.detach() * len(index)
         train_loss = float(total) / len(chunks)
         if not np.isfinite(train_loss):
             raise FloatingPointError(f"Non-finite loss for {method} {config} in epoch {epoch}")
-        scores = classification_scores(val.labels, predict(model, val, downsampling).argmax(-1), num_classes)
+        scores = classification_scores(val.labels, predict(model, val, downsampling, eval_batch_size).argmax(-1), num_classes)
         history.append([round(train_loss, 5), round(scores["uar"], 5)])
         scheduler.step(scores["uar"])
         if scores["uar"] > best["uar"]:
@@ -88,7 +97,7 @@ def train_head(method: str, config: dict, fold, seed: int) -> tuple[nn.Module, d
             if stale >= PATIENCE:
                 break
     model.load_state_dict(best_state)
-    return model, {
+    return {
         "val_uar": best["uar"],
         "val_accuracy": best["accuracy"],
         "val_macro_f1": best["macro_f1"],
@@ -96,6 +105,5 @@ def train_head(method: str, config: dict, fold, seed: int) -> tuple[nn.Module, d
         "best_epoch": best["epoch"],
         "epochs": len(history),
         "parameters": sum(p.numel() for p in model.parameters()),
-        "seconds": round(time.perf_counter() - started, 2),
         "history": history,
     }

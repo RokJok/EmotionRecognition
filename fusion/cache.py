@@ -76,6 +76,21 @@ def extract_split(model, loader, device: torch.device, downsampling: int, use_am
     return result
 
 
+def collect_inputs(dataset, dtype: torch.dtype) -> dict:
+    """Store the raw encoder inputs (log-Mel frames or token ids) back to back, for training with live encoders."""
+    samples = [dataset[i] for i in range(len(dataset))]
+    lengths = torch.tensor([len(sample["inputs"]) for sample in samples])
+    if int(lengths.min()) < 1:
+        raise ValueError("Empty input sequence")
+    return {
+        "ids": [str(sample["metadata"]["utterance_id"]) for sample in samples],
+        "segments": torch.tensor([int(sample["metadata"].get("segment_index", 0)) for sample in samples]),
+        "sequence": torch.cat([sample["inputs"] for sample in samples]).to(dtype),
+        "offsets": torch.cat([torch.zeros(1, dtype=torch.long), lengths.cumsum(0)]),
+        "padding_value": samples[0]["padding_value"],
+    }
+
+
 def save_atomic(payload: dict, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(f".tmp{os.getpid()}")

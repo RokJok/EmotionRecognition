@@ -1,0 +1,96 @@
+iemocap:
+  concat:
+    encoders: finetuned
+    id: concat_10_aux0.0
+    lr: 0.0005
+    weight_decay: 0.001
+    dropout: 0.3
+    modality_dropout: 0.1
+    hidden_dim: 128
+    num_layers: 2
+    batch_size: 16
+    aux_weight: 0.0
+  gate:
+    encoders: finetuned
+    id: gate_00_aux0.0
+    lr: 0.0005
+    weight_decay: 0.001
+    dropout: 0.2
+    modality_dropout: 0.0
+    hidden_dim: 256
+    gate: vector
+    batch_size: 16
+    aux_weight: 0.0
+  lmf:
+    encoders: finetuned
+    id: lmf_15_aux0.0
+    lr: 0.0002
+    weight_decay: 0.0001
+    dropout: 0.3
+    modality_dropout: 0.1
+    rank: 2
+    output_dim: 64
+    batch_size: 16
+    aux_weight: 0.0
+  xatt:
+    encoders: finetuned
+    id: xatt_15_aux0.3
+    lr: 0.0002
+    weight_decay: 0.0001
+    dropout: 0.5
+    modality_dropout: 0.1
+    d_model: 64
+    num_heads: 2
+    num_layers: 2
+    audio_downsampling: 4
+    direction: both
+    pooling: mean_max
+    batch_size: 16
+    aux_weight: 0.3
+meld:
+  concat:
+    encoders: finetuned
+    id: concat_04_aux0.5
+    lr: 0.0002
+    weight_decay: 0.001
+    dropout: 0.3
+    modality_dropout: 0.1
+    hidden_dim: 128
+    num_layers: 1
+    batch_size: 16
+    aux_weight: 0.5
+  gate:
+    encoders: finetuned
+    id: gate_14_aux0.0
+    lr: 0.0005
+    weight_decay: 0.001
+    dropout: 0.2
+    modality_dropout: 0.1
+    hidden_dim: 64
+    gate: vector
+    batch_size: 16
+    aux_weight: 0.0
+  lmf:
+    encoders: frozen
+    id: lmf_12
+    lr: 0.0002
+    weight_decay: 0.0001
+    dropout: 0.5
+    modality_dropout: 0.0
+    rank: 8
+    output_dim: 64
+    batch_size: 32
+  xatt:
+    encoders: frozen
+    id: xatt_05
+    lr: 0.0005
+    weight_decay: 0.0001
+    dropout: 0.5
+    modality_dropout: 0.2
+    d_model: 128
+    num_heads: 2
+    num_layers: 2
+    audio_downsampling: 4
+    direction: text_to_audio
+    pooling: mean
+    batch_size: 32
