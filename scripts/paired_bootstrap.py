@@ -10,7 +10,10 @@ the difference of the mean fold UARs in the result tables. Predictions are never
 - p_holm: Holm-adjusted over all comparisons of the same dataset in this call.
 
 The interval covers the sampling of test utterances only, given the trained models. It does not cover new
-speakers or retraining, and it treats utterances of one dialogue as independent.
+speakers or retraining. By default it treats utterances of one dialogue as independent; --resample dialogues
+draws whole dialogues instead (within each test group), for the context models of F5, whose errors are related
+within a dialogue. The dialogue is the utterance ID without its last "_" part (Ses01F_impro01_F000 -> Ses01F_impro01,
+test_dia3_utt2 -> test_dia3).
 
 Systems are named by candidate_name. By default the three F1 late-fusion systems are compared with the
 unimodal F0 models and the equal-weight same-modality two-seed controls. For other stages use --run_dirs,
@@ -55,7 +58,7 @@ def load_systems(run_dirs: list[Path], wanted: list[str]) -> dict[str, dict[str,
             if not candidate:
                 continue
             dataset = DATASET_ALIASES.get(config["dataset"]["name"], config["dataset"]["name"])
-            name = SYSTEM_ALIASES.get(candidate, re.sub(rf"^fus_f\d+_{dataset}_", "", candidate))
+            name = SYSTEM_ALIASES.get(candidate, re.sub(rf"^fus_f\d+[a-z]?_{dataset}_", "", candidate))
             if name not in wanted:
                 continue
             key = (str(config["split"]["test_group"]), int(config["experiment"]["seed"]))
@@ -94,8 +97,13 @@ def align(systems: dict[str, Predictions]) -> dict[str, dict]:
                     raise ValueError(f"Test labels differ for {name}, group {group}, seed {seed}")
                 rows.append(frame["pred_label_id"].to_numpy())
             predictions[name] = np.stack(rows)
-        aligned[group] = {"labels": base["true_label_id"].to_numpy(), "predictions": predictions}
+        aligned[group] = {"labels": base["true_label_id"].to_numpy(), "predictions": predictions, "ids": base.index.to_numpy()}
     return aligned
+
+
+def dialogue_codes(ids) -> np.ndarray:
+    """Integer dialogue code per utterance: the ID without its last "_" part."""
+    return pd.factorize(pd.Series([str(utterance_id).rsplit("_", 1)[0] for utterance_id in ids]))[0]
 
 
 def weighted_uar(weights: np.ndarray, labels: np.ndarray, predictions: np.ndarray) -> np.ndarray:
@@ -111,8 +119,14 @@ def weighted_uar(weights: np.ndarray, labels: np.ndarray, predictions: np.ndarra
     return np.nanmean(np.stack(recalls), axis=0)  # a class absent from a resample is skipped
 
 
-def bootstrap_uar(aligned: dict[str, dict], resamples: int, seed: int, chunk: int = 500) -> tuple[dict, dict]:
-    """Return ({system: point UAR}, {system: resampled UARs}); all systems share the same draws."""
+def bootstrap_uar(aligned: dict[str, dict], resamples: int, seed: int, chunk: int = 500, unit: str = "utterances") -> tuple[dict, dict]:
+    """Return ({system: point UAR}, {system: resampled UARs}); all systems share the same draws.
+
+    unit "utterances" draws utterances with replacement; "dialogues" draws whole dialogues, and every utterance of a
+    dialogue drawn m times gets weight m.
+    """
+    if unit not in ("utterances", "dialogues"):
+        raise ValueError(f"unit must be utterances or dialogues, not {unit!r}")
     rng = np.random.default_rng(seed)
     names = list(next(iter(aligned.values()))["predictions"])
     point = {name: 0.0 for name in names}
@@ -122,9 +136,11 @@ def bootstrap_uar(aligned: dict[str, dict], resamples: int, seed: int, chunk: in
         n = len(labels)
         for name in names:
             point[name] += weighted_uar(np.ones((1, n)), labels, group["predictions"][name]).mean() / len(aligned)
+        codes = dialogue_codes(group["ids"]) if unit == "dialogues" else np.arange(n)
+        units = int(codes.max()) + 1
         for start in range(0, resamples, chunk):
             stop = min(start + chunk, resamples)
-            weights = rng.multinomial(n, np.full(n, 1.0 / n), size=stop - start).astype(np.float64)
+            weights = rng.multinomial(units, np.full(units, 1.0 / units), size=stop - start).astype(np.float64)[:, codes]
             for name in names:
                 uars = weighted_uar(weights, labels, group["predictions"][name])
                 samples[name][start:stop] += uars.mean(axis=1) / len(aligned)
@@ -176,6 +192,7 @@ def main() -> None:
     parser.add_argument("--references", nargs="+", default=F1_REFERENCES)
     parser.add_argument("--resamples", type=int, default=10_000)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--resample", choices=["utterances", "dialogues"], default="utterances", help="What the bootstrap draws.")
     parser.add_argument("--output_dir", type=Path, default=ROOT / "outputs" / "fus_f1")
     parser.add_argument("--prefix", default="f1", help="Output file prefix.")
     args = parser.parse_args()
@@ -188,7 +205,7 @@ def main() -> None:
         if missing:
             raise ValueError(f"No {dataset} runs with test predictions for {missing} in {[str(d) for d in args.run_dirs]}")
         systems = {name: available[dataset][name] for name in wanted}
-        point, samples = bootstrap_uar(align(systems), args.resamples, args.seed)
+        point, samples = bootstrap_uar(align(systems), args.resamples, args.seed, unit=args.resample)
         dataset_rows = []
         for system in args.systems:
             for reference in args.references:
@@ -207,13 +224,13 @@ def main() -> None:
                 if dataset == "meld":
                     mcnemar += mcnemar_rows(dataset, systems[system], systems[reference], system, reference)
         for row, adjusted in zip(dataset_rows, holm([row["p_value"] for row in dataset_rows])):
-            row.update(p_holm=adjusted, significant_holm_05=bool(adjusted < 0.05), resamples=args.resamples)
+            row.update(p_holm=adjusted, significant_holm_05=bool(adjusted < 0.05), resamples=args.resamples, resample_unit=args.resample)
         rows += dataset_rows
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     table = pd.DataFrame(rows)
     table.to_csv(args.output_dir / f"{args.prefix}_paired_bootstrap.csv", index=False, float_format="%.6g")
-    print(table.drop(columns="resamples").round(4).to_string(index=False))
+    print(table.drop(columns=["resamples", "resample_unit"]).round(4).to_string(index=False))
     if mcnemar:
         mcnemar_table = pd.DataFrame(mcnemar)
         mcnemar_table.to_csv(args.output_dir / f"{args.prefix}_mcnemar_meld.csv", index=False, float_format="%.6g")

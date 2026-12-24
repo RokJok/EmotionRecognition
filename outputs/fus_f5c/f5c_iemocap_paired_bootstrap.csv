@@ -1,0 +1,8 @@
+dataset,system,reference,uar_system,uar_reference,uar_diff,ci_low,ci_high,p_value,p_holm,significant_holm_05,resamples,resample_unit
+iemocap,ctx_gru_k1,ctx_gru,0.706368,0.73502,-0.0286515,-0.0339611,-0.0229258,0.00019998,0.00139986,True,10000,dialogues
+iemocap,ctx_gru_k20,ctx_gru,0.736175,0.73502,0.00115495,-0.00244673,0.00421439,0.576742,0.576742,False,10000,dialogues
+iemocap,ctx_gru_same_speaker,ctx_gru,0.730352,0.73502,-0.00466788,-0.00863718,-0.000599361,0.0271973,0.0543946,False,10000,dialogues
+iemocap,ctx_gru_other_speaker,ctx_gru,0.702638,0.73502,-0.032382,-0.0382207,-0.0260953,0.00019998,0.00139986,True,10000,dialogues
+iemocap,ctx_gru_shuffled,ctx_gru,0.685021,0.73502,-0.0499991,-0.0555794,-0.0421763,0.00019998,0.00139986,True,10000,dialogues
+iemocap,ctx_gru_past_future,ctx_gru,0.744386,0.73502,0.00936579,0.00397227,0.0143283,0.00019998,0.00139986,True,10000,dialogues
+iemocap,ctx_gru_k3,ctx_gru,0.724895,0.73502,-0.0101248,-0.0137272,-0.00654371,0.00039996,0.00139986,True,10000,dialogues

@@ -1,0 +1,10 @@
+dataset,system,reference,test_group,seed,only_system_correct,only_reference_correct,accuracy_diff,p_value
+meld,ctx_gru,ctx_none,official,13,105,114,-0.00344828,0.588892
+meld,ctx_gru,ctx_none,official,42,108,230,-0.0467433,2.86014e-11
+meld,ctx_gru,ctx_none,official,123,129,81,0.0183908,0.0011308
+meld,ctx_gru,late_weighted,official,13,205,91,0.0436782,2.92415e-11
+meld,ctx_gru,late_weighted,official,42,144,155,-0.00421456,0.563124
+meld,ctx_gru,late_weighted,official,123,195,99,0.0367816,2.28369e-08
+meld,ctx_gru,ctx_gru_text,official,13,197,103,0.0360153,6.21921e-08
+meld,ctx_gru,ctx_gru_text,official,42,92,172,-0.0306513,9.67976e-07
+meld,ctx_gru,ctx_gru_text,official,123,98,88,0.00383142,0.509419

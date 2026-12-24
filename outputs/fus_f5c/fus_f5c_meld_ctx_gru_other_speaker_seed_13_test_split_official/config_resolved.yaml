@@ -1,0 +1,42 @@
+experiment:
+  run_name: fus_f5c_meld_ctx_gru_other_speaker_seed_13_test_split_official
+  candidate_name: fus_f5c_meld_ctx_gru_other_speaker
+  stage: fus_f5c_ablations
+  seed: 13
+dataset:
+  name: meld
+  display_name: MELD
+  classes:
+  - anger
+  - disgust
+  - fear
+  - joy
+  - neutral
+  - sadness
+  - surprise
+split:
+  mode: predefined
+  split_field: split
+  train_value: train
+  val_value: dev
+  test_value: test
+  group_label: split
+  selector_label: Official split
+  selectable_groups:
+  - official
+  test_group: official
+model:
+  name: ctx_gru
+  audio_run: C:\Users\RokJok\Desktop\MyStuff\Magic\EmotionRecognition\outputs\ser_s3_final_meld_meld_cnn_transformer_seed_13_test_split_official
+  text_run: C:\Users\RokJok\Desktop\MyStuff\Magic\EmotionRecognition\TextEmotionRecognition\outputs\fus_f0\fus_f0_meld_meld_bigru_mha_seed_13_test_split_official
+  id: ctx_gru_11
+  model: ctx_gru
+  lr: 0.0002
+  weight_decay: 0.0001
+  dropout: 0.5
+  hidden_dim: 64
+  context_length: 3
+  context_dropout: 0.2
+  batch_size: 32
+  f5a_val_uar: 0.408193
+  context: other_speaker

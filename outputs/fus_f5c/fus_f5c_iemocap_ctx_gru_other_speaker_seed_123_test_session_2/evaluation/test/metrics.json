@@ -1,0 +1,64 @@
+{
+  "split": "test",
+  "model_name": "ctx_gru",
+  "loss": 1.13424468209851,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f5c\\fus_f5c_iemocap_ctx_gru_other_speaker_seed_123_test_session_2\\config_resolved.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f5c\\fus_f5c_iemocap_ctx_gru_other_speaker_seed_123_test_session_2\\model.pt",
+  "metrics": {
+    "accuracy": 0.718475073313783,
+    "uar": 0.743131732344418,
+    "macro_f1": 0.7334019678044221,
+    "per_class": {
+      "angry": {
+        "precision": 0.7337278106508875,
+        "recall": 0.9051094890510949,
+        "f1": 0.8104575163398693,
+        "support": 137
+      },
+      "happy": {
+        "precision": 0.6942857142857143,
+        "recall": 0.7431192660550459,
+        "f1": 0.7178729689807977,
+        "support": 327
+      },
+      "sad": {
+        "precision": 0.806060606060606,
+        "recall": 0.6751269035532995,
+        "f1": 0.7348066298342542,
+        "support": 197
+      },
+      "neutral": {
+        "precision": 0.6932153392330384,
+        "recall": 0.649171270718232,
+        "f1": 0.6704707560627675,
+        "support": 362
+      }
+    },
+    "confusion_matrix": [
+      [
+        124,
+        3,
+        0,
+        10
+      ],
+      [
+        18,
+        243,
+        14,
+        52
+      ],
+      [
+        8,
+        14,
+        133,
+        42
+      ],
+      [
+        19,
+        90,
+        18,
+        235
+      ]
+    ]
+  }
+}
