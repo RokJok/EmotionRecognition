@@ -1,10 +1,14 @@
 """Fusion stage F3: train each method's F2b choice on every fold and score the test set once.
 
-For every (dataset, method) in f2b_selected.yaml and every fold (IEMOCAP 5 sessions x 3 seeds, MELD 3 seeds) this
+For every (dataset, system) in f2b_selected.yaml and every fold (IEMOCAP 5 sessions x 3 seeds, MELD 3 seeds) this
 trains with early stopping on validation, then writes a run folder in the format of the F0 and F1 runs
 (config_resolved.yaml, evaluation/{val,test}/predictions.csv, model.pt), so paired_bootstrap.py and the summaries
 read it unchanged. One JSON line per run goes to runs_<shard>.jsonl; finished runs are skipped on a restart.
 status_<shard>.json is rewritten after every epoch for scripts/watch_runs.py.
+
+A system is named by its key in the --selected file; its fusion method is the key too, unless the config names
+another in a "method" field. F4 reuses this runner that way: --selected configs/fus_f4_ablations.yaml, keyed by
+ablation name (for example concat_aux0.3), with --stage, --prefix and --output_dir set to F4's.
 """
 from __future__ import annotations
 
@@ -38,36 +42,50 @@ FOLDS = {"iemocap": {"groups": ["1", "2", "3", "4", "5"], "seeds": [13, 42, 123]
 
 
 def list_runs(selected: dict) -> list[tuple]:
-    """Every (dataset, group, seed, method, config), fold by fold, so a fold's inputs are loaded once."""
+    """Every (dataset, group, seed, system, config), fold by fold, so a fold's inputs are loaded once."""
     return [
-        (dataset, group, seed, method, selected[dataset][method])
+        (dataset, group, seed, system, selected[dataset][system])
         for dataset, spec in FOLDS.items() if dataset in selected for seed in spec["seeds"] for group in spec["groups"]
-        for method in selected[dataset]
+        for system in selected[dataset]
     ]
+
+
+def head_config(selected: dict) -> dict:
+    """The hyperparameters the model sees: the selected config without its bookkeeping fields."""
+    return {name: value for name, value in selected.items() if name not in ("id", "encoders", "method")}
 
 
 def write_json_atomic(payload: dict, path: Path) -> None:
     temporary = path.with_suffix(f".tmp{os.getpid()}")
     temporary.write_text(json.dumps(payload), encoding="utf-8")
-    temporary.replace(path)
+    # On Windows the replace fails while a reader (the dashboard) has the file open, so retry briefly.
+    for attempt in range(20):
+        try:
+            temporary.replace(path)
+            return
+        except PermissionError:
+            time.sleep(0.05)
+    raise PermissionError(f"Could not replace {path}")
 
 
-def write_run(output_dir: Path, dataset: str, group: str, seed: int, method: str, frozen: dict, fold, model, result: dict) -> tuple[Path, dict]:
+def write_run(output_dir: Path, dataset: str, group: str, seed: int, system: str, selected: dict, fold, model, result: dict,
+              stage: str = STAGE, prefix: str = "fus_f3") -> tuple[Path, dict]:
     """Write the run folder and return it with the test scores for the JSON line."""
+    method = selected.get("method", system)
     group_part = f"test_session_{group}" if dataset == "iemocap" else f"test_split_{group}"
-    candidate = f"fus_f3_{dataset}_{method}"
+    candidate = f"{prefix}_{dataset}_{system}"
     run_dir = output_dir / f"{candidate}_seed_{seed}_{group_part}"
     (run_dir / "evaluation").mkdir(parents=True, exist_ok=True)
     audio_config = yaml.safe_load((Path(fold.audio_run_dir) / "config_resolved.yaml").read_text(encoding="utf-8"))
     config = {
-        "experiment": {"run_name": run_dir.name, "candidate_name": candidate, "stage": STAGE, "seed": seed},
+        "experiment": {"run_name": run_dir.name, "candidate_name": candidate, "stage": stage, "seed": seed},
         "dataset": {"name": dataset, "display_name": audio_config["dataset"].get("display_name"), "classes": list(fold.classes)},
         "split": audio_config["split"],
-        "model": {"name": method, "audio_run": str(fold.audio_run_dir), "text_run": str(fold.text_run_dir), **frozen},
+        "model": {"name": method, "audio_run": str(fold.audio_run_dir), "text_run": str(fold.text_run_dir), **selected},
     }
     (run_dir / "config_resolved.yaml").write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
-    torch.save({"model_state": model.state_dict(), "method": method, "config": frozen}, run_dir / "model.pt")
-    downsampling = int(frozen["audio_downsampling"]) if method == "xatt" else None
+    torch.save({"model_state": model.state_dict(), "method": method, "config": head_config(selected), "encoders": selected["encoders"]}, run_dir / "model.pt")
+    downsampling = int(selected["audio_downsampling"]) if method == "xatt" else None
     scores = {}
     for split in ("val", "test"):
         data = fold.splits[split]
@@ -103,8 +121,8 @@ class fold_info:  # the attributes _summary_row reads
 class Status:
     """Rewrites status_<shard>.json after every epoch, for the dashboard."""
 
-    def __init__(self, path: Path, shard: str, total: int, done: int):
-        self.path, self.base = path, {"stage": STAGE, "shard": shard, "pid": os.getpid(), "shard_runs": total, "done_at_start": done}
+    def __init__(self, path: Path, shard: str, total: int, done: int, stage: str = STAGE):
+        self.path, self.base = path, {"stage": stage, "shard": shard, "pid": os.getpid(), "shard_runs": total, "done_at_start": done}
         self.current: dict = {}
 
     def start(self, number: int, pending: int, key: tuple, method: str, encoders: str) -> None:
@@ -117,7 +135,10 @@ class Status:
         self.write(state="training", epoch=epoch, best_val_uar=round(best, 4), stale=stale)
 
     def write(self, **fields) -> None:
-        write_json_atomic({**self.base, **self.current, **fields, "updated": time.time()}, self.path)
+        try:
+            write_json_atomic({**self.base, **self.current, **fields, "updated": time.time()}, self.path)
+        except OSError as error:  # the dashboard is optional; never let it stop a run
+            print(f"status not written: {error}", flush=True)
 
 
 def main() -> None:
@@ -125,6 +146,8 @@ def main() -> None:
     parser.add_argument("--selected", type=Path, default=ROOT / "outputs" / "fus_f2b" / "f2b_selected.yaml")
     parser.add_argument("--cache_root", type=Path, default=ROOT / "outputs" / "_fusion_cache")
     parser.add_argument("--output_dir", type=Path, default=ROOT / "outputs" / "fus_f3")
+    parser.add_argument("--stage", default=STAGE, help="Stage name written to each run's config.")
+    parser.add_argument("--prefix", default="fus_f3", help="Run folders are named <prefix>_<dataset>_<system>_seed_...")
     parser.add_argument("--datasets", nargs="+")
     parser.add_argument("--methods", nargs="+")
     parser.add_argument("--seeds", nargs="+", type=int)
@@ -145,15 +168,14 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     torch.backends.cudnn.deterministic, torch.backends.cudnn.benchmark = True, False  # as in F0
     keep_awake()
-    status = Status(args.output_dir / f"status_{shard}of{shards}.json", f"{shard}/{shards}", len(runs), len(finished))
+    status = Status(args.output_dir / f"status_{shard}of{shards}.json", f"{shard}/{shards}", len(runs), len(finished), args.stage)
     print(f"{len(pending)} of {len(runs)} runs to do", flush=True)
 
     fold_key, folds, audio_inputs = None, {}, {}
     with (args.output_dir / f"runs_{shard}of{shards}.jsonl").open("a", encoding="utf-8") as output:
-        for number, (dataset, group, seed, method, selected) in enumerate(pending, start=1):
-            frozen = {name: value for name, value in selected.items() if name not in ("id", "encoders")}
-            encoders = selected["encoders"]
-            status.start(number, len(pending), (dataset, group, seed), method, encoders)
+        for number, (dataset, group, seed, system, selected) in enumerate(pending, start=1):
+            frozen, method, encoders = head_config(selected), selected.get("method", system), selected["encoders"]
+            status.start(number, len(pending), (dataset, group, seed), system, encoders)
             if fold_key != (dataset, group, seed):
                 folds, fold_key = {}, (dataset, group, seed)  # frees the previous fold
             if encoders not in folds:
@@ -170,13 +192,14 @@ def main() -> None:
             train = train_finetuned if encoders == "finetuned" else train_head
             model, result = train(method, frozen, fold, seed, on_epoch=status.epoch)
             status.write(state="evaluating")
-            run_dir, scores = write_run(args.output_dir, dataset, group, seed, method, selected, fold, model, result)
-            row = {"dataset": dataset, "group": group, "seed": seed, "method": method, "config_id": selected["id"], "encoders": encoders,
+            run_dir, scores = write_run(args.output_dir, dataset, group, seed, system, selected, fold, model, result, args.stage, args.prefix)
+            # "method" holds the system name, so the dashboard shows each ablation on its own row.
+            row = {"dataset": dataset, "group": group, "seed": seed, "method": system, "fusion_method": method, "config_id": selected["id"], "encoders": encoders,
                    "config": frozen, "run_dir": str(run_dir), **{k: v for k, v in result.items() if k != "history"},
                    "test": scores["test"], "test_uar": scores["test"]["uar"], "history": result["history"]}
             output.write(json.dumps(row) + "\n")
             output.flush()
-            print(f"{time.strftime('%H:%M')} [{number}/{len(pending)}] {dataset} {group} {seed} {method} ({encoders}): val_uar={result['val_uar']:.4f} "
+            print(f"{time.strftime('%H:%M')} [{number}/{len(pending)}] {dataset} {group} {seed} {system} ({encoders}): val_uar={result['val_uar']:.4f} "
                   f"test_uar={scores['test']['uar']:.4f} best={result['best_epoch']}/{result['epochs']} {result['seconds']:.0f}s", flush=True)
     status.current = {}
     status.write(state="finished")

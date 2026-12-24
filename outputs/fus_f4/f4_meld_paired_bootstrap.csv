@@ -1,0 +1,4 @@
+dataset,system,reference,uar_system,uar_reference,uar_diff,ci_low,ci_high,p_value,p_holm,significant_holm_05,resamples
+meld,lmf_md0.1,lmf,0.375143,0.373535,0.00160715,-0.00283989,0.00600988,0.467753,1,False,10000
+meld,lmf_finetuned,lmf,0.371866,0.373535,-0.0016692,-0.0093636,0.00614706,0.679532,1,False,10000
+meld,lmf_finetuned_aux0.3,lmf,0.373898,0.373535,0.000362502,-0.00721662,0.00818681,0.925707,1,False,10000

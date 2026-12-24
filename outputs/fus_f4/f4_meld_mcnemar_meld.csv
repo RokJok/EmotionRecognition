@@ -1,0 +1,10 @@
+dataset,system,reference,test_group,seed,only_system_correct,only_reference_correct,accuracy_diff,p_value
+meld,lmf_md0.1,lmf,official,13,70,63,0.00268199,0.603046
+meld,lmf_md0.1,lmf,official,42,66,49,0.00651341,0.13535
+meld,lmf_md0.1,lmf,official,123,42,32,0.00383142,0.295413
+meld,lmf_finetuned,lmf,official,13,119,97,0.00842912,0.152877
+meld,lmf_finetuned,lmf,official,42,73,117,-0.0168582,0.00173787
+meld,lmf_finetuned,lmf,official,123,123,113,0.00383142,0.558068
+meld,lmf_finetuned_aux0.3,lmf,official,13,129,90,0.0149425,0.0100727
+meld,lmf_finetuned_aux0.3,lmf,official,42,67,117,-0.0191571,0.000280622
+meld,lmf_finetuned_aux0.3,lmf,official,123,113,113,0,1

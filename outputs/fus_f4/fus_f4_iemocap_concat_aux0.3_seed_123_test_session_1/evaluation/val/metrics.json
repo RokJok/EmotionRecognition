@@ -1,0 +1,64 @@
+{
+  "split": "val",
+  "model_name": "concat",
+  "loss": 1.1062289467598312,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f4\\fus_f4_iemocap_concat_aux0.3_seed_123_test_session_1\\config_resolved.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f4\\fus_f4_iemocap_concat_aux0.3_seed_123_test_session_1\\model.pt",
+  "metrics": {
+    "accuracy": 0.696969696969697,
+    "uar": 0.7304678473283849,
+    "macro_f1": 0.7069288398130265,
+    "per_class": {
+      "angry": {
+        "precision": 0.6759776536312849,
+        "recall": 0.8832116788321168,
+        "f1": 0.7658227848101266,
+        "support": 137
+      },
+      "happy": {
+        "precision": 0.6767955801104972,
+        "recall": 0.7492354740061162,
+        "f1": 0.7111756168359942,
+        "support": 327
+      },
+      "sad": {
+        "precision": 0.7009803921568627,
+        "recall": 0.7258883248730964,
+        "f1": 0.713216957605985,
+        "support": 197
+      },
+      "neutral": {
+        "precision": 0.7338129496402878,
+        "recall": 0.56353591160221,
+        "f1": 0.6375,
+        "support": 362
+      }
+    },
+    "confusion_matrix": [
+      [
+        121,
+        4,
+        3,
+        9
+      ],
+      [
+        27,
+        245,
+        19,
+        36
+      ],
+      [
+        5,
+        20,
+        143,
+        29
+      ],
+      [
+        26,
+        93,
+        39,
+        204
+      ]
+    ]
+  }
+}

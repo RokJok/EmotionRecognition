@@ -1,0 +1,73 @@
+# Written by scripts/make_fusion_f4_configs.py. Best F3 method on validation UAR: iemocap concat, meld lmf
+iemocap:
+  concat_aux0.3:
+    encoders: finetuned
+    id: concat_10_aux0.0__aux0.3
+    lr: 0.0005
+    weight_decay: 0.001
+    dropout: 0.3
+    modality_dropout: 0.1
+    hidden_dim: 128
+    num_layers: 2
+    batch_size: 16
+    aux_weight: 0.3
+    method: concat
+  concat_md0.0:
+    encoders: finetuned
+    id: concat_10_aux0.0__md0.0
+    lr: 0.0005
+    weight_decay: 0.001
+    dropout: 0.3
+    modality_dropout: 0.0
+    hidden_dim: 128
+    num_layers: 2
+    batch_size: 16
+    aux_weight: 0.0
+    method: concat
+  concat_frozen:
+    encoders: frozen
+    id: concat_10_aux0.0__frozen
+    lr: 0.0005
+    weight_decay: 0.001
+    dropout: 0.3
+    modality_dropout: 0.1
+    hidden_dim: 128
+    num_layers: 2
+    batch_size: 32
+    method: concat
+meld:
+  lmf_md0.1:
+    encoders: frozen
+    id: lmf_12__md0.1
+    lr: 0.0002
+    weight_decay: 0.0001
+    dropout: 0.5
+    modality_dropout: 0.1
+    rank: 8
+    output_dim: 64
+    batch_size: 32
+    method: lmf
+  lmf_finetuned:
+    encoders: finetuned
+    id: lmf_12__finetuned
+    lr: 0.0002
+    weight_decay: 0.0001
+    dropout: 0.5
+    modality_dropout: 0.0
+    rank: 8
+    output_dim: 64
+    batch_size: 16
+    aux_weight: 0.0
+    method: lmf
+  lmf_finetuned_aux0.3:
+    encoders: finetuned
+    id: lmf_12__finetuned_aux0.3
+    lr: 0.0002
+    weight_decay: 0.0001
+    dropout: 0.5
+    modality_dropout: 0.0
+    rank: 8
+    output_dim: 64
+    batch_size: 16
+    aux_weight: 0.3
+    method: lmf

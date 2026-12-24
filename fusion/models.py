@@ -22,9 +22,18 @@ class FusionHead(nn.Module):
         self.audio_norm = nn.LayerNorm(audio_dim)
         self.text_norm = nn.LayerNorm(text_dim)
         self.modality_dropout = float(config["modality_dropout"])
+        # Missing-modality tests (F4): "audio" or "text" zeroes that modality for every sample, exactly where
+        # modality dropout zeroes it during training.
+        self.zero_modality: str | None = None
 
     def normalise(self, audio: torch.Tensor, text: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         audio, text = self.audio_norm(audio), self.text_norm(text)
+        if self.zero_modality == "audio":
+            audio = torch.zeros_like(audio)
+        elif self.zero_modality == "text":
+            text = torch.zeros_like(text)
+        elif self.zero_modality is not None:
+            raise ValueError(f"zero_modality must be audio, text or None, not {self.zero_modality!r}")
         keep = modality_keep_masks(len(audio), self.modality_dropout, self.training, audio.device)
         if keep is not None:
             shape = (-1,) + (1,) * (audio.dim() - 1)
