@@ -1,0 +1,64 @@
+{
+  "split": "val",
+  "model_name": "xatt",
+  "loss": 0.9578250135483644,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f3\\fus_f3_iemocap_xatt_seed_42_test_session_3\\config_resolved.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f3\\fus_f3_iemocap_xatt_seed_42_test_session_3\\model.pt",
+  "metrics": {
+    "accuracy": 0.7245392822502424,
+    "uar": 0.7249802165885624,
+    "macro_f1": 0.7141291501569853,
+    "per_class": {
+      "angry": {
+        "precision": 0.8145896656534954,
+        "recall": 0.8195718654434251,
+        "f1": 0.8170731707317073,
+        "support": 327
+      },
+      "happy": {
+        "precision": 0.7069486404833837,
+        "recall": 0.7722772277227723,
+        "f1": 0.7381703470031545,
+        "support": 303
+      },
+      "sad": {
+        "precision": 0.6764705882352942,
+        "recall": 0.8041958041958042,
+        "f1": 0.7348242811501597,
+        "support": 143
+      },
+      "neutral": {
+        "precision": 0.6467661691542289,
+        "recall": 0.5038759689922481,
+        "f1": 0.5664488017429193,
+        "support": 258
+      }
+    },
+    "confusion_matrix": [
+      [
+        268,
+        24,
+        8,
+        27
+      ],
+      [
+        24,
+        234,
+        16,
+        29
+      ],
+      [
+        5,
+        8,
+        115,
+        15
+      ],
+      [
+        32,
+        65,
+        31,
+        130
+      ]
+    ]
+  }
+}

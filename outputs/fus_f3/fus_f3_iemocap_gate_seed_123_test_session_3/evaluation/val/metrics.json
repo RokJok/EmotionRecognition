@@ -1,0 +1,64 @@
+{
+  "split": "val",
+  "model_name": "gate",
+  "loss": 0.9949518016347437,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f3\\fus_f3_iemocap_gate_seed_123_test_session_3\\config_resolved.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f3\\fus_f3_iemocap_gate_seed_123_test_session_3\\model.pt",
+  "metrics": {
+    "accuracy": 0.7129000969932104,
+    "uar": 0.7178716724883498,
+    "macro_f1": 0.7106751763972139,
+    "per_class": {
+      "angry": {
+        "precision": 0.8116883116883117,
+        "recall": 0.764525993883792,
+        "f1": 0.7874015748031497,
+        "support": 327
+      },
+      "happy": {
+        "precision": 0.6694677871148459,
+        "recall": 0.7887788778877888,
+        "f1": 0.7242424242424242,
+        "support": 303
+      },
+      "sad": {
+        "precision": 0.740506329113924,
+        "recall": 0.8181818181818182,
+        "f1": 0.7774086378737541,
+        "support": 143
+      },
+      "neutral": {
+        "precision": 0.6201923076923077,
+        "recall": 0.5,
+        "f1": 0.5536480686695279,
+        "support": 258
+      }
+    },
+    "confusion_matrix": [
+      [
+        250,
+        32,
+        13,
+        32
+      ],
+      [
+        27,
+        239,
+        7,
+        30
+      ],
+      [
+        3,
+        6,
+        117,
+        17
+      ],
+      [
+        28,
+        80,
+        21,
+        129
+      ]
+    ]
+  }
+}

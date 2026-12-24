@@ -51,19 +51,22 @@ def classification_scores(labels: torch.Tensor, predictions: torch.Tensor, num_c
     }
 
 
-def train_head(method: str, config: dict, fold, seed: int) -> tuple[nn.Module, dict]:
+def train_head(method: str, config: dict, fold, seed: int, on_epoch=None) -> tuple[nn.Module, dict]:
     """Return the head with the best validation UAR and a summary of the run."""
     started = time.perf_counter()
     set_seed(seed)
     model = build_fusion_head(method, fold, config).to(fold.splits["train"].labels.device)
     optimizer = torch.optim.Adam(model.parameters(), lr=float(config["lr"]), weight_decay=float(config["weight_decay"]))
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode="max", **SCHEDULER)
-    result = fit(model, optimizer, scheduler, method, config, fold, lambda outputs, labels, criterion: criterion(outputs["logits"], labels))
+    result = fit(model, optimizer, scheduler, method, config, fold, lambda outputs, labels, criterion: criterion(outputs["logits"], labels), on_epoch=on_epoch)
     return model, {**result, "seconds": round(time.perf_counter() - started, 2)}
 
 
-def fit(model: nn.Module, optimizer, scheduler, method: str, config: dict, fold, loss_function, use_amp: bool = False, eval_batch_size: int = 256) -> dict:
-    """Train with early stopping on validation UAR and leave the best weights in `model`."""
+def fit(model: nn.Module, optimizer, scheduler, method: str, config: dict, fold, loss_function, use_amp: bool = False, eval_batch_size: int = 256, on_epoch=None) -> dict:
+    """Train with early stopping on validation UAR and leave the best weights in `model`.
+
+    `on_epoch(epoch, train_loss, val_uar, best_val_uar, epochs_without_improvement)` is called after every epoch.
+    """
     train, val, num_classes = fold.splits["train"], fold.splits["val"], len(fold.classes)
     downsampling = int(config["audio_downsampling"]) if method == "xatt" else None
     criterion = nn.CrossEntropyLoss(weight=balanced_class_weights(train.labels, num_classes))
@@ -94,8 +97,10 @@ def fit(model: nn.Module, optimizer, scheduler, method: str, config: dict, fold,
             best, best_state, stale = {**scores, "epoch": epoch}, copy.deepcopy(model.state_dict()), 0
         else:
             stale += 1
-            if stale >= PATIENCE:
-                break
+        if on_epoch is not None:
+            on_epoch(epoch, train_loss, scores["uar"], best["uar"], stale)
+        if stale >= PATIENCE:
+            break
     model.load_state_dict(best_state)
     return {
         "val_uar": best["uar"],

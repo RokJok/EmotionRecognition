@@ -1,0 +1,121 @@
+{
+  "split": "test",
+  "model_name": "concat",
+  "loss": 1.4934066697807888,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f3\\fus_f3_meld_concat_seed_42_test_split_official\\config_resolved.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f3\\fus_f3_meld_concat_seed_42_test_split_official\\model.pt",
+  "metrics": {
+    "accuracy": 0.47739463601532567,
+    "uar": 0.37259754857675487,
+    "macro_f1": 0.3408574907169936,
+    "per_class": {
+      "anger": {
+        "precision": 0.3381294964028777,
+        "recall": 0.40869565217391307,
+        "f1": 0.3700787401574803,
+        "support": 345
+      },
+      "disgust": {
+        "precision": 0.10606060606060606,
+        "recall": 0.10294117647058823,
+        "f1": 0.1044776119402985,
+        "support": 68
+      },
+      "fear": {
+        "precision": 0.0670391061452514,
+        "recall": 0.24,
+        "f1": 0.10480349344978165,
+        "support": 50
+      },
+      "joy": {
+        "precision": 0.40606060606060607,
+        "recall": 0.5,
+        "f1": 0.44816053511705684,
+        "support": 402
+      },
+      "neutral": {
+        "precision": 0.7599544937428896,
+        "recall": 0.5318471337579618,
+        "f1": 0.6257611241217799,
+        "support": 1256
+      },
+      "sadness": {
+        "precision": 0.25149700598802394,
+        "recall": 0.20192307692307693,
+        "f1": 0.224,
+        "support": 208
+      },
+      "surprise": {
+        "precision": 0.42997542997543,
+        "recall": 0.6227758007117438,
+        "f1": 0.5087209302325582,
+        "support": 281
+      }
+    },
+    "confusion_matrix": [
+      [
+        141,
+        12,
+        26,
+        58,
+        37,
+        17,
+        54
+      ],
+      [
+        21,
+        7,
+        3,
+        4,
+        23,
+        3,
+        7
+      ],
+      [
+        12,
+        1,
+        12,
+        5,
+        10,
+        4,
+        6
+      ],
+      [
+        55,
+        4,
+        23,
+        201,
+        66,
+        13,
+        40
+      ],
+      [
+        116,
+        33,
+        88,
+        165,
+        668,
+        82,
+        104
+      ],
+      [
+        37,
+        4,
+        22,
+        28,
+        54,
+        42,
+        21
+      ],
+      [
+        35,
+        5,
+        5,
+        34,
+        21,
+        6,
+        175
+      ]
+    ]
+  }
+}

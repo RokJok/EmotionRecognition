@@ -90,16 +90,16 @@ class LiveSplit(PairedSplit):
 
 
 class LiveFold:
-    """Train and validation inputs of one fold plus its two F0 encoders. The test split is not loaded."""
+    """Inputs of one fold plus its two F0 encoders. By default the test split is not loaded (F2b); F3 asks for it."""
 
-    def __init__(self, cache_root: Path, dataset: str, group: str, seed: int, device: torch.device, audio_inputs: dict):
+    def __init__(self, cache_root: Path, dataset: str, group: str, seed: int, device: torch.device, audio_inputs: dict, splits=("train", "val")):
         directory = fold_dir(cache_root, dataset, group, seed)
         audio, text, tokens = (torch.load(directory / name, map_location="cpu") for name in ("audio.pt", "text.pt", "text_inputs.pt"))
         if audio["classes"] != text["classes"]:
             raise ValueError(f"Class order differs in {directory}")
         self.classes = audio["classes"]
         store = SequenceStore(audio_inputs["sequence"].to(device), audio_inputs["offsets"].to(device))
-        self.splits = {split: LiveSplit(audio[split], text[split], audio_inputs, store, tokens[split], device) for split in ("train", "val")}
+        self.splits = {split: LiveSplit(audio[split], text[split], audio_inputs, store, tokens[split], device) for split in splits}
         self.audio_dim, self.text_dim = audio["train"]["embedding"].shape[1], text["train"]["embedding"].shape[1]
         self.audio_sequence_dim, self.text_sequence_dim = audio["train"]["sequence"].shape[1], text["train"]["sequence"].shape[1]
         self.audio_encoder, audio_config = load_encoder(audio["run_dir"], "audio", len(self.classes))
@@ -157,7 +157,7 @@ class FinetunedFusion(nn.Module):
         return {"logits": fused["logits"], "audio_logits": audio_out["logits"].float(), "text_logits": text_out["logits"].float()}
 
 
-def train_finetuned(method: str, config: dict, fold: LiveFold, seed: int) -> tuple[nn.Module, dict]:
+def train_finetuned(method: str, config: dict, fold: LiveFold, seed: int, on_epoch=None) -> tuple[nn.Module, dict]:
     """Loss = CE(fused) + aux_weight * (CE(audio) + CE(text)); encoders learn at 0.1x the head's learning rate."""
     started = time.perf_counter()
     set_seed(seed)
@@ -176,5 +176,5 @@ def train_finetuned(method: str, config: dict, fold: LiveFold, seed: int) -> tup
             loss = loss + aux_weight * (criterion(outputs["audio_logits"], labels) + criterion(outputs["text_logits"], labels))
         return loss
 
-    result = fit(model, optimizer, scheduler, method, config, fold, loss_function, use_amp=device.type == "cuda", eval_batch_size=EVAL_BATCH_SIZE)
+    result = fit(model, optimizer, scheduler, method, config, fold, loss_function, use_amp=device.type == "cuda", eval_batch_size=EVAL_BATCH_SIZE, on_epoch=on_epoch)
     return model, {**result, "f0_gap": round(fold.f0_gap, 6), "seconds": round(time.perf_counter() - started, 2)}

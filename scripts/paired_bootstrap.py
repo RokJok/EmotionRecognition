@@ -19,6 +19,7 @@ unimodal F0 models and the equal-weight same-modality two-seed controls. For oth
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
 import numpy as np
@@ -54,7 +55,7 @@ def load_systems(run_dirs: list[Path], wanted: list[str]) -> dict[str, dict[str,
             if not candidate:
                 continue
             dataset = DATASET_ALIASES.get(config["dataset"]["name"], config["dataset"]["name"])
-            name = SYSTEM_ALIASES.get(candidate, candidate.removeprefix(f"fus_f1_{dataset}_"))
+            name = SYSTEM_ALIASES.get(candidate, re.sub(rf"^fus_f\d+_{dataset}_", "", candidate))
             if name not in wanted:
                 continue
             key = (str(config["split"]["test_group"]), int(config["experiment"]["seed"]))

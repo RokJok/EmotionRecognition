@@ -1,0 +1,46 @@
+experiment:
+  run_name: fus_f3_iemocap_xatt_seed_42_test_session_2
+  candidate_name: fus_f3_iemocap_xatt
+  stage: fus_f3_final
+  seed: 42
+dataset:
+  name: iemocap
+  display_name: IEMOCAP
+  classes:
+  - angry
+  - happy
+  - sad
+  - neutral
+split:
+  mode: group_holdout
+  group_by: session
+  group_label: session
+  selector_label: Test session
+  test_group: 2
+  selectable_groups:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  validation_strategy: nested_group
+  val_ratio: 0.1
+  stratify: true
+model:
+  name: xatt
+  audio_run: C:\Users\RokJok\Desktop\MyStuff\Magic\EmotionRecognition\outputs\fus_f0\fus_f0_iemocap_audio_iemocap_cnn_transformer_seed_42_test_session_2
+  text_run: C:\Users\RokJok\Desktop\MyStuff\Magic\EmotionRecognition\TextEmotionRecognition\outputs\fus_f0\fus_f0_iemocap_text_iemocap_text_bigru_mha_seed_42_test_session_2
+  encoders: finetuned
+  id: xatt_15_aux0.3
+  lr: 0.0002
+  weight_decay: 0.0001
+  dropout: 0.5
+  modality_dropout: 0.1
+  d_model: 64
+  num_heads: 2
+  num_layers: 2
+  audio_downsampling: 4
+  direction: both
+  pooling: mean_max
+  batch_size: 16
+  aux_weight: 0.3

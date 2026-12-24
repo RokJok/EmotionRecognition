@@ -1,0 +1,41 @@
+experiment:
+  run_name: fus_f3_meld_gate_seed_123_test_split_official
+  candidate_name: fus_f3_meld_gate
+  stage: fus_f3_final
+  seed: 123
+dataset:
+  name: meld
+  display_name: MELD
+  classes:
+  - anger
+  - disgust
+  - fear
+  - joy
+  - neutral
+  - sadness
+  - surprise
+split:
+  mode: predefined
+  split_field: split
+  train_value: train
+  val_value: dev
+  test_value: test
+  group_label: split
+  selector_label: Official split
+  selectable_groups:
+  - official
+  test_group: official
+model:
+  name: gate
+  audio_run: C:\Users\RokJok\Desktop\MyStuff\Magic\EmotionRecognition\outputs\ser_s3_final_meld_meld_cnn_transformer_seed_123_test_split_official
+  text_run: C:\Users\RokJok\Desktop\MyStuff\Magic\EmotionRecognition\TextEmotionRecognition\outputs\fus_f0\fus_f0_meld_meld_bigru_mha_seed_123_test_split_official
+  encoders: finetuned
+  id: gate_14_aux0.0
+  lr: 0.0005
+  weight_decay: 0.001
+  dropout: 0.2
+  modality_dropout: 0.1
+  hidden_dim: 64
+  gate: vector
+  batch_size: 16
+  aux_weight: 0.0

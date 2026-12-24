@@ -1,0 +1,64 @@
+{
+  "split": "val",
+  "model_name": "lmf",
+  "loss": 1.576423807514827,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f3\\fus_f3_iemocap_lmf_seed_123_test_session_2\\config_resolved.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f3\\fus_f3_iemocap_lmf_seed_123_test_session_2\\model.pt",
+  "metrics": {
+    "accuracy": 0.6550825369244135,
+    "uar": 0.6580504664392984,
+    "macro_f1": 0.6600995832128009,
+    "per_class": {
+      "angry": {
+        "precision": 0.7304347826086957,
+        "recall": 0.7,
+        "f1": 0.7148936170212766,
+        "support": 240
+      },
+      "happy": {
+        "precision": 0.6116504854368932,
+        "recall": 0.6608391608391608,
+        "f1": 0.6352941176470588,
+        "support": 286
+      },
+      "sad": {
+        "precision": 0.7352941176470589,
+        "recall": 0.6557377049180327,
+        "f1": 0.6932409012131716,
+        "support": 305
+      },
+      "neutral": {
+        "precision": 0.5794117647058824,
+        "recall": 0.615625,
+        "f1": 0.5969696969696969,
+        "support": 320
+      }
+    },
+    "confusion_matrix": [
+      [
+        168,
+        35,
+        6,
+        31
+      ],
+      [
+        15,
+        189,
+        26,
+        56
+      ],
+      [
+        13,
+        36,
+        200,
+        56
+      ],
+      [
+        34,
+        49,
+        40,
+        197
+      ]
+    ]
+  }
+}

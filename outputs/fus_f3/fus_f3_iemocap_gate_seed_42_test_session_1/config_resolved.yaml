@@ -1,0 +1,42 @@
+experiment:
+  run_name: fus_f3_iemocap_gate_seed_42_test_session_1
+  candidate_name: fus_f3_iemocap_gate
+  stage: fus_f3_final
+  seed: 42
+dataset:
+  name: iemocap
+  display_name: IEMOCAP
+  classes:
+  - angry
+  - happy
+  - sad
+  - neutral
+split:
+  mode: group_holdout
+  group_by: session
+  group_label: session
+  selector_label: Test session
+  test_group: 1
+  selectable_groups:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  validation_strategy: nested_group
+  val_ratio: 0.1
+  stratify: true
+model:
+  name: gate
+  audio_run: C:\Users\RokJok\Desktop\MyStuff\Magic\EmotionRecognition\outputs\fus_f0\fus_f0_iemocap_audio_iemocap_cnn_transformer_seed_42_test_session_1
+  text_run: C:\Users\RokJok\Desktop\MyStuff\Magic\EmotionRecognition\TextEmotionRecognition\outputs\fus_f0\fus_f0_iemocap_text_iemocap_text_bigru_mha_seed_42_test_session_1
+  encoders: finetuned
+  id: gate_00_aux0.0
+  lr: 0.0005
+  weight_decay: 0.001
+  dropout: 0.2
+  modality_dropout: 0.0
+  hidden_dim: 256
+  gate: vector
+  batch_size: 16
+  aux_weight: 0.0
