@@ -12,6 +12,10 @@ the two joined, then a linear projection to hidden_dim with ReLU and dropout. Co
   "no context" token is always in the memory, so attention never runs over an empty set.
 
 context_dropout hides whole context turns during training, each with that probability.
+
+input_norm (F5d): "layer" (default, the F5a-F5c models) or "standard": each input value is standardised with a fixed
+mean and standard deviation, set by fit_standardisation from the turns the model is trained on. Used for probability
+inputs, where a LayerNorm would remove how confident the encoder was.
 """
 from __future__ import annotations
 
@@ -23,16 +27,37 @@ from fusion.models import CrossAttentionBlock
 
 CONTEXT_MODELS = ("ctx_none", "ctx_gru", "ctx_attn")
 MODALITIES = ("both", "text", "audio")
+INPUT_NORMS = ("layer", "standard")
+
+
+class Standardise(nn.Module):
+    """(x - mean) / sd with a fixed mean and sd, stored as buffers so they are saved with the model."""
+
+    def __init__(self, width: int):
+        super().__init__()
+        self.register_buffer("mean", torch.zeros(width))
+        self.register_buffer("sd", torch.ones(width))
+
+    @torch.no_grad()
+    def fit(self, values: torch.Tensor) -> None:
+        self.mean.copy_(values.mean(0))
+        self.sd.copy_(values.std(0, unbiased=False).clamp_min(1e-6))
+
+    def forward(self, values: torch.Tensor) -> torch.Tensor:
+        return (values - self.mean) / self.sd
 
 
 class TurnEncoder(nn.Module):
-    def __init__(self, audio_dim: int, text_dim: int, hidden: int, dropout: float, modalities: str):
+    def __init__(self, audio_dim: int, text_dim: int, hidden: int, dropout: float, modalities: str, input_norm: str = "layer"):
         super().__init__()
         if modalities not in MODALITIES:
             raise ValueError(f"modalities must be one of {MODALITIES}, not {modalities!r}")
-        self.modalities = modalities
-        self.audio_norm = nn.LayerNorm(audio_dim) if modalities != "text" else None
-        self.text_norm = nn.LayerNorm(text_dim) if modalities != "audio" else None
+        if input_norm not in INPUT_NORMS:
+            raise ValueError(f"input_norm must be one of {INPUT_NORMS}, not {input_norm!r}")
+        self.modalities, self.input_norm = modalities, input_norm
+        norm = nn.LayerNorm if input_norm == "layer" else Standardise
+        self.audio_norm = norm(audio_dim) if modalities != "text" else None
+        self.text_norm = norm(text_dim) if modalities != "audio" else None
         width = (audio_dim if self.audio_norm else 0) + (text_dim if self.text_norm else 0)
         self.projection = nn.Sequential(nn.Linear(width, hidden), nn.ReLU(), nn.Dropout(dropout))
 
@@ -44,12 +69,21 @@ class TurnEncoder(nn.Module):
             parts.append(self.text_norm(text))
         return self.projection(torch.cat(parts, dim=-1))
 
+    def fit_standardisation(self, audio: torch.Tensor, text: torch.Tensor) -> None:
+        """Set the fixed mean and sd from the training turns. Does nothing with input_norm "layer"."""
+        if self.input_norm != "standard":
+            return
+        if self.audio_norm is not None:
+            self.audio_norm.fit(audio)
+        if self.text_norm is not None:
+            self.text_norm.fit(text)
+
 
 class ContextModel(nn.Module):
     def __init__(self, audio_dim: int, text_dim: int, num_classes: int, config: dict, uses_context: bool):
         super().__init__()
         hidden, dropout = int(config["hidden_dim"]), float(config["dropout"])
-        self.turn = TurnEncoder(audio_dim, text_dim, hidden, dropout, config.get("modalities", "both"))
+        self.turn = TurnEncoder(audio_dim, text_dim, hidden, dropout, config.get("modalities", "both"), config.get("input_norm", "layer"))
         self.uses_context = uses_context
         self.context_dropout = float(config.get("context_dropout", 0.0)) if uses_context else 0.0
         if uses_context:

@@ -1,0 +1,43 @@
+experiment:
+  run_name: fus_f5d_iemocap_none_val_prob_seed_42_test_session_1
+  candidate_name: fus_f5d_iemocap_none_val_prob
+  stage: fus_f5d_unseen_turns
+  seed: 42
+dataset:
+  name: iemocap
+  display_name: IEMOCAP
+  classes:
+  - angry
+  - happy
+  - sad
+  - neutral
+split:
+  mode: group_holdout
+  group_by: session
+  group_label: session
+  selector_label: Test session
+  test_group: 1
+  selectable_groups:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  validation_strategy: nested_group
+  val_ratio: 0.1
+  stratify: true
+model:
+  name: ctx_none
+  audio_run: C:\Users\RokJok\Desktop\MyStuff\Magic\EmotionRecognition\outputs\fus_f0\fus_f0_iemocap_audio_iemocap_cnn_transformer_seed_42_test_session_1
+  text_run: C:\Users\RokJok\Desktop\MyStuff\Magic\EmotionRecognition\TextEmotionRecognition\outputs\fus_f0\fus_f0_iemocap_text_iemocap_text_bigru_mha_seed_42_test_session_1
+  id: ctx_none_13
+  model: ctx_none
+  lr: 0.0005
+  weight_decay: 0.001
+  dropout: 0.2
+  hidden_dim: 128
+  batch_size: 32
+  f5a_val_uar: 0.690827
+  features: probability
+  input_norm: standard
+  train_on: val

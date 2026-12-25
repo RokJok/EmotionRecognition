@@ -1,0 +1,64 @@
+{
+  "split": "test",
+  "model_name": "logreg",
+  "loss": 0.7822520810288295,
+  "config_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f5d\\fus_f5d_iemocap_logreg_val_prob_seed_123_test_session_4\\config_resolved.yaml",
+  "checkpoint_path": "C:\\Users\\RokJok\\Desktop\\MyStuff\\Magic\\EmotionRecognition\\outputs\\fus_f5d\\fus_f5d_iemocap_logreg_val_prob_seed_123_test_session_4\\model.pt",
+  "metrics": {
+    "accuracy": 0.7129000969932104,
+    "uar": 0.7157437373531711,
+    "macro_f1": 0.6851878788655071,
+    "per_class": {
+      "angry": {
+        "precision": 0.7393483709273183,
+        "recall": 0.9021406727828746,
+        "f1": 0.8126721763085399,
+        "support": 327
+      },
+      "happy": {
+        "precision": 0.6576819407008087,
+        "recall": 0.8052805280528053,
+        "f1": 0.7240356083086054,
+        "support": 303
+      },
+      "sad": {
+        "precision": 0.7383720930232558,
+        "recall": 0.8881118881118881,
+        "f1": 0.8063492063492064,
+        "support": 143
+      },
+      "neutral": {
+        "precision": 0.7752808988764045,
+        "recall": 0.26744186046511625,
+        "f1": 0.3976945244956772,
+        "support": 258
+      }
+    },
+    "confusion_matrix": [
+      [
+        295,
+        16,
+        9,
+        7
+      ],
+      [
+        46,
+        244,
+        4,
+        9
+      ],
+      [
+        10,
+        2,
+        127,
+        4
+      ],
+      [
+        48,
+        109,
+        32,
+        69
+      ]
+    ]
+  }
+}

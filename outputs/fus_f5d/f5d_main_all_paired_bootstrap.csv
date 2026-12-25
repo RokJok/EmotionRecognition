@@ -1,0 +1,3 @@
+dataset,system,reference,uar_system,uar_reference,uar_diff,ci_low,ci_high,p_value,p_holm,significant_holm_05,resamples,resample_unit,subset
+iemocap,gru_val_prob,ctx_gru,0.75286,0.73502,0.0178403,-0.00769994,0.0373243,0.194581,0.194581,False,10000,dialogues,all
+iemocap,gru_val_prob,late_weighted,0.75286,0.697272,0.0555882,0.0330339,0.0715206,0.00019998,0.00039996,True,10000,dialogues,all

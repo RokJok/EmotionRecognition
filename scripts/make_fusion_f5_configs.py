@@ -3,6 +3,7 @@
     python scripts/make_fusion_f5_configs.py f5a   # 16 random configurations per context model -> configs/batch_fus_f5a.yaml
     python scripts/make_fusion_f5_configs.py f5b   # after F5a: best of each model + text/audio-only -> configs/fus_f5b.yaml
     python scripts/make_fusion_f5_configs.py f5c   # after F5a: ablations of the better context model -> configs/fus_f5c.yaml
+    python scripts/make_fusion_f5_configs.py f5d   # IEMOCAP: training turns x input, F5a choices -> configs/fus_f5d.yaml
 
 Every file has the same layout, read by scripts/run_fusion_f5.py: systems[dataset][system name] = config, where the
 config holds "model" (ctx_none, ctx_gru or ctx_attn), "id" and the hyperparameters.
@@ -10,6 +11,12 @@ config holds "model" (ctx_none, ctx_gru or ctx_attn), "id" and the hyperparamete
 F5b and F5c are chosen per dataset on mean validation UAR over all F5a folds and seeds; test is never read. The
 "better context model" is whichever of ctx_gru and ctx_attn has the higher mean validation UAR with its best
 configuration.
+
+F5d (IEMOCAP only) has no search: the GRU systems use the IEMOCAP ctx_gru choice and the others the ctx_none choice,
+with "features" (embedding / probability), "input_norm" (layer / standard) and "train_on" (train: the three training
+sessions with early stopping on validation; val: the validation session with cross-validation over its dialogues).
+logreg_val_prob is the F5 pilot: logistic regression on the probabilities of the current turn and the mean over the
+same speaker's previous 3 turns. F5d reads its choices from configs/fus_f5b.yaml, written from the F5a ranking.
 """
 from __future__ import annotations
 
@@ -94,13 +101,38 @@ def f5c(best: dict) -> dict:
     return {"stage": "fus_f5c_ablations", "folds": FOLDS, "systems": systems}
 
 
+F5D_SYSTEMS = {
+    "gru_train_prob": ("ctx_gru", {"features": "probability", "input_norm": "standard", "train_on": "train"}),
+    "none_train_prob": ("ctx_none", {"features": "probability", "input_norm": "standard", "train_on": "train"}),
+    "gru_val_emb": ("ctx_gru", {"features": "embedding", "input_norm": "layer", "train_on": "val"}),
+    "none_val_emb": ("ctx_none", {"features": "embedding", "input_norm": "layer", "train_on": "val"}),
+    "gru_val_prob": ("ctx_gru", {"features": "probability", "input_norm": "standard", "train_on": "val"}),
+    "none_val_prob": ("ctx_none", {"features": "probability", "input_norm": "standard", "train_on": "val"}),
+}
+F5D_EXPECTED_IDS = {"ctx_gru": "ctx_gru_15", "ctx_none": "ctx_none_13"}
+
+
+def f5d(f5b_systems: dict) -> dict:
+    chosen = f5b_systems["iemocap"]
+    for model, expected in F5D_EXPECTED_IDS.items():
+        if chosen[model]["id"] != expected:
+            raise ValueError(f"configs/fus_f5b.yaml has {chosen[model]['id']} for IEMOCAP {model}, the plan expects {expected}")
+    systems = {name: {**chosen[model], **change} for name, (model, change) in F5D_SYSTEMS.items()}
+    systems["logreg_val_prob"] = {"id": "logreg_pilot", "model": "logreg", "features": "probability", "train_on": "val",
+                                  "context": "same_speaker", "context_length": 3, "c_grid": [0.001, 0.003, 0.01, 0.03, 0.1, 1.0]}
+    return {"stage": "fus_f5d_unseen_turns", "folds": {"iemocap": FOLDS["iemocap"]}, "systems": {"iemocap": systems}}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("stage", choices=["f5a", "f5b", "f5c"])
+    parser.add_argument("stage", choices=["f5a", "f5b", "f5c", "f5d"])
     parser.add_argument("--f5a_dir", type=Path, default=ROOT / "outputs" / "fus_f5a")
     args = parser.parse_args()
     if args.stage == "f5a":
         payload, output = f5a(), ROOT / "configs" / "batch_fus_f5a.yaml"
+    elif args.stage == "f5d":
+        f5b_config = yaml.safe_load((ROOT / "configs" / "fus_f5b.yaml").read_text(encoding="utf-8"))
+        payload, output = f5d(f5b_config["systems"]), ROOT / "configs" / "fus_f5d.yaml"
     else:
         batch = yaml.safe_load((ROOT / "configs" / "batch_fus_f5a.yaml").read_text(encoding="utf-8"))
         ranking = f5a_ranking(args.f5a_dir)

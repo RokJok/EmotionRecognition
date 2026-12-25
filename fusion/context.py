@@ -14,6 +14,10 @@ Context modes:
 - past_future: K turns on each side (an offline model, reported as an ablation).
 - shuffled: the "past" layout, with every turn replaced by a random utterance from another dialogue of the same
   split. The replacement is fixed per run (seeded), so training and evaluation see the same context.
+
+Features (F5d): "embedding" (default, as in F5a-F5c) or "probability": per encoder the class probabilities averaged
+over the utterance's chunks, as log(p + 1e-4), so 4 audio and 4 text values per IEMOCAP turn. The context layout is
+the same either way.
 """
 from __future__ import annotations
 
@@ -22,11 +26,13 @@ from pathlib import Path
 import pandas as pd
 import torch
 
-from fusion.cache import fold_dir
+from fusion.cache import fold_dir, utterance_probabilities
 from fusion.data import PairedSplit
 
 CONTEXT_MODES = ("past", "same_speaker", "other_speaker", "past_future", "shuffled")
+FEATURES = ("embedding", "probability")
 MAX_CONTEXT = 20
+PROBABILITY_FLOOR = 1e-4
 
 
 def load_turns(cache_root: Path, dataset: str) -> pd.DataFrame:
@@ -64,6 +70,39 @@ class ContextSplit:
         audio = split.audio_embedding[split.chunk_row]
         totals = audio.new_zeros(len(split), audio.shape[1]).index_add_(0, split.chunk_utterance, audio)
         return cls(split.ids, split.labels, totals / split.chunk_count[:, None].to(audio.dtype), split.text_embedding[split.text_row], turns)
+
+    @classmethod
+    def from_probabilities(cls, split: PairedSplit, audio: dict, text: dict, turns: pd.DataFrame) -> "ContextSplit":
+        """Features are log(p + 1e-4) of each encoder's utterance probabilities (chunk probabilities averaged)."""
+        device = split.labels.device
+        values = []
+        for cached in (audio, text):
+            ids, _, probabilities = utterance_probabilities(cached)
+            position = {utterance_id: i for i, utterance_id in enumerate(ids)}
+            rows = torch.tensor([position[utterance_id] for utterance_id in split.ids])
+            values.append(torch.log(probabilities[rows] + PROBABILITY_FLOOR).float().to(device))
+        return cls(split.ids, split.labels, values[0], values[1], turns)
+
+    def subset(self, rows) -> "ContextSplit":
+        """A split with only these utterances. They must make up whole dialogues, so context layouts do not change."""
+        rows = sorted(int(i) for i in rows)
+        kept = {self.dialogue[i] for i in rows}
+        if sum(len(self.dialogues[name]) for name in kept) != len(rows):
+            raise ValueError("A subset must contain whole dialogues")
+        index = torch.tensor(rows, device=self.labels.device)
+        table = pd.DataFrame({"utterance_id": [self.ids[i] for i in rows], "dialogue": [self.dialogue[i] for i in rows],
+                              "speaker": [self.speaker[i] for i in rows], "order": [self.order[i] for i in rows]})
+        return ContextSplit(table["utterance_id"].tolist(), self.labels[index], self.audio[index], self.text[index], table)
+
+    def dialogue_parts(self, parts: int = 5) -> list[tuple[list[int], list[int]]]:
+        """(training rows, left-out rows) for each of `parts` parts, splitting by dialogue, never by turn.
+
+        Deterministic: dialogues are dealt, largest first, to the part with the fewest turns so far (GroupKFold).
+        """
+        from sklearn.model_selection import GroupKFold
+
+        rows = list(range(len(self)))
+        return [(train.tolist(), held.tolist()) for train, held in GroupKFold(parts).split(rows, groups=self.dialogue)]
 
     def __len__(self) -> int:
         return len(self.ids)
@@ -141,20 +180,28 @@ class ContextSplit:
 class ContextFold:
     """All splits of one (dataset, test group, seed), on the training device."""
 
-    def __init__(self, cache_root: Path, dataset: str, group: str, seed: int, device: torch.device, splits=("train", "val", "test")):
+    def __init__(self, cache_root: Path, dataset: str, group: str, seed: int, device: torch.device, splits=("train", "val", "test"),
+                 features: str = "embedding"):
+        if features not in FEATURES:
+            raise ValueError(f"features must be one of {FEATURES}, not {features!r}")
         directory = fold_dir(cache_root, dataset, group, seed)
         audio = torch.load(directory / "audio.pt", map_location="cpu", weights_only=False)
         text = torch.load(directory / "text.pt", map_location="cpu", weights_only=False)
         if audio["classes"] != text["classes"]:
             raise ValueError(f"Class order differs in {directory}")
         turns = load_turns(cache_root, dataset)
-        self.dataset, self.group, self.seed, self.classes = dataset, group, seed, audio["classes"]
+        self.dataset, self.group, self.seed, self.classes, self.features = dataset, group, seed, audio["classes"], features
         self.audio_run_dir, self.text_run_dir = audio["run_dir"], text["run_dir"]
         self.splits = {}
         self.dropped = {}
         for name in splits:
             paired = PairedSplit(audio[name], text[name], device, with_sequences=False)
             self.dropped[name] = [len(paired.dropped_audio_only), len(paired.dropped_text_only)]
-            self.splits[name] = ContextSplit.from_paired(paired, turns)
-        self.audio_dim = audio["train"]["embedding"].shape[1]
-        self.text_dim = text["train"]["embedding"].shape[1]
+            if features == "embedding":
+                self.splits[name] = ContextSplit.from_paired(paired, turns)
+            else:
+                self.splits[name] = ContextSplit.from_probabilities(paired, audio[name], text[name], turns)
+        if features == "embedding":
+            self.audio_dim, self.text_dim = audio["train"]["embedding"].shape[1], text["train"]["embedding"].shape[1]
+        else:
+            self.audio_dim = self.text_dim = len(self.classes)

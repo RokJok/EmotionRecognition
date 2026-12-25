@@ -60,8 +60,13 @@ def list_folds(batch: dict, datasets, groups, seeds) -> list[tuple]:
     ]
 
 
-def write_run(output_dir: Path, prefix: str, stage: str, system: str, config: dict, fold: ContextFold, model, result: dict) -> tuple[Path, dict]:
-    """Write the run folder and return it with the val and test scores."""
+def write_run(output_dir: Path, prefix: str, stage: str, system: str, config: dict, fold: ContextFold, model, result: dict,
+              probabilities: dict | None = None) -> tuple[Path, dict]:
+    """Write the run folder and return it with the val and test scores.
+
+    probabilities: optional {split: utterances x classes} to save instead of the model's own predictions (F5d stores
+    the cross-validation predictions as "val"). A model that is not a torch module is saved whole.
+    """
     dataset, group, seed = fold.dataset, fold.group, fold.seed
     group_part = f"test_session_{group}" if dataset == "iemocap" else f"test_split_{group}"
     candidate = f"{prefix}_{dataset}_{system}"
@@ -75,12 +80,16 @@ def write_run(output_dir: Path, prefix: str, stage: str, system: str, config: di
         "model": {"name": config["model"], "audio_run": str(fold.audio_run_dir), "text_run": str(fold.text_run_dir), **config},
     }
     (run_dir / "config_resolved.yaml").write_text(yaml.safe_dump(resolved, sort_keys=False), encoding="utf-8")
-    torch.save({"model_state": model.state_dict(), "model": config["model"], "config": model_config(config)}, run_dir / "model.pt")
-    mode, k = context_settings(config["model"], config)
-    scores = {}
+    state = {"model_state": model.state_dict()} if isinstance(model, torch.nn.Module) else {"model_object": model}
+    torch.save({**state, "model": config["model"], "config": model_config(config)}, run_dir / "model.pt")
+    scores, given = {}, probabilities or {}
     for split in ("val", "test"):
         data = fold.splits[split]
-        probabilities = predict(model, data, mode, k, seed).cpu().numpy().astype(np.float64)
+        if split in given:
+            probabilities = np.asarray(given[split].cpu() if torch.is_tensor(given[split]) else given[split], dtype=np.float64)
+        else:
+            mode, k = context_settings(config["model"], config)
+            probabilities = predict(model, data, mode, k, seed).cpu().numpy().astype(np.float64)
         labels, predictions = data.labels.cpu().numpy(), probabilities.argmax(1)
         metrics = compute_classification_metrics(labels.tolist(), predictions.tolist(), class_names=list(fold.classes))
         rows = [

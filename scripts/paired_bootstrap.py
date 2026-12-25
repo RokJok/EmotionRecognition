@@ -15,6 +15,9 @@ draws whole dialogues instead (within each test group), for the context models o
 within a dialogue. The dialogue is the utterance ID without its last "_" part (Ses01F_impro01_F000 -> Ses01F_impro01,
 test_dia3_utt2 -> test_dia3).
 
+--subset improvised / scripted scores only the IEMOCAP test utterances whose ID contains / lacks "_impro" (F5d);
+the default "all" scores every test utterance.
+
 Systems are named by candidate_name. By default the three F1 late-fusion systems are compared with the
 unimodal F0 models and the equal-weight same-modality two-seed controls. For other stages use --run_dirs,
 --systems and --references.
@@ -43,10 +46,21 @@ F1_SYSTEMS = ["late_equal", "late_weighted", "late_stacking"]
 F1_REFERENCES = ["text_f0", "audio_f0", "ctrl_text2_equal", "ctrl_audio2_equal"]
 
 Predictions = dict[tuple[str, int], pd.DataFrame]  # (test group, seed) -> frame indexed by utterance_id
+SUBSETS = ("all", "improvised", "scripted")
 
 
-def load_systems(run_dirs: list[Path], wanted: list[str]) -> dict[str, dict[str, Predictions]]:
-    """Return {dataset: {system: {(group, seed): predictions}}} for the wanted systems."""
+def subset_rows(frame: pd.DataFrame, subset: str) -> pd.DataFrame:
+    """The rows of one subset of test utterances (frame has an utterance_id column)."""
+    if subset not in SUBSETS:
+        raise ValueError(f"subset must be one of {SUBSETS}, not {subset!r}")
+    if subset == "all":
+        return frame
+    improvised = frame["utterance_id"].astype(str).str.contains("_impro")
+    return frame[improvised if subset == "improvised" else ~improvised]
+
+
+def load_systems(run_dirs: list[Path], wanted: list[str], subset: str = "all") -> dict[str, dict[str, Predictions]]:
+    """Return {dataset: {system: {(group, seed): predictions}}} for the wanted systems, on one subset of test utterances."""
     systems: dict[str, dict[str, Predictions]] = {}
     for directory in run_dirs:
         for config_path in sorted(directory.glob("*/config_resolved.yaml")):
@@ -65,7 +79,7 @@ def load_systems(run_dirs: list[Path], wanted: list[str]) -> dict[str, dict[str,
             folds = systems.setdefault(dataset, {}).setdefault(name, {})
             if key in folds:
                 raise ValueError(f"Duplicate run for {dataset}/{name} {key}: {config_path.parent}")
-            frame = pd.read_csv(predictions_path, usecols=["utterance_id", "true_label_id", "pred_label_id"])
+            frame = subset_rows(pd.read_csv(predictions_path, usecols=["utterance_id", "true_label_id", "pred_label_id"]), subset)
             if not frame["utterance_id"].is_unique:
                 raise ValueError(f"Duplicate utterance IDs in {predictions_path}")
             folds[key] = frame.set_index("utterance_id")
@@ -193,12 +207,13 @@ def main() -> None:
     parser.add_argument("--resamples", type=int, default=10_000)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--resample", choices=["utterances", "dialogues"], default="utterances", help="What the bootstrap draws.")
+    parser.add_argument("--subset", choices=SUBSETS, default="all", help="Which IEMOCAP test utterances are scored.")
     parser.add_argument("--output_dir", type=Path, default=ROOT / "outputs" / "fus_f1")
     parser.add_argument("--prefix", default="f1", help="Output file prefix.")
     args = parser.parse_args()
 
     wanted = list(dict.fromkeys(args.systems + args.references))
-    available = load_systems(args.run_dirs, wanted)
+    available = load_systems(args.run_dirs, wanted, args.subset)
     rows, mcnemar = [], []
     for dataset in args.datasets:
         missing = [name for name in wanted if name not in available.get(dataset, {})]
@@ -224,13 +239,14 @@ def main() -> None:
                 if dataset == "meld":
                     mcnemar += mcnemar_rows(dataset, systems[system], systems[reference], system, reference)
         for row, adjusted in zip(dataset_rows, holm([row["p_value"] for row in dataset_rows])):
-            row.update(p_holm=adjusted, significant_holm_05=bool(adjusted < 0.05), resamples=args.resamples, resample_unit=args.resample)
+            row.update(p_holm=adjusted, significant_holm_05=bool(adjusted < 0.05), resamples=args.resamples, resample_unit=args.resample,
+                       subset=args.subset)
         rows += dataset_rows
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     table = pd.DataFrame(rows)
     table.to_csv(args.output_dir / f"{args.prefix}_paired_bootstrap.csv", index=False, float_format="%.6g")
-    print(table.drop(columns=["resamples", "resample_unit"]).round(4).to_string(index=False))
+    print(table.drop(columns=["resamples", "resample_unit", "subset"]).round(4).to_string(index=False))
     if mcnemar:
         mcnemar_table = pd.DataFrame(mcnemar)
         mcnemar_table.to_csv(args.output_dir / f"{args.prefix}_mcnemar_meld.csv", index=False, float_format="%.6g")

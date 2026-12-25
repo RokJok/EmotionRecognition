@@ -1,0 +1,10 @@
+dataset,system,reference,uar_system,uar_reference,uar_diff,ci_low,ci_high,p_value,p_holm,significant_holm_05,resamples,resample_unit,subset
+iemocap,gru_val_prob,none_val_prob,0.771161,0.662474,0.108687,0.0770462,0.12565,0.00019998,0.00179982,True,10000,dialogues,improvised
+iemocap,gru_val_prob,none_val_emb,0.771161,0.642103,0.129058,0.0972532,0.145676,0.00019998,0.00179982,True,10000,dialogues,improvised
+iemocap,gru_val_prob,none_train_prob,0.771161,0.637415,0.133746,0.10096,0.152916,0.00019998,0.00179982,True,10000,dialogues,improvised
+iemocap,gru_val_emb,none_val_prob,0.771944,0.662474,0.109471,0.0785879,0.128276,0.00019998,0.00179982,True,10000,dialogues,improvised
+iemocap,gru_val_emb,none_val_emb,0.771944,0.642103,0.129842,0.100523,0.145691,0.00019998,0.00179982,True,10000,dialogues,improvised
+iemocap,gru_val_emb,none_train_prob,0.771944,0.637415,0.134529,0.103424,0.155803,0.00019998,0.00179982,True,10000,dialogues,improvised
+iemocap,gru_train_prob,none_val_prob,0.742971,0.662474,0.0804976,0.0533564,0.0956827,0.00019998,0.00179982,True,10000,dialogues,improvised
+iemocap,gru_train_prob,none_val_emb,0.742971,0.642103,0.100869,0.0731209,0.1158,0.00019998,0.00179982,True,10000,dialogues,improvised
+iemocap,gru_train_prob,none_train_prob,0.742971,0.637415,0.105556,0.0799755,0.119691,0.00019998,0.00179982,True,10000,dialogues,improvised
